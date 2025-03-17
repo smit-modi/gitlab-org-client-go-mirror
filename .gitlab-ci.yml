@@ -64,6 +64,7 @@ stages:
         - go.mod
         - go.sum
         - .gitlab-ci.yml
+        - .gitlab/ci/*.yml
 
 golangci-lint:
   extends:
