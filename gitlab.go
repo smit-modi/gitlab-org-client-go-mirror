@@ -296,8 +296,20 @@ func NewClient(token string, options ...ClientOptionFunc) (*Client, error) {
 	return client, nil
 }
 
-// NewBasicAuthClient returns a new GitLab API client. To use API methods which
-// require authentication, provide a valid username and password.
+// NewBasicAuthClient returns a new GitLab API client using OAuth 2.0 Resource Owner
+// Password Credentials flow. The provided username and password are used to obtain
+// an OAuth access token from GitLab's token endpoint on the first API request.
+// The token is then cached and reused for subsequent requests.
+//
+// Note: This method uses OAuth tokens with Bearer authentication, not HTTP Basic Auth.
+// The Resource Owner Password Credentials flow is only recommended for trusted,
+// first-party applications and may not work with users who have two-factor
+// authentication enabled.
+//
+// For enhanced security and token refresh capabilities, consider using Device
+// Authorization Grant flow or Personal Access Tokens instead.
+//
+// Deprecated: GitLab recommends against using this authentication method.
 func NewBasicAuthClient(username, password string, options ...ClientOptionFunc) (*Client, error) {
 	client, err := newClient(options...)
 	if err != nil {
