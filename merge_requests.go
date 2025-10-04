@@ -153,7 +153,7 @@ type MergeRequest struct {
 	HeadPipeline                *Pipeline            `json:"head_pipeline"`
 	DiffRefs                    MergeRequestDiffRefs `json:"diff_refs"`
 	RebaseInProgress            bool                 `json:"rebase_in_progress"`
-	DivergedCommitsCount        int                  `json:"diverged_commits_count"`
+	DivergedCommitsCount        int64                `json:"diverged_commits_count"`
 	FirstContribution           bool                 `json:"first_contribution"`
 
 	// Deprecated: use Draft instead

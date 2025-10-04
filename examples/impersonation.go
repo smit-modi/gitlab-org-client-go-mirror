@@ -19,7 +19,7 @@ package main
 import (
 	"log"
 
-	"gitlab.com/gitlab-org/api/client-go"
+	gitlab "gitlab.com/gitlab-org/api/client-go"
 )
 
 func impersonationExample() {
@@ -32,7 +32,7 @@ func impersonationExample() {
 
 	// list impersonation token from an user
 	tokens, _, err := git.Users.GetAllImpersonationTokens(
-		uid,
+		int64(uid),
 		&gitlab.GetAllImpersonationTokensOptions{State: gitlab.Ptr("active")},
 	)
 	if err != nil {
@@ -45,7 +45,7 @@ func impersonationExample() {
 
 	// create an impersonation token of an user
 	token, _, err := git.Users.CreateImpersonationToken(
-		uid,
+		int64(uid),
 		&gitlab.CreateImpersonationTokenOptions{Scopes: &[]string{"api"}},
 	)
 	if err != nil {
