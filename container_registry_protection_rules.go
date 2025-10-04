@@ -46,8 +46,8 @@ var _ ContainerRegistryProtectionRulesServiceInterface = (*ContainerRegistryProt
 // GitLab API docs:
 // https://docs.gitlab.com/api/container_repository_protection_rules/
 type ContainerRegistryProtectionRule struct {
-	ID                          int                       `json:"id"`
-	ProjectID                   int                       `json:"project_id"`
+	ID                          int64                     `json:"id"`
+	ProjectID                   int64                     `json:"project_id"`
 	RepositoryPathPattern       string                    `json:"repository_path_pattern"`
 	MinimumAccessLevelForPush   ProtectionRuleAccessLevel `json:"minimum_access_level_for_push"`
 	MinimumAccessLevelForDelete ProtectionRuleAccessLevel `json:"minimum_access_level_for_delete"`

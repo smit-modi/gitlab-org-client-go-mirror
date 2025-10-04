@@ -50,7 +50,7 @@ var _ AccessRequestsServiceInterface = (*AccessRequestsService)(nil)
 // GitLab API docs:
 // https://docs.gitlab.com/api/access_requests/
 type AccessRequest struct {
-	ID          int              `json:"id"`
+	ID          int64            `json:"id"`
 	Username    string           `json:"username"`
 	Name        string           `json:"name"`
 	State       string           `json:"state"`

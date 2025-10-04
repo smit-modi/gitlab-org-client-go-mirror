@@ -85,9 +85,9 @@ type ServicePingQueries struct {
 	LicenseMD5            string            `json:"license_md5"`
 	LicenseSHA256         string            `json:"license_sha256"`
 	LicenseID             string            `json:"license_id"`
-	HistoricalMaxUsers    int               `json:"historical_max_users"`
+	HistoricalMaxUsers    int64             `json:"historical_max_users"`
 	Licensee              map[string]string `json:"licensee"`
-	LicenseUserCount      int               `json:"license_user_count"`
+	LicenseUserCount      int64             `json:"license_user_count"`
 	LicenseStartsAt       string            `json:"license_starts_at"`
 	LicenseExpiresAt      string            `json:"license_expires_at"`
 	LicensePlan           string            `json:"license_plan"`
@@ -125,14 +125,14 @@ type ServicePingNonSQLMetrics struct {
 	Hostname              string            `json:"hostname"`
 	Version               string            `json:"version"`
 	InstallationType      string            `json:"installation_type"`
-	ActiveUserCount       int               `json:"active_user_count"`
+	ActiveUserCount       int64             `json:"active_user_count"`
 	Edition               string            `json:"edition"`
 	LicenseMD5            string            `json:"license_md5"`
 	LicenseSHA256         string            `json:"license_sha256"`
 	LicenseID             string            `json:"license_id"`
-	HistoricalMaxUsers    int               `json:"historical_max_users"`
+	HistoricalMaxUsers    int64             `json:"historical_max_users"`
 	Licensee              map[string]string `json:"licensee"`
-	LicenseUserCount      int               `json:"license_user_count"`
+	LicenseUserCount      int64             `json:"license_user_count"`
 	LicenseStartsAt       string            `json:"license_starts_at"`
 	LicenseExpiresAt      string            `json:"license_expires_at"`
 	LicensePlan           string            `json:"license_plan"`

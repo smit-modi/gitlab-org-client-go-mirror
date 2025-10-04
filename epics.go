@@ -56,7 +56,7 @@ var _ EpicsServiceInterface = (*EpicsService)(nil)
 // EpicAuthor represents a author of the epic.
 // Will be removed in v5 of the API, use Work Items API instead
 type EpicAuthor struct {
-	ID        int    `json:"id"`
+	ID        int64  `json:"id"`
 	State     string `json:"state"`
 	WebURL    string `json:"web_url"`
 	Name      string `json:"name"`
@@ -69,10 +69,10 @@ type EpicAuthor struct {
 //
 // GitLab API docs: https://docs.gitlab.com/api/epics/
 type Epic struct {
-	ID                      int         `json:"id"`
-	IID                     int         `json:"iid"`
-	GroupID                 int         `json:"group_id"`
-	ParentID                int         `json:"parent_id"`
+	ID                      int64       `json:"id"`
+	IID                     int64       `json:"iid"`
+	GroupID                 int64       `json:"group_id"`
+	ParentID                int64       `json:"parent_id"`
 	Title                   string      `json:"title"`
 	Description             string      `json:"description"`
 	State                   string      `json:"state"`
@@ -91,9 +91,9 @@ type Epic struct {
 	UpdatedAt               *time.Time  `json:"updated_at"`
 	ClosedAt                *time.Time  `json:"closed_at"`
 	Labels                  []string    `json:"labels"`
-	Upvotes                 int         `json:"upvotes"`
-	Downvotes               int         `json:"downvotes"`
-	UserNotesCount          int         `json:"user_notes_count"`
+	Upvotes                 int64       `json:"upvotes"`
+	Downvotes               int64       `json:"downvotes"`
+	UserNotesCount          int64       `json:"user_notes_count"`
 	URL                     string      `json:"url"`
 }
 

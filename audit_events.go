@@ -31,9 +31,9 @@ var _ AuditEventsServiceInterface = (*AuditEventsService)(nil)
 //
 // GitLab API docs: https://docs.gitlab.com/api/audit_events/
 type AuditEvent struct {
-	ID         int               `json:"id"`
-	AuthorID   int               `json:"author_id"`
-	EntityID   int               `json:"entity_id"`
+	ID         int64             `json:"id"`
+	AuthorID   int64             `json:"author_id"`
+	EntityID   int64             `json:"entity_id"`
 	EntityType string            `json:"entity_type"`
 	EventName  string            `json:"event_name"`
 	Details    AuditEventDetails `json:"details"`

@@ -65,12 +65,12 @@ var _ AwardEmojiServiceInterface = (*AwardEmojiService)(nil)
 //
 // GitLab API docs: https://docs.gitlab.com/api/emoji_reactions/
 type AwardEmoji struct {
-	ID            int        `json:"id"`
+	ID            int64      `json:"id"`
 	Name          string     `json:"name"`
 	User          BasicUser  `json:"user"`
 	CreatedAt     *time.Time `json:"created_at"`
 	UpdatedAt     *time.Time `json:"updated_at"`
-	AwardableID   int        `json:"awardable_id"`
+	AwardableID   int64      `json:"awardable_id"`
 	AwardableType string     `json:"awardable_type"`
 }
 

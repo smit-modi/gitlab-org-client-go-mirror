@@ -53,7 +53,7 @@ var _ PipelineSchedulesServiceInterface = (*PipelineSchedulesService)(nil)
 // GitLab API docs:
 // https://docs.gitlab.com/api/pipeline_schedules/
 type PipelineSchedule struct {
-	ID           int                 `json:"id"`
+	ID           int64               `json:"id"`
 	Description  string              `json:"description"`
 	Ref          string              `json:"ref"`
 	Cron         string              `json:"cron"`
@@ -71,7 +71,7 @@ type PipelineSchedule struct {
 // LastPipeline represents the last pipeline ran by schedule
 // this will be returned only for individual schedule get operation
 type LastPipeline struct {
-	ID     int    `json:"id"`
+	ID     int64  `json:"id"`
 	SHA    string `json:"sha"`
 	Ref    string `json:"ref"`
 	Status string `json:"status"`

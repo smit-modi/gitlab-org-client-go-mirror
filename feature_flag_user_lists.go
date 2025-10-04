@@ -46,9 +46,9 @@ var _ FeatureFlagUserListsServiceInterface = (*FeatureFlagUserListsService)(nil)
 type FeatureFlagUserList struct {
 	Name      string     `url:"name" json:"name"`
 	UserXIDs  string     `url:"user_xids" json:"user_xids"`
-	ID        int        `url:"id" json:"id"`
-	IID       int        `url:"iid" json:"iid"`
-	ProjectID int        `url:"project_id" json:"project_id"`
+	ID        int64      `url:"id" json:"id"`
+	IID       int64      `url:"iid" json:"iid"`
+	ProjectID int64      `url:"project_id" json:"project_id"`
 	CreatedAt *time.Time `url:"created_at" json:"created_at"`
 	UpdatedAt *time.Time `url:"updated_at" json:"updated_at"`
 }

@@ -49,15 +49,15 @@ var _ ContainerRegistryServiceInterface = (*ContainerRegistryService)(nil)
 //
 // GitLab API docs: https://docs.gitlab.com/api/container_registry/
 type RegistryRepository struct {
-	ID                     int                      `json:"id"`
+	ID                     int64                    `json:"id"`
 	Name                   string                   `json:"name"`
 	Path                   string                   `json:"path"`
-	ProjectID              int                      `json:"project_id"`
+	ProjectID              int64                    `json:"project_id"`
 	Location               string                   `json:"location"`
 	CreatedAt              *time.Time               `json:"created_at"`
 	CleanupPolicyStartedAt *time.Time               `json:"cleanup_policy_started_at"`
 	Status                 *ContainerRegistryStatus `json:"status"`
-	TagsCount              int                      `json:"tags_count"`
+	TagsCount              int64                    `json:"tags_count"`
 	Tags                   []*RegistryRepositoryTag `json:"tags"`
 }
 
@@ -76,7 +76,7 @@ type RegistryRepositoryTag struct {
 	ShortRevision string     `json:"short_revision"`
 	Digest        string     `json:"digest"`
 	CreatedAt     *time.Time `json:"created_at"`
-	TotalSize     int        `json:"total_size"`
+	TotalSize     int64      `json:"total_size"`
 }
 
 func (s RegistryRepositoryTag) String() string {

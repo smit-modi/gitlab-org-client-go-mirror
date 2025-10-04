@@ -45,8 +45,8 @@ var _ DeploymentsServiceInterface = (*DeploymentsService)(nil)
 
 // Deployment represents the Gitlab deployment
 type Deployment struct {
-	ID          int                  `json:"id"`
-	IID         int                  `json:"iid"`
+	ID          int64                `json:"id"`
+	IID         int64                `json:"iid"`
 	Ref         string               `json:"ref"`
 	SHA         string               `json:"sha"`
 	Status      string               `json:"status"`
@@ -59,7 +59,7 @@ type Deployment struct {
 
 // DeploymentDeployable represents the Gitlab deployment deployable
 type DeploymentDeployable struct {
-	ID         int                          `json:"id"`
+	ID         int64                        `json:"id"`
 	Status     string                       `json:"status"`
 	Stage      string                       `json:"stage"`
 	Name       string                       `json:"name"`
@@ -78,7 +78,7 @@ type DeploymentDeployable struct {
 
 // DeploymentDeployablePipeline represents the Gitlab deployment deployable pipeline
 type DeploymentDeployablePipeline struct {
-	ID        int        `json:"id"`
+	ID        int64      `json:"id"`
 	SHA       string     `json:"sha"`
 	Ref       string     `json:"ref"`
 	Status    string     `json:"status"`

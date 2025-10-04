@@ -62,9 +62,9 @@ type IssuesStatisticsStatistics struct {
 //
 // GitLab API docs: https://docs.gitlab.com/api/issues_statistics/
 type IssuesStatisticsCounts struct {
-	All    int `json:"all"`
-	Closed int `json:"closed"`
-	Opened int `json:"opened"`
+	All    int64 `json:"all"`
+	Closed int64 `json:"closed"`
+	Opened int64 `json:"opened"`
 }
 
 // GetIssuesStatisticsOptions represents the available GetIssuesStatistics() options.

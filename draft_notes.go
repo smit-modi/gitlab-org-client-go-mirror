@@ -46,9 +46,9 @@ type (
 var _ DraftNotesServiceInterface = (*DraftNotesService)(nil)
 
 type DraftNote struct {
-	ID                int           `json:"id"`
-	AuthorID          int           `json:"author_id"`
-	MergeRequestID    int           `json:"merge_request_id"`
+	ID                int64         `json:"id"`
+	AuthorID          int64         `json:"author_id"`
+	MergeRequestID    int64         `json:"merge_request_id"`
 	ResolveDiscussion bool          `json:"resolve_discussion"`
 	DiscussionID      string        `json:"discussion_id"`
 	Note              string        `json:"note"`

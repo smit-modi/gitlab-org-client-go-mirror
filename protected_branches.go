@@ -48,7 +48,7 @@ var _ ProtectedBranchesServiceInterface = (*ProtectedBranchesService)(nil)
 // GitLab API docs:
 // https://docs.gitlab.com/api/protected_branches/#list-protected-branches
 type ProtectedBranch struct {
-	ID                        int                        `json:"id"`
+	ID                        int64                      `json:"id"`
 	Name                      string                     `json:"name"`
 	PushAccessLevels          []*BranchAccessDescription `json:"push_access_levels"`
 	MergeAccessLevels         []*BranchAccessDescription `json:"merge_access_levels"`
@@ -63,12 +63,12 @@ type ProtectedBranch struct {
 // GitLab API docs:
 // https://docs.gitlab.com/api/protected_branches/#list-protected-branches
 type BranchAccessDescription struct {
-	ID                     int              `json:"id"`
+	ID                     int64            `json:"id"`
 	AccessLevel            AccessLevelValue `json:"access_level"`
 	AccessLevelDescription string           `json:"access_level_description"`
-	DeployKeyID            int              `json:"deploy_key_id"`
-	UserID                 int              `json:"user_id"`
-	GroupID                int              `json:"group_id"`
+	DeployKeyID            int64            `json:"deploy_key_id"`
+	UserID                 int64            `json:"user_id"`
+	GroupID                int64            `json:"group_id"`
 }
 
 // ListProtectedBranchesOptions represents the available ListProtectedBranches()

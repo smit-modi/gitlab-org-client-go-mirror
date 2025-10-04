@@ -32,10 +32,10 @@ var _ MemberRolesServiceInterface = (*MemberRolesService)(nil)
 // GitLab API docs:
 // https://docs.gitlab.com/api/member_roles/#list-all-member-roles-of-a-group
 type MemberRole struct {
-	ID                         int              `json:"id"`
+	ID                         int64            `json:"id"`
 	Name                       string           `json:"name"`
 	Description                string           `json:"description,omitempty"`
-	GroupID                    int              `json:"group_id"`
+	GroupID                    int64            `json:"group_id"`
 	BaseAccessLevel            AccessLevelValue `json:"base_access_level"`
 	AdminCICDVariables         bool             `json:"admin_cicd_variables,omitempty"`
 	AdminComplianceFramework   bool             `json:"admin_compliance_framework,omitempty"`

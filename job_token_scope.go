@@ -105,8 +105,8 @@ func (j *JobTokenScopeService) PatchProjectJobTokenAccessSettings(pid any, opt *
 //
 // GitLab API docs: https://docs.gitlab.com/api/project_job_token_scopes/
 type JobTokenInboundAllowItem struct {
-	SourceProjectID int `json:"source_project_id"`
-	TargetProjectID int `json:"target_project_id"`
+	SourceProjectID int64 `json:"source_project_id"`
+	TargetProjectID int64 `json:"target_project_id"`
 }
 
 // GetJobTokenInboundAllowListOptions represents the available
@@ -203,8 +203,8 @@ func (j *JobTokenScopeService) RemoveProjectFromJobScopeAllowList(pid any, targe
 //
 // GitLab API docs: https://docs.gitlab.com/api/project_job_token_scopes/
 type JobTokenAllowlistItem struct {
-	SourceProjectID int `json:"source_project_id"`
-	TargetGroupID   int `json:"target_group_id"`
+	SourceProjectID int64 `json:"source_project_id"`
+	TargetGroupID   int64 `json:"target_group_id"`
 }
 
 // GetJobTokenAllowlistGroupsOptions represents the available

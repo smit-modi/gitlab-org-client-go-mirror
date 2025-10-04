@@ -46,7 +46,7 @@ var _ SystemHooksServiceInterface = (*SystemHooksService)(nil)
 //
 // GitLab API docs: https://docs.gitlab.com/api/system_hooks/
 type Hook struct {
-	ID                     int        `json:"id"`
+	ID                     int64      `json:"id"`
 	URL                    string     `json:"url"`
 	CreatedAt              *time.Time `json:"created_at"`
 	PushEvents             bool       `json:"push_events"`
@@ -140,7 +140,7 @@ type HookEvent struct {
 	EventName  string `json:"event_name"`
 	Name       string `json:"name"`
 	Path       string `json:"path"`
-	ProjectID  int    `json:"project_id"`
+	ProjectID  int64  `json:"project_id"`
 	OwnerName  string `json:"owner_name"`
 	OwnerEmail string `json:"owner_email"`
 }

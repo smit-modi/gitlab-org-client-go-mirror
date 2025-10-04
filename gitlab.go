@@ -297,9 +297,9 @@ type ListOptions struct {
 	// For keyset-based paginated result sets, the value must be `"keyset"`
 	Pagination string `url:"pagination,omitempty" json:"pagination,omitempty"`
 	// For offset-based and keyset-based paginated result sets, the number of results to include per page.
-	PerPage int `url:"per_page,omitempty" json:"per_page,omitempty"`
+	PerPage int64 `url:"per_page,omitempty" json:"per_page,omitempty"`
 	// For offset-based paginated result sets, page of results to retrieve.
-	Page int `url:"page,omitempty" json:"page,omitempty"`
+	Page int64 `url:"page,omitempty" json:"page,omitempty"`
 	// For keyset-based paginated result sets, tree record ID at which to fetch the next page.
 	PageToken string `url:"page_token,omitempty" json:"page_token,omitempty"`
 	// For keyset-based paginated result sets, name of the column by which to order
@@ -1037,7 +1037,7 @@ func (c *Client) endpoint() oauth2.Endpoint {
 // or string receives a different type. This error commonly occurs when working with
 // GitLab resources like groups and projects which support both numeric IDs and
 // path-based string identifiers.
-var ErrInvalidIDType = errors.New("the ID must be an int or a string")
+var ErrInvalidIDType = errors.New("the ID must be an int64 or a string")
 
 // Helper function to accept and format both the project ID or name as project
 // identifier for all API calls.

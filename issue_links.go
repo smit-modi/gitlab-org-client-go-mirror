@@ -55,14 +55,14 @@ type IssueLink struct {
 // GitLab API docs:
 // https://docs.gitlab.com/api/issue_links/#list-issue-relations
 type IssueRelation struct {
-	ID             int              `json:"id"`
-	IID            int              `json:"iid"`
+	ID             int64            `json:"id"`
+	IID            int64            `json:"iid"`
 	State          string           `json:"state"`
 	Description    string           `json:"description"`
 	Confidential   bool             `json:"confidential"`
 	Author         *IssueAuthor     `json:"author"`
 	Milestone      *Milestone       `json:"milestone"`
-	ProjectID      int              `json:"project_id"`
+	ProjectID      int64            `json:"project_id"`
 	Assignees      []*IssueAssignee `json:"assignees"`
 	Assignee       *IssueAssignee   `json:"assignee"`
 	UpdatedAt      *time.Time       `json:"updated_at"`
@@ -72,9 +72,9 @@ type IssueRelation struct {
 	DueDate        *ISOTime         `json:"due_date"`
 	WebURL         string           `json:"web_url"`
 	References     *IssueReferences `json:"references"`
-	Weight         int              `json:"weight"`
-	UserNotesCount int              `json:"user_notes_count"`
-	IssueLinkID    int              `json:"issue_link_id"`
+	Weight         int64            `json:"weight"`
+	UserNotesCount int64            `json:"user_notes_count"`
+	IssueLinkID    int64            `json:"issue_link_id"`
 	LinkType       string           `json:"link_type"`
 	LinkCreatedAt  *time.Time       `json:"link_created_at"`
 	LinkUpdatedAt  *time.Time       `json:"link_updated_at"`

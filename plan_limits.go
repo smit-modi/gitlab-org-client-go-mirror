@@ -39,14 +39,14 @@ var _ PlanLimitsServiceInterface = (*PlanLimitsService)(nil)
 //
 // GitLab API docs: https://docs.gitlab.com/api/plan_limits/
 type PlanLimit struct {
-	ConanMaxFileSize           int `json:"conan_max_file_size,omitempty"`
-	GenericPackagesMaxFileSize int `json:"generic_packages_max_file_size,omitempty"`
-	HelmMaxFileSize            int `json:"helm_max_file_size,omitempty"`
-	MavenMaxFileSize           int `json:"maven_max_file_size,omitempty"`
-	NPMMaxFileSize             int `json:"npm_max_file_size,omitempty"`
-	NugetMaxFileSize           int `json:"nuget_max_file_size,omitempty"`
-	PyPiMaxFileSize            int `json:"pypi_max_file_size,omitempty"`
-	TerraformModuleMaxFileSize int `json:"terraform_module_max_file_size,omitempty"`
+	ConanMaxFileSize           int64 `json:"conan_max_file_size,omitempty"`
+	GenericPackagesMaxFileSize int64 `json:"generic_packages_max_file_size,omitempty"`
+	HelmMaxFileSize            int64 `json:"helm_max_file_size,omitempty"`
+	MavenMaxFileSize           int64 `json:"maven_max_file_size,omitempty"`
+	NPMMaxFileSize             int64 `json:"npm_max_file_size,omitempty"`
+	NugetMaxFileSize           int64 `json:"nuget_max_file_size,omitempty"`
+	PyPiMaxFileSize            int64 `json:"pypi_max_file_size,omitempty"`
+	TerraformModuleMaxFileSize int64 `json:"terraform_module_max_file_size,omitempty"`
 }
 
 // GetCurrentPlanLimitsOptions represents the available GetCurrentPlanLimits()

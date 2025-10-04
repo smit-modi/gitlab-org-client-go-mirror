@@ -51,7 +51,7 @@ var _ SnippetsServiceInterface = (*SnippetsService)(nil)
 //
 // GitLab API docs: https://docs.gitlab.com/api/snippets/
 type Snippet struct {
-	ID                int           `json:"id"`
+	ID                int64         `json:"id"`
 	Title             string        `json:"title"`
 	FileName          string        `json:"file_name"`
 	Description       string        `json:"description"`
@@ -59,7 +59,7 @@ type Snippet struct {
 	Author            SnippetAuthor `json:"author"`
 	UpdatedAt         *time.Time    `json:"updated_at"`
 	CreatedAt         *time.Time    `json:"created_at"`
-	ProjectID         int           `json:"project_id"`
+	ProjectID         int64         `json:"project_id"`
 	WebURL            string        `json:"web_url"`
 	RawURL            string        `json:"raw_url"`
 	Files             []SnippetFile `json:"files"`
@@ -74,7 +74,7 @@ func (s Snippet) String() string {
 //
 // GitLab API docs: https://docs.gitlab.com/api/snippets/
 type SnippetAuthor struct {
-	ID        int        `json:"id"`
+	ID        int64      `json:"id"`
 	Username  string     `json:"username"`
 	Email     string     `json:"email"`
 	Name      string     `json:"name"`

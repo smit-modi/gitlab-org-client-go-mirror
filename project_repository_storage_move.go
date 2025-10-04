@@ -49,7 +49,7 @@ var _ ProjectRepositoryStorageMoveServiceInterface = (*ProjectRepositoryStorageM
 // GitLab API docs:
 // https://docs.gitlab.com/api/project_repository_storage_moves/
 type ProjectRepositoryStorageMove struct {
-	ID                     int                `json:"id"`
+	ID                     int64              `json:"id"`
 	CreatedAt              *time.Time         `json:"created_at"`
 	State                  string             `json:"state"`
 	SourceStorageName      string             `json:"source_storage_name"`
@@ -58,7 +58,7 @@ type ProjectRepositoryStorageMove struct {
 }
 
 type RepositoryProject struct {
-	ID                int        `json:"id"`
+	ID                int64      `json:"id"`
 	Description       string     `json:"description"`
 	Name              string     `json:"name"`
 	NameWithNamespace string     `json:"name_with_namespace"`

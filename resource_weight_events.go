@@ -42,14 +42,14 @@ var _ ResourceWeightEventsServiceInterface = (*ResourceWeightEventsService)(nil)
 //
 // GitLab API docs: https://docs.gitlab.com/api/resource_weight_events/
 type WeightEvent struct {
-	ID           int            `json:"id"`
+	ID           int64          `json:"id"`
 	User         *BasicUser     `json:"user"`
 	CreatedAt    *time.Time     `json:"created_at"`
 	ResourceType string         `json:"resource_type"`
-	ResourceID   int            `json:"resource_id"`
+	ResourceID   int64          `json:"resource_id"`
 	State        EventTypeValue `json:"state"`
-	IssueID      int            `json:"issue_id"`
-	Weight       int            `json:"weight"`
+	IssueID      int64          `json:"issue_id"`
+	Weight       int64          `json:"weight"`
 }
 
 // ListWeightEventsOptions represents the options for all resource weight events

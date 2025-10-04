@@ -53,7 +53,7 @@ var _ RepositoryFilesServiceInterface = (*RepositoryFilesService)(nil)
 type File struct {
 	FileName        string `json:"file_name"`
 	FilePath        string `json:"file_path"`
-	Size            int    `json:"size"`
+	Size            int64  `json:"size"`
 	Encoding        string `json:"encoding"`
 	Content         string `json:"content"`
 	ExecuteFilemode bool   `json:"execute_filemode"`
@@ -168,7 +168,7 @@ func getMetaDataFileFromHeaders(resp *Response) (*File, error) {
 		if err != nil {
 			return nil, err
 		}
-		file.Size = size
+		file.Size = int64(size)
 	}
 
 	return file, nil

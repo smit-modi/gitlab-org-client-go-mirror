@@ -50,13 +50,13 @@ var _ PersonalAccessTokensServiceInterface = (*PersonalAccessTokensService)(nil)
 //
 // GitLab API docs: https://docs.gitlab.com/api/personal_access_tokens/
 type PersonalAccessToken struct {
-	ID          int        `json:"id"`
+	ID          int64      `json:"id"`
 	Name        string     `json:"name"`
 	Revoked     bool       `json:"revoked"`
 	CreatedAt   *time.Time `json:"created_at"`
 	Description string     `json:"description"`
 	Scopes      []string   `json:"scopes"`
-	UserID      int        `json:"user_id"`
+	UserID      int64      `json:"user_id"`
 	LastUsedAt  *time.Time `json:"last_used_at,omitempty"`
 	Active      bool       `json:"active"`
 	ExpiresAt   *ISOTime   `json:"expires_at"`

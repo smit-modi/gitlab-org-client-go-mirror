@@ -49,7 +49,7 @@ var _ ProtectedEnvironmentsServiceInterface = (*ProtectedEnvironmentsService)(ni
 type ProtectedEnvironment struct {
 	Name                  string                          `json:"name"`
 	DeployAccessLevels    []*EnvironmentAccessDescription `json:"deploy_access_levels"`
-	RequiredApprovalCount int                             `json:"required_approval_count"`
+	RequiredApprovalCount int64                           `json:"required_approval_count"`
 	ApprovalRules         []*EnvironmentApprovalRule      `json:"approval_rules"`
 }
 
@@ -59,12 +59,12 @@ type ProtectedEnvironment struct {
 // GitLab API docs:
 // https://docs.gitlab.com/api/protected_environments/
 type EnvironmentAccessDescription struct {
-	ID                     int              `json:"id"`
+	ID                     int64            `json:"id"`
 	AccessLevel            AccessLevelValue `json:"access_level"`
 	AccessLevelDescription string           `json:"access_level_description"`
-	UserID                 int              `json:"user_id"`
-	GroupID                int              `json:"group_id"`
-	GroupInheritanceType   int              `json:"group_inheritance_type"`
+	UserID                 int64            `json:"user_id"`
+	GroupID                int64            `json:"group_id"`
+	GroupInheritanceType   int64            `json:"group_inheritance_type"`
 }
 
 // EnvironmentApprovalRule represents the approval rules for a protected
@@ -73,13 +73,13 @@ type EnvironmentAccessDescription struct {
 // GitLab API docs:
 // https://docs.gitlab.com/api/protected_environments/#protect-a-single-environment
 type EnvironmentApprovalRule struct {
-	ID                     int              `json:"id"`
-	UserID                 int              `json:"user_id"`
-	GroupID                int              `json:"group_id"`
+	ID                     int64            `json:"id"`
+	UserID                 int64            `json:"user_id"`
+	GroupID                int64            `json:"group_id"`
 	AccessLevel            AccessLevelValue `json:"access_level"`
 	AccessLevelDescription string           `json:"access_level_description"`
-	RequiredApprovalCount  int              `json:"required_approvals"`
-	GroupInheritanceType   int              `json:"group_inheritance_type"`
+	RequiredApprovalCount  int64            `json:"required_approvals"`
+	GroupInheritanceType   int64            `json:"group_inheritance_type"`
 }
 
 // ListProtectedEnvironmentsOptions represents the available

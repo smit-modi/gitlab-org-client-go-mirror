@@ -47,7 +47,7 @@ type (
 // GitLab API docs:
 // https://docs.gitlab.com/api/group_repository_storage_moves/
 type GroupRepositoryStorageMove struct {
-	ID                     int              `json:"id"`
+	ID                     int64            `json:"id"`
 	CreatedAt              *time.Time       `json:"created_at"`
 	State                  string           `json:"state"`
 	SourceStorageName      string           `json:"source_storage_name"`
@@ -56,7 +56,7 @@ type GroupRepositoryStorageMove struct {
 }
 
 type RepositoryGroup struct {
-	ID     int    `json:"id"`
+	ID     int64  `json:"id"`
 	Name   string `json:"name"`
 	WebURL string `json:"web_url"`
 }

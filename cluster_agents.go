@@ -49,15 +49,15 @@ var _ ClusterAgentsServiceInterface = (*ClusterAgentsService)(nil)
 //
 // GitLab API docs: https://docs.gitlab.com/api/cluster_agents/
 type Agent struct {
-	ID              int           `json:"id"`
+	ID              int64         `json:"id"`
 	Name            string        `json:"name"`
 	CreatedAt       *time.Time    `json:"created_at"`
-	CreatedByUserID int           `json:"created_by_user_id"`
+	CreatedByUserID int64         `json:"created_by_user_id"`
 	ConfigProject   ConfigProject `json:"config_project"`
 }
 
 type ConfigProject struct {
-	ID                int        `json:"id"`
+	ID                int64      `json:"id"`
 	Description       string     `json:"description"`
 	Name              string     `json:"name"`
 	NameWithNamespace string     `json:"name_with_namespace"`
@@ -75,13 +75,13 @@ func (a Agent) String() string {
 // GitLab API docs:
 // https://docs.gitlab.com/api/cluster_agents/#list-tokens-for-an-agent
 type AgentToken struct {
-	ID              int        `json:"id"`
+	ID              int64      `json:"id"`
 	Name            string     `json:"name"`
 	Description     string     `json:"description"`
-	AgentID         int        `json:"agent_id"`
+	AgentID         int64      `json:"agent_id"`
 	Status          string     `json:"status"`
 	CreatedAt       *time.Time `json:"created_at"`
-	CreatedByUserID int        `json:"created_by_user_id"`
+	CreatedByUserID int64      `json:"created_by_user_id"`
 	LastUsedAt      *time.Time `json:"last_used_at"`
 	Token           string     `json:"token"`
 }

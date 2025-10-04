@@ -45,11 +45,11 @@ var _ ResourceMilestoneEventsServiceInterface = (*ResourceMilestoneEventsService
 //
 // GitLab API docs: https://docs.gitlab.com/api/resource_milestone_events/
 type MilestoneEvent struct {
-	ID           int        `json:"id"`
+	ID           int64      `json:"id"`
 	User         *BasicUser `json:"user"`
 	CreatedAt    *time.Time `json:"created_at"`
 	ResourceType string     `json:"resource_type"`
-	ResourceID   int        `json:"resource_id"`
+	ResourceID   int64      `json:"resource_id"`
 	Milestone    *Milestone `json:"milestone"`
 	Action       string     `json:"action"`
 }

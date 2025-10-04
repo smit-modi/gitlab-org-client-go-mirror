@@ -46,7 +46,7 @@ var _ PackagesServiceInterface = (*PackagesService)(nil)
 //
 // GitLab API docs: https://docs.gitlab.com/api/packages/
 type Package struct {
-	ID               int           `json:"id"`
+	ID               int64         `json:"id"`
 	Name             string        `json:"name"`
 	Version          string        `json:"version"`
 	PackageType      string        `json:"package_type"`
@@ -66,7 +66,7 @@ func (s Package) String() string {
 // GitLab API docs: https://docs.gitlab.com/api/packages/
 type GroupPackage struct {
 	Package
-	ProjectID   int    `json:"project_id"`
+	ProjectID   int64  `json:"project_id"`
 	ProjectPath string `json:"project_path"`
 }
 
@@ -86,8 +86,8 @@ func (s PackageLinks) String() string {
 
 // PackageTag holds label information about the package
 type PackageTag struct {
-	ID        int        `json:"id"`
-	PackageID int        `json:"package_id"`
+	ID        int64      `json:"id"`
+	PackageID int64      `json:"package_id"`
 	Name      string     `json:"name"`
 	CreatedAt *time.Time `json:"created_at"`
 	UpdatedAt *time.Time `json:"updated_at"`
@@ -101,11 +101,11 @@ func (s PackageTag) String() string {
 //
 // GitLab API docs: https://docs.gitlab.com/api/packages/
 type PackageFile struct {
-	ID         int         `json:"id"`
-	PackageID  int         `json:"package_id"`
+	ID         int64       `json:"id"`
+	PackageID  int64       `json:"package_id"`
 	CreatedAt  *time.Time  `json:"created_at"`
 	FileName   string      `json:"file_name"`
-	Size       int         `json:"size"`
+	Size       int64       `json:"size"`
 	FileMD5    string      `json:"file_md5"`
 	FileSHA1   string      `json:"file_sha1"`
 	FileSHA256 string      `json:"file_sha256"`

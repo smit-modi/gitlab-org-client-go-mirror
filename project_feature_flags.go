@@ -44,7 +44,7 @@ type ProjectFeatureFlag struct {
 //
 // GitLab API docs: https://docs.gitlab.com/api/feature_flags/
 type ProjectFeatureFlagScope struct {
-	ID               int    `json:"id"`
+	ID               int64  `json:"id"`
 	EnvironmentScope string `json:"environment_scope"`
 }
 
@@ -52,7 +52,7 @@ type ProjectFeatureFlagScope struct {
 //
 // GitLab API docs: https://docs.gitlab.com/api/feature_flags/
 type ProjectFeatureFlagStrategy struct {
-	ID         int                                  `json:"id"`
+	ID         int64                                `json:"id"`
 	Name       string                               `json:"name"`
 	Parameters *ProjectFeatureFlagStrategyParameter `json:"parameters"`
 	Scopes     []*ProjectFeatureFlagScope           `json:"scopes"`

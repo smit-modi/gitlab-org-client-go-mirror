@@ -49,7 +49,7 @@ var _ DeployKeysServiceInterface = (*DeployKeysService)(nil)
 // InstanceDeployKey represents a GitLab deploy key with the associated
 // projects it has write access to.
 type InstanceDeployKey struct {
-	ID                         int                 `json:"id"`
+	ID                         int64               `json:"id"`
 	Title                      string              `json:"title"`
 	CreatedAt                  *time.Time          `json:"created_at"`
 	ExpiresAt                  *time.Time          `json:"expires_at"`
@@ -66,7 +66,7 @@ func (k InstanceDeployKey) String() string {
 
 // DeployKeyProject refers to a project an InstanceDeployKey has write access to.
 type DeployKeyProject struct {
-	ID                int        `json:"id"`
+	ID                int64      `json:"id"`
 	Description       string     `json:"description"`
 	Name              string     `json:"name"`
 	NameWithNamespace string     `json:"name_with_namespace"`
@@ -81,7 +81,7 @@ func (k DeployKeyProject) String() string {
 
 // ProjectDeployKey represents a GitLab project deploy key.
 type ProjectDeployKey struct {
-	ID                int        `json:"id"`
+	ID                int64      `json:"id"`
 	Title             string     `json:"title"`
 	Key               string     `json:"key"`
 	Fingerprint       string     `json:"fingerprint"`

@@ -46,7 +46,7 @@ var _ ImportServiceInterface = (*ImportService)(nil)
 // GitLab API docs:
 // https://docs.gitlab.com/api/import/#import-repository-from-github
 type GitHubImport struct {
-	ID                    int    `json:"id"`
+	ID                    int64  `json:"id"`
 	Name                  string `json:"name"`
 	FullPath              string `json:"full_path"`
 	FullName              string `json:"full_name"`
@@ -109,7 +109,7 @@ func (s *ImportService) ImportRepositoryFromGitHub(opt *ImportRepositoryFromGitH
 // GitLab API docs:
 // https://docs.gitlab.com/api/import/#cancel-github-project-import
 type CancelledGitHubImport struct {
-	ID                    int    `json:"id"`
+	ID                    int64  `json:"id"`
 	Name                  string `json:"name"`
 	FullPath              string `json:"full_path"`
 	FullName              string `json:"full_name"`
@@ -179,7 +179,7 @@ func (s *ImportService) ImportGitHubGistsIntoGitLabSnippets(opt *ImportGitHubGis
 // GitLab API docs:
 // https://docs.gitlab.com/api/import/#import-repository-from-bitbucket-server
 type BitbucketServerImport struct {
-	ID       int    `json:"id"`
+	ID       int64  `json:"id"`
 	Name     string `json:"name"`
 	FullPath string `json:"full_path"`
 	FullName string `json:"full_name"`
@@ -230,7 +230,7 @@ func (s *ImportService) ImportRepositoryFromBitbucketServer(opt *ImportRepositor
 // GitLab API docs:
 // https://docs.gitlab.com/api/import/#import-repository-from-bitbucket-cloud
 type BitbucketCloudImport struct {
-	ID                    int    `json:"id"`
+	ID                    int64  `json:"id"`
 	Name                  string `json:"name"`
 	FullPath              string `json:"full_path"`
 	FullName              string `json:"full_name"`

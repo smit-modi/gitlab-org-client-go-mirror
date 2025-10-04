@@ -30,8 +30,8 @@ type (
 		ListTopics(opt *ListTopicsOptions, options ...RequestOptionFunc) ([]*Topic, *Response, error)
 		GetTopic(topic int, options ...RequestOptionFunc) (*Topic, *Response, error)
 		CreateTopic(opt *CreateTopicOptions, options ...RequestOptionFunc) (*Topic, *Response, error)
-		UpdateTopic(topic int, opt *UpdateTopicOptions, options ...RequestOptionFunc) (*Topic, *Response, error)
-		DeleteTopic(topic int, options ...RequestOptionFunc) (*Response, error)
+		UpdateTopic(topic int64, opt *UpdateTopicOptions, options ...RequestOptionFunc) (*Topic, *Response, error)
+		DeleteTopic(topic int64, options ...RequestOptionFunc) (*Response, error)
 	}
 
 	// TopicsService handles communication with the topics related methods
@@ -49,7 +49,7 @@ var _ TopicsServiceInterface = (*TopicsService)(nil)
 //
 // GitLab API docs: https://docs.gitlab.com/api/topics/
 type Topic struct {
-	ID                 int    `json:"id"`
+	ID                 int64  `json:"id"`
 	Name               string `json:"name"`
 	Title              string `json:"title"`
 	Description        string `json:"description"`
@@ -186,7 +186,7 @@ type UpdateTopicOptions struct {
 //
 // GitLab API docs:
 // https://docs.gitlab.com/api/topics/#update-a-project-topic
-func (s *TopicsService) UpdateTopic(topic int, opt *UpdateTopicOptions, options ...RequestOptionFunc) (*Topic, *Response, error) {
+func (s *TopicsService) UpdateTopic(topic int64, opt *UpdateTopicOptions, options ...RequestOptionFunc) (*Topic, *Response, error) {
 	u := fmt.Sprintf("topics/%d", topic)
 
 	var err error
@@ -222,7 +222,7 @@ func (s *TopicsService) UpdateTopic(topic int, opt *UpdateTopicOptions, options 
 //
 // GitLab API docs:
 // https://docs.gitlab.com/api/topics/#delete-a-project-topic
-func (s *TopicsService) DeleteTopic(topic int, options ...RequestOptionFunc) (*Response, error) {
+func (s *TopicsService) DeleteTopic(topic int64, options ...RequestOptionFunc) (*Response, error) {
 	u := fmt.Sprintf("topics/%d", topic)
 
 	req, err := s.client.NewRequest(http.MethodDelete, u, nil, options)

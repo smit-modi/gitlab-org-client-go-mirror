@@ -51,11 +51,11 @@ var _ ResourceLabelEventsServiceInterface = (*ResourceLabelEventsService)(nil)
 // GitLab API docs:
 // https://docs.gitlab.com/api/resource_label_events/#get-single-issue-label-event
 type LabelEvent struct {
-	ID           int             `json:"id"`
+	ID           int64           `json:"id"`
 	Action       string          `json:"action"`
 	CreatedAt    *time.Time      `json:"created_at"`
 	ResourceType string          `json:"resource_type"`
-	ResourceID   int             `json:"resource_id"`
+	ResourceID   int64           `json:"resource_id"`
 	User         BasicUser       `json:"user"`
 	Label        LabelEventLabel `json:"label"`
 }
@@ -65,7 +65,7 @@ type LabelEvent struct {
 // GitLab API docs:
 // https://docs.gitlab.com/api/resource_label_events/#get-single-issue-label-event
 type LabelEventLabel struct {
-	ID          int    `json:"id"`
+	ID          int64  `json:"id"`
 	Name        string `json:"name"`
 	Color       string `json:"color"`
 	TextColor   string `json:"text_color"`

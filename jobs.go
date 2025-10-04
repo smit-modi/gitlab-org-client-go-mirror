@@ -70,7 +70,7 @@ type Job struct {
 	QueuedDuration    float64          `json:"queued_duration"`
 	ArtifactsExpireAt *time.Time       `json:"artifacts_expire_at"`
 	TagList           []string         `json:"tag_list"`
-	ID                int              `json:"id"`
+	ID                int64            `json:"id"`
 	Name              string           `json:"name"`
 	Pipeline          JobPipeline      `json:"pipeline"`
 	Ref               string           `json:"ref"`
@@ -103,7 +103,7 @@ type JobPipeline struct {
 type JobArtifact struct {
 	FileType   string `json:"file_type"`
 	Filename   string `json:"filename"`
-	Size       int    `json:"size"`
+	Size       int64  `json:"size"`
 	FileFormat string `json:"file_format"`
 }
 
@@ -112,14 +112,14 @@ type JobArtifact struct {
 // GitLab API docs: https://docs.gitlab.com/api/jobs/
 type JobArtifactsFile struct {
 	Filename string `json:"filename"`
-	Size     int    `json:"size"`
+	Size     int64  `json:"size"`
 }
 
 // JobRunner represents a ci build runner.
 //
 // GitLab API docs: https://docs.gitlab.com/api/jobs/
 type JobRunner struct {
-	ID          int    `json:"id"`
+	ID          int64  `json:"id"`
 	Description string `json:"description"`
 	Active      bool   `json:"active"`
 	IsShared    bool   `json:"is_shared"`

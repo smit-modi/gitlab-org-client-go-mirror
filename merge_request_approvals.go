@@ -53,9 +53,9 @@ var _ MergeRequestApprovalsServiceInterface = (*MergeRequestApprovalsService)(ni
 // GitLab API docs:
 // https://docs.gitlab.com/api/merge_request_approvals/#single-merge-request-approval
 type MergeRequestApprovals struct {
-	ID                             int                          `json:"id"`
-	IID                            int                          `json:"iid"`
-	ProjectID                      int                          `json:"project_id"`
+	ID                             int64                        `json:"id"`
+	IID                            int64                        `json:"iid"`
+	ProjectID                      int64                        `json:"project_id"`
 	Title                          string                       `json:"title"`
 	Description                    string                       `json:"description"`
 	State                          string                       `json:"state"`
@@ -63,9 +63,9 @@ type MergeRequestApprovals struct {
 	UpdatedAt                      *time.Time                   `json:"updated_at"`
 	MergeStatus                    string                       `json:"merge_status"`
 	Approved                       bool                         `json:"approved"`
-	ApprovalsBeforeMerge           int                          `json:"approvals_before_merge"`
-	ApprovalsRequired              int                          `json:"approvals_required"`
-	ApprovalsLeft                  int                          `json:"approvals_left"`
+	ApprovalsBeforeMerge           int64                        `json:"approvals_before_merge"`
+	ApprovalsRequired              int64                        `json:"approvals_required"`
+	ApprovalsLeft                  int64                        `json:"approvals_left"`
 	RequirePasswordToApprove       bool                         `json:"require_password_to_approve"`
 	ApprovedBy                     []*MergeRequestApproverUser  `json:"approved_by"`
 	SuggestedApprovers             []*BasicUser                 `json:"suggested_approvers"`
@@ -92,7 +92,7 @@ type MergeRequestApproverGroup struct {
 }
 
 type MergeRequestApproverNestedGroup struct {
-	ID                   int    `json:"id"`
+	ID                   int64  `json:"id"`
 	Name                 string `json:"name"`
 	Path                 string `json:"path"`
 	Description          string `json:"description"`
@@ -110,12 +110,12 @@ type MergeRequestApproverNestedGroup struct {
 // GitLab API docs:
 // https://docs.gitlab.com/api/merge_request_approvals/#get-merge-request-approval-rules
 type MergeRequestApprovalRule struct {
-	ID                   int                  `json:"id"`
+	ID                   int64                `json:"id"`
 	Name                 string               `json:"name"`
 	RuleType             string               `json:"rule_type"`
 	ReportType           string               `json:"report_type"`
 	EligibleApprovers    []*BasicUser         `json:"eligible_approvers"`
-	ApprovalsRequired    int                  `json:"approvals_required"`
+	ApprovalsRequired    int64                `json:"approvals_required"`
 	SourceRule           *ProjectApprovalRule `json:"source_rule"`
 	Users                []*BasicUser         `json:"users"`
 	Groups               []*Group             `json:"groups"`

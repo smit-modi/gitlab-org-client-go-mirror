@@ -29,7 +29,7 @@ var _ MergeTrainsServiceInterface = (*MergeTrainsService)(nil)
 //
 // GitLab API docs: https://docs.gitlab.com/api/merge_trains/
 type MergeTrain struct {
-	ID           int                     `json:"id"`
+	ID           int64                   `json:"id"`
 	MergeRequest *MergeTrainMergeRequest `json:"merge_request"`
 	User         *BasicUser              `json:"user"`
 	Pipeline     *Pipeline               `json:"pipeline"`
@@ -38,16 +38,16 @@ type MergeTrain struct {
 	TargetBranch string                  `json:"target_branch"`
 	Status       string                  `json:"status"`
 	MergedAt     *time.Time              `json:"merged_at"`
-	Duration     int                     `json:"duration"`
+	Duration     int64                   `json:"duration"`
 }
 
 // MergeTrainMergeRequest represents a Gitlab merge request inside merge train.
 //
 // GitLab API docs: https://docs.gitlab.com/api/merge_trains/
 type MergeTrainMergeRequest struct {
-	ID          int        `json:"id"`
-	IID         int        `json:"iid"`
-	ProjectID   int        `json:"project_id"`
+	ID          int64      `json:"id"`
+	IID         int64      `json:"iid"`
+	ProjectID   int64      `json:"project_id"`
 	Title       string     `json:"title"`
 	Description string     `json:"description"`
 	State       string     `json:"state"`

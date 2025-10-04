@@ -48,7 +48,7 @@ var _ GroupMembersServiceInterface = (*GroupMembersService)(nil)
 //
 // GitLab API docs: https://docs.gitlab.com/api/members/
 type GroupMember struct {
-	ID                int                      `json:"id"`
+	ID                int64                    `json:"id"`
 	Username          string                   `json:"username"`
 	Name              string                   `json:"name"`
 	State             string                   `json:"state"`
@@ -70,7 +70,7 @@ type GroupMember struct {
 type GroupMemberSAMLIdentity struct {
 	ExternUID      string `json:"extern_uid"`
 	Provider       string `json:"provider"`
-	SAMLProviderID int    `json:"saml_provider_id"`
+	SAMLProviderID int64  `json:"saml_provider_id"`
 }
 
 // BillableGroupMember represents a GitLab billable group member.
@@ -78,7 +78,7 @@ type GroupMemberSAMLIdentity struct {
 // GitLab API docs:
 // https://docs.gitlab.com/api/members/#list-all-billable-members-of-a-group
 type BillableGroupMember struct {
-	ID             int        `json:"id"`
+	ID             int64      `json:"id"`
 	Username       string     `json:"username"`
 	Name           string     `json:"name"`
 	State          string     `json:"state"`
@@ -98,8 +98,8 @@ type BillableGroupMember struct {
 // GitLab API docs:
 // https://docs.gitlab.com/api/members/#list-memberships-for-a-billable-member-of-a-group
 type BillableUserMembership struct {
-	ID               int                 `json:"id"`
-	SourceID         int                 `json:"source_id"`
+	ID               int64               `json:"id"`
+	SourceID         int64               `json:"source_id"`
 	SourceFullName   string              `json:"source_full_name"`
 	SourceMembersURL string              `json:"source_members_url"`
 	CreatedAt        *time.Time          `json:"created_at"`

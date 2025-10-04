@@ -56,7 +56,7 @@ var _ ProjectClustersServiceInterface = (*ProjectClustersService)(nil)
 //
 // GitLab API docs: https://docs.gitlab.com/api/project_clusters/
 type ProjectCluster struct {
-	ID                 int                 `json:"id"`
+	ID                 int64               `json:"id"`
 	Name               string              `json:"name"`
 	Domain             string              `json:"domain"`
 	CreatedAt          *time.Time          `json:"created_at"`
@@ -88,7 +88,7 @@ type PlatformKubernetes struct {
 // ManagementProject represents a GitLab Project Cluster management_project.
 // Deprecated: in GitLab 14.5, to be removed in 19.0
 type ManagementProject struct {
-	ID                int        `json:"id"`
+	ID                int64      `json:"id"`
 	Description       string     `json:"description"`
 	Name              string     `json:"name"`
 	NameWithNamespace string     `json:"name_with_namespace"`

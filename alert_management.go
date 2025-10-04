@@ -46,7 +46,7 @@ var _ AlertManagementServiceInterface = (*AlertManagementService)(nil)
 // GitLab API docs:
 // https://docs.gitlab.com/api/alert_management_alerts/
 type MetricImage struct {
-	ID        int        `json:"id"`
+	ID        int64      `json:"id"`
 	CreatedAt *time.Time `json:"created_at"`
 	Filename  string     `json:"filename"`
 	FilePath  string     `json:"file_path"`

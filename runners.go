@@ -65,7 +65,7 @@ var _ RunnersServiceInterface = (*RunnersService)(nil)
 //
 // GitLab API docs: https://docs.gitlab.com/api/runners/
 type Runner struct {
-	ID             int        `json:"id"`
+	ID             int64      `json:"id"`
 	Description    string     `json:"description"`
 	Paused         bool       `json:"paused"`
 	IsShared       bool       `json:"is_shared"`
@@ -89,7 +89,7 @@ type Runner struct {
 type RunnerDetails struct {
 	Paused          bool                   `json:"paused"`
 	Description     string                 `json:"description"`
-	ID              int                    `json:"id"`
+	ID              int64                  `json:"id"`
 	IsShared        bool                   `json:"is_shared"`
 	RunnerType      string                 `json:"runner_type"`
 	ContactedAt     *time.Time             `json:"contacted_at"`
@@ -103,7 +103,7 @@ type RunnerDetails struct {
 	RunUntagged     bool                   `json:"run_untagged"`
 	Locked          bool                   `json:"locked"`
 	AccessLevel     string                 `json:"access_level"`
-	MaximumTimeout  int                    `json:"maximum_timeout"`
+	MaximumTimeout  int64                  `json:"maximum_timeout"`
 	Groups          []RunnerDetailsGroup   `json:"groups"`
 
 	// Deprecated: for removal in v5 of the API, see GraphQL resource CiRunnerManager instead
@@ -129,7 +129,7 @@ type RunnerDetails struct {
 //
 // GitLab API docs: https://docs.gitlab.com/api/runners/
 type RunnerDetailsProject struct {
-	ID                int    `json:"id"`
+	ID                int64  `json:"id"`
 	Name              string `json:"name"`
 	NameWithNamespace string `json:"name_with_namespace"`
 	Path              string `json:"path"`
@@ -140,7 +140,7 @@ type RunnerDetailsProject struct {
 //
 // GitLab API docs: https://docs.gitlab.com/api/runners/
 type RunnerDetailsGroup struct {
-	ID     int    `json:"id"`
+	ID     int64  `json:"id"`
 	Name   string `json:"name"`
 	WebURL string `json:"web_url"`
 }
@@ -361,7 +361,7 @@ func (s *RunnersService) ListProjectRunners(pid any, opt *ListProjectRunnersOpti
 // GitLab API docs:
 // https://docs.gitlab.com/api/runners/#assign-a-runner-to-project
 type EnableProjectRunnerOptions struct {
-	RunnerID int `json:"runner_id"`
+	RunnerID int64 `json:"runner_id"`
 }
 
 // EnableProjectRunner enables an available specific runner in the project.

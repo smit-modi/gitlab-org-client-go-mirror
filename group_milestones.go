@@ -49,9 +49,9 @@ var _ GroupMilestonesServiceInterface = (*GroupMilestonesService)(nil)
 //
 // GitLab API docs: https://docs.gitlab.com/api/group_milestones/
 type GroupMilestone struct {
-	ID          int        `json:"id"`
-	IID         int        `json:"iid"`
-	GroupID     int        `json:"group_id"`
+	ID          int64      `json:"id"`
+	IID         int64      `json:"iid"`
+	GroupID     int64      `json:"group_id"`
 	Title       string     `json:"title"`
 	Description string     `json:"description"`
 	StartDate   *ISOTime   `json:"start_date"`

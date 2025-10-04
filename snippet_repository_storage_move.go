@@ -49,7 +49,7 @@ var _ SnippetRepositoryStorageMoveServiceInterface = (*SnippetRepositoryStorageM
 // GitLab API docs:
 // https://docs.gitlab.com/api/snippet_repository_storage_moves/
 type SnippetRepositoryStorageMove struct {
-	ID                     int                `json:"id"`
+	ID                     int64              `json:"id"`
 	CreatedAt              *time.Time         `json:"created_at"`
 	State                  string             `json:"state"`
 	SourceStorageName      string             `json:"source_storage_name"`
@@ -58,13 +58,13 @@ type SnippetRepositoryStorageMove struct {
 }
 
 type RepositorySnippet struct {
-	ID            int             `json:"id"`
+	ID            int64           `json:"id"`
 	Title         string          `json:"title"`
 	Description   string          `json:"description"`
 	Visibility    VisibilityValue `json:"visibility"`
 	UpdatedAt     *time.Time      `json:"updated_at"`
 	CreatedAt     *time.Time      `json:"created_at"`
-	ProjectID     int             `json:"project_id"`
+	ProjectID     int64           `json:"project_id"`
 	WebURL        string          `json:"web_url"`
 	RawURL        string          `json:"raw_url"`
 	SSHURLToRepo  string          `json:"ssh_url_to_repo"`

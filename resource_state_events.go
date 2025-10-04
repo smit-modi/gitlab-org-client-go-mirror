@@ -45,11 +45,11 @@ var _ ResourceStateEventsServiceInterface = (*ResourceStateEventsService)(nil)
 //
 // GitLab API docs: https://docs.gitlab.com/api/resource_state_events/
 type StateEvent struct {
-	ID           int            `json:"id"`
+	ID           int64          `json:"id"`
 	User         *BasicUser     `json:"user"`
 	CreatedAt    *time.Time     `json:"created_at"`
 	ResourceType string         `json:"resource_type"`
-	ResourceID   int            `json:"resource_id"`
+	ResourceID   int64          `json:"resource_id"`
 	State        EventTypeValue `json:"state"`
 }
 

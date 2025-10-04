@@ -50,13 +50,13 @@ var _ IssueBoardsServiceInterface = (*IssueBoardsService)(nil)
 //
 // GitLab API docs: https://docs.gitlab.com/api/boards/
 type IssueBoard struct {
-	ID        int             `json:"id"`
+	ID        int64           `json:"id"`
 	Name      string          `json:"name"`
 	Project   *Project        `json:"project"`
 	Milestone *Milestone      `json:"milestone"`
 	Assignee  *BasicUser      `json:"assignee"`
 	Lists     []*BoardList    `json:"lists"`
-	Weight    int             `json:"weight"`
+	Weight    int64           `json:"weight"`
 	Labels    []*LabelDetails `json:"labels"`
 }
 
@@ -68,14 +68,14 @@ func (b IssueBoard) String() string {
 //
 // GitLab API docs: https://docs.gitlab.com/api/boards/
 type BoardList struct {
-	ID             int                `json:"id"`
+	ID             int64              `json:"id"`
 	Assignee       *BoardListAssignee `json:"assignee"`
 	Iteration      *ProjectIteration  `json:"iteration"`
 	Label          *Label             `json:"label"`
-	MaxIssueCount  int                `json:"max_issue_count"`
-	MaxIssueWeight int                `json:"max_issue_weight"`
+	MaxIssueCount  int64              `json:"max_issue_count"`
+	MaxIssueWeight int64              `json:"max_issue_weight"`
 	Milestone      *Milestone         `json:"milestone"`
-	Position       int                `json:"position"`
+	Position       int64              `json:"position"`
 }
 
 func (b BoardList) String() string {
@@ -86,7 +86,7 @@ func (b BoardList) String() string {
 //
 // GitLab API docs: https://docs.gitlab.com/api/boards/
 type BoardListAssignee struct {
-	ID       int    `json:"id"`
+	ID       int64  `json:"id"`
 	Name     string `json:"name"`
 	Username string `json:"username"`
 }

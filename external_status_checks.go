@@ -45,24 +45,24 @@ type (
 var _ ExternalStatusChecksServiceInterface = (*ExternalStatusChecksService)(nil)
 
 type MergeStatusCheck struct {
-	ID          int    `json:"id"`
+	ID          int64  `json:"id"`
 	Name        string `json:"name"`
 	ExternalURL string `json:"external_url"`
 	Status      string `json:"status"`
 }
 
 type ProjectStatusCheck struct {
-	ID                int                          `json:"id"`
+	ID                int64                        `json:"id"`
 	Name              string                       `json:"name"`
-	ProjectID         int                          `json:"project_id"`
+	ProjectID         int64                        `json:"project_id"`
 	ExternalURL       string                       `json:"external_url"`
 	HMAC              bool                         `json:"hmac"`
 	ProtectedBranches []StatusCheckProtectedBranch `json:"protected_branches"`
 }
 
 type StatusCheckProtectedBranch struct {
-	ID                        int        `json:"id"`
-	ProjectID                 int        `json:"project_id"`
+	ID                        int64      `json:"id"`
+	ProjectID                 int64      `json:"project_id"`
 	Name                      string     `json:"name"`
 	CreatedAt                 *time.Time `json:"created_at"`
 	UpdatedAt                 *time.Time `json:"updated_at"`
