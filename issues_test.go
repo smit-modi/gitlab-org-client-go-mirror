@@ -105,7 +105,7 @@ func TestReorderIssue(t *testing.T) {
 		fmt.Fprint(w, `{"id":1, "title" : "Reordered issue", "description": "This is the description of a reordered issue", "author" : {"id" : 1, "name": "corrie"}, "assignees":[{"id":1}]}`)
 	})
 
-	afterID := 100
+	afterID := int64(100)
 	opt := ReorderIssueOptions{MoveAfterID: &afterID}
 
 	issue, _, err := client.Issues.ReorderIssue("1", 5, &opt)
@@ -135,7 +135,7 @@ func TestMoveIssue(t *testing.T) {
 		mustWriteHTTPResponse(t, w, "testdata/issue_move.json")
 	})
 
-	issue, _, err := client.Issues.MoveIssue("1", 11, &MoveIssueOptions{ToProjectID: Ptr(5)})
+	issue, _, err := client.Issues.MoveIssue("1", 11, &MoveIssueOptions{ToProjectID: Ptr(int64(5))})
 	if err != nil {
 		t.Fatal(err)
 	}

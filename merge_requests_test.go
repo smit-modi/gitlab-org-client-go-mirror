@@ -131,7 +131,7 @@ func TestGetMergeRequest(t *testing.T) {
 	require.Equal(t, []*BasicUser{&tk}, mergeRequest.Reviewers)
 	require.Equal(t, mergeRequest.Labels, labels)
 	require.True(t, mergeRequest.Squash)
-	require.Equal(t, 245, mergeRequest.UserNotesCount)
+	require.Equal(t, int64(245), mergeRequest.UserNotesCount)
 	require.Equal(t, mergeRequest.Pipeline, &pipelineBasic)
 	require.Equal(t, mergeRequest.HeadPipeline, &pipelineDetailed)
 	mrCreation := time.Date(2019, time.July, 11, 22, 34, 43, 500000000, time.UTC)
@@ -188,7 +188,7 @@ func TestListProjectMergeRequests(t *testing.T) {
 	allCreatedAfter := time.Date(2019, time.August, 17, 0, 0, 0, 0, time.UTC)
 
 	for _, mr := range mergeRequests {
-		require.Equal(t, 278964, mr.ProjectID)
+		require.Equal(t, int64(278964), mr.ProjectID)
 		require.Contains(t, validStates, mr.State)
 		assert.Less(t, mr.CreatedAt.Unix(), allCreatedBefore.Unix())
 		assert.Greater(t, mr.CreatedAt.Unix(), allCreatedAfter.Unix())
@@ -245,7 +245,7 @@ func TestListProjectMergeRequestsAuthorUsername(t *testing.T) {
 	allCreatedAfter := time.Date(2019, time.August, 17, 0, 0, 0, 0, time.UTC)
 
 	for _, mr := range mergeRequests {
-		require.Equal(t, 278964, mr.ProjectID)
+		require.Equal(t, int64(278964), mr.ProjectID)
 		require.Contains(t, validStates, mr.State)
 		assert.Less(t, mr.CreatedAt.Unix(), allCreatedBefore.Unix())
 		assert.Greater(t, mr.CreatedAt.Unix(), allCreatedAfter.Unix())
@@ -302,7 +302,7 @@ func TestListProjectMergeRequestsNotAuthorUsername(t *testing.T) {
 	allCreatedAfter := time.Date(2019, time.August, 17, 0, 0, 0, 0, time.UTC)
 
 	for _, mr := range mergeRequests {
-		require.Equal(t, 278964, mr.ProjectID)
+		require.Equal(t, int64(278964), mr.ProjectID)
 		require.Contains(t, validStates, mr.State)
 		assert.Less(t, mr.CreatedAt.Unix(), allCreatedBefore.Unix())
 		assert.Greater(t, mr.CreatedAt.Unix(), allCreatedAfter.Unix())
@@ -326,7 +326,7 @@ func TestCreateMergeRequestPipeline(t *testing.T) {
 		t.Errorf("MergeRequests.CreateMergeRequestPipeline returned error: %v", err)
 	}
 
-	assert.Equal(t, 1, pipeline.ID)
+	assert.Equal(t, int64(1), pipeline.ID)
 	assert.Equal(t, "pending", pipeline.Status)
 }
 

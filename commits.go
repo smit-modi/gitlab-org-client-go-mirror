@@ -385,7 +385,7 @@ func (s *CommitsService) GetCommitComments(pid any, sha string, opt *GetCommitCo
 type PostCommitCommentOptions struct {
 	Note     *string `url:"note,omitempty" json:"note,omitempty"`
 	Path     *string `url:"path" json:"path"`
-	Line     *int    `url:"line" json:"line"`
+	Line     *int64  `url:"line" json:"line"`
 	LineType *string `url:"line_type" json:"line_type"`
 }
 
@@ -424,7 +424,7 @@ type GetCommitStatusesOptions struct {
 	Ref        *string `url:"ref,omitempty" json:"ref,omitempty"`
 	Stage      *string `url:"stage,omitempty" json:"stage,omitempty"`
 	Name       *string `url:"name,omitempty" json:"name,omitempty"`
-	PipelineID *int    `url:"pipeline_id,omitempty" json:"pipeline_id,omitempty"`
+	PipelineID *int64  `url:"pipeline_id,omitempty" json:"pipeline_id,omitempty"`
 	All        *bool   `url:"all,omitempty" json:"all,omitempty"`
 }
 
@@ -483,7 +483,7 @@ type SetCommitStatusOptions struct {
 	TargetURL   *string         `url:"target_url,omitempty" json:"target_url,omitempty"`
 	Description *string         `url:"description,omitempty" json:"description,omitempty"`
 	Coverage    *float64        `url:"coverage,omitempty" json:"coverage,omitempty"`
-	PipelineID  *int            `url:"pipeline_id,omitempty" json:"pipeline_id,omitempty"`
+	PipelineID  *int64          `url:"pipeline_id,omitempty" json:"pipeline_id,omitempty"`
 }
 
 // SetCommitStatus sets the status of a commit in a project.

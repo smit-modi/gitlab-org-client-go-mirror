@@ -43,7 +43,7 @@ func mergeRequestsExample() {
 	}
 
 	approveOpts := &gitlab.ApproveMergeRequestOptions{}
-	_, _, err = git.MergeRequestApprovals.ApproveMergeRequest(projectID, int(mergeRequest.IID), approveOpts)
+	_, _, err = git.MergeRequestApprovals.ApproveMergeRequest(projectID, int64(mergeRequest.IID), approveOpts)
 	if err != nil {
 		log.Printf("Failed to approve merge request: %v\n", err)
 	} else {
@@ -53,7 +53,7 @@ func mergeRequestsExample() {
 	commentOpts := &gitlab.CreateMergeRequestNoteOptions{
 		Body: gitlab.Ptr("This is a comment on the merge request."),
 	}
-	comment, _, err := git.Notes.CreateMergeRequestNote(projectID, int(mergeRequest.IID), commentOpts)
+	comment, _, err := git.Notes.CreateMergeRequestNote(projectID, int64(mergeRequest.IID), commentOpts)
 	if err != nil {
 		log.Fatal(err)
 	}

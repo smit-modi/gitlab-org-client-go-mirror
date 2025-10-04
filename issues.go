@@ -221,14 +221,14 @@ type ListIssuesOptions struct {
 	AuthorID            *int64           `url:"author_id,omitempty" json:"author_id,omitempty"`
 	AuthorUsername      *string          `url:"author_username,omitempty" json:"author_username,omitempty"`
 	NotAuthorUsername   *string          `url:"not[author_username],omitempty" json:"not[author_username],omitempty"`
-	NotAuthorID         *[]int           `url:"not[author_id],omitempty" json:"not[author_id],omitempty"`
+	NotAuthorID         *[]int64         `url:"not[author_id],omitempty" json:"not[author_id],omitempty"`
 	AssigneeID          *AssigneeIDValue `url:"assignee_id,omitempty" json:"assignee_id,omitempty"`
-	NotAssigneeID       *[]int           `url:"not[assignee_id],omitempty" json:"not[assignee_id],omitempty"`
+	NotAssigneeID       *[]int64         `url:"not[assignee_id],omitempty" json:"not[assignee_id],omitempty"`
 	AssigneeUsername    *string          `url:"assignee_username,omitempty" json:"assignee_username,omitempty"`
 	NotAssigneeUsername *string          `url:"not[assignee_username],omitempty" json:"not[assignee_username],omitempty"`
 	MyReactionEmoji     *string          `url:"my_reaction_emoji,omitempty" json:"my_reaction_emoji,omitempty"`
 	NotMyReactionEmoji  *[]string        `url:"not[my_reaction_emoji],omitempty" json:"not[my_reaction_emoji],omitempty"`
-	IIDs                *[]int           `url:"iids[],omitempty" json:"iids,omitempty"`
+	IIDs                *[]int64         `url:"iids[],omitempty" json:"iids,omitempty"`
 	In                  *string          `url:"in,omitempty" json:"in,omitempty"`
 	NotIn               *string          `url:"not[in],omitempty" json:"not[in],omitempty"`
 	OrderBy             *string          `url:"order_by,omitempty" json:"order_by,omitempty"`
@@ -273,7 +273,7 @@ type ListGroupIssuesOptions struct {
 	Labels            *LabelOptions `url:"labels,comma,omitempty" json:"labels,omitempty"`
 	NotLabels         *LabelOptions `url:"not[labels],comma,omitempty" json:"not[labels],omitempty"`
 	WithLabelDetails  *bool         `url:"with_labels_details,omitempty" json:"with_labels_details,omitempty"`
-	IIDs              *[]int        `url:"iids[],omitempty" json:"iids,omitempty"`
+	IIDs              *[]int64      `url:"iids[],omitempty" json:"iids,omitempty"`
 	Milestone         *string       `url:"milestone,omitempty" json:"milestone,omitempty"`
 	NotMilestone      *string       `url:"not[milestone],omitempty" json:"not[milestone],omitempty"`
 	Scope             *string       `url:"scope,omitempty" json:"scope,omitempty"`
@@ -337,7 +337,7 @@ func (s *IssuesService) ListGroupIssues(pid any, opt *ListGroupIssuesOptions, op
 // GitLab API docs: https://docs.gitlab.com/api/issues/#list-project-issues
 type ListProjectIssuesOptions struct {
 	ListOptions
-	IIDs                *[]int        `url:"iids[],omitempty" json:"iids,omitempty"`
+	IIDs                *[]int64      `url:"iids[],omitempty" json:"iids,omitempty"`
 	State               *string       `url:"state,omitempty" json:"state,omitempty"`
 	Labels              *LabelOptions `url:"labels,comma,omitempty" json:"labels,omitempty"`
 	NotLabels           *LabelOptions `url:"not[labels],comma,omitempty" json:"not[labels],omitempty"`
@@ -447,7 +447,7 @@ type CreateIssueOptions struct {
 	Title                              *string       `url:"title,omitempty" json:"title,omitempty"`
 	Description                        *string       `url:"description,omitempty" json:"description,omitempty"`
 	Confidential                       *bool         `url:"confidential,omitempty" json:"confidential,omitempty"`
-	AssigneeIDs                        *[]int        `url:"assignee_ids,omitempty" json:"assignee_ids,omitempty"`
+	AssigneeIDs                        *[]int64      `url:"assignee_ids,omitempty" json:"assignee_ids,omitempty"`
 	MilestoneID                        *int64        `url:"milestone_id,omitempty" json:"milestone_id,omitempty"`
 	Labels                             *LabelOptions `url:"labels,comma,omitempty" json:"labels,omitempty"`
 	CreatedAt                          *time.Time    `url:"created_at,omitempty" json:"created_at,omitempty"`
@@ -493,7 +493,7 @@ type UpdateIssueOptions struct {
 	Title            *string       `url:"title,omitempty" json:"title,omitempty"`
 	Description      *string       `url:"description,omitempty" json:"description,omitempty"`
 	Confidential     *bool         `url:"confidential,omitempty" json:"confidential,omitempty"`
-	AssigneeIDs      *[]int        `url:"assignee_ids,omitempty" json:"assignee_ids,omitempty"`
+	AssigneeIDs      *[]int64      `url:"assignee_ids,omitempty" json:"assignee_ids,omitempty"`
 	MilestoneID      *int64        `url:"milestone_id,omitempty" json:"milestone_id,omitempty"`
 	Labels           *LabelOptions `url:"labels,comma,omitempty" json:"labels,omitempty"`
 	AddLabels        *LabelOptions `url:"add_labels,comma,omitempty" json:"add_labels,omitempty"`
@@ -611,8 +611,8 @@ func (s *IssuesService) DeleteIssue(pid any, issue int64, options ...RequestOpti
 //
 // GitLab API docs: https://docs.gitlab.com/api/issues/#reorder-an-issue
 type ReorderIssueOptions struct {
-	MoveAfterID  *int `url:"move_after_id,omitempty" json:"move_after_id,omitempty"`
-	MoveBeforeID *int `url:"move_before_id,omitempty" json:"move_before_id,omitempty"`
+	MoveAfterID  *int64 `url:"move_after_id,omitempty" json:"move_after_id,omitempty"`
+	MoveBeforeID *int64 `url:"move_before_id,omitempty" json:"move_before_id,omitempty"`
 }
 
 // ReorderIssue reorders an issue.
@@ -643,7 +643,7 @@ func (s *IssuesService) ReorderIssue(pid any, issue int64, opt *ReorderIssueOpti
 //
 // GitLab API docs: https://docs.gitlab.com/api/issues/#move-an-issue
 type MoveIssueOptions struct {
-	ToProjectID *int `url:"to_project_id,omitempty" json:"to_project_id,omitempty"`
+	ToProjectID *int64 `url:"to_project_id,omitempty" json:"to_project_id,omitempty"`
 }
 
 // MoveIssue updates an existing project issue. This function is also used

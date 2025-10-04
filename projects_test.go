@@ -1240,8 +1240,8 @@ func TestCreateProjectApprovalRule(t *testing.T) {
 	opt := &CreateProjectLevelRuleOptions{
 		Name:              Ptr("security"),
 		ApprovalsRequired: Ptr(int64(3)),
-		UserIDs:           &[]int{5, 50},
-		GroupIDs:          &[]int{5},
+		UserIDs:           &[]int64{5, 50},
+		GroupIDs:          &[]int64{5},
 		ReportType:        Ptr("code_coverage"),
 		Usernames:         &([]string{"some-cool-user"}),
 	}
