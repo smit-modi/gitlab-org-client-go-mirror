@@ -274,7 +274,7 @@ func TestTransferSubGroup(t *testing.T) {
 		})
 
 	opt := &TransferSubGroupOptions{
-		GroupID: Ptr(2),
+		GroupID: Ptr(int64(2)),
 	}
 
 	group, _, err := client.Groups.TransferSubGroup(1, opt)

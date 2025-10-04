@@ -56,8 +56,8 @@ func TestListRunnersJobs(t *testing.T) {
 	}
 
 	pipeline := JobPipeline{
-		ID:        8777,
-		ProjectID: 3252,
+		ID:        int64(8777),
+		ProjectID: int64(3252),
 		Ref:       DefaultBranch,
 		Sha:       "6c016b801a88f4bd31f927fc045b5c746a6f823e",
 		Status:    "failed",

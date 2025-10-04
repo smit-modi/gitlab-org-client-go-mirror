@@ -114,10 +114,10 @@ func TestGetMergeRequest(t *testing.T) {
 
 	require.NoError(t, err)
 
-	require.Equal(t, 33092005, mergeRequest.ID)
+	require.Equal(t, int64(33092005), mergeRequest.ID)
 	require.Equal(t, "8e0b45049b6253b8984cde9241830d2851168142", mergeRequest.SHA)
-	require.Equal(t, 14656, mergeRequest.IID)
-	require.Equal(t, 278964, mergeRequest.ProjectID)
+	require.Equal(t, int64(14656), mergeRequest.IID)
+	require.Equal(t, int64(278964), mergeRequest.ProjectID)
 	require.Equal(t, "delete-designs-v2", mergeRequest.SourceBranch)
 	require.Equal(t, 9, mergeRequest.TaskCompletionStatus.Count)
 	require.Equal(t, 8, mergeRequest.TaskCompletionStatus.CompletedCount)
@@ -562,7 +562,7 @@ func TestCreateMergeRequestDependency(t *testing.T) {
 	mux, client := setup(t)
 	const project = "12345"
 	const mergeRequest = 1
-	blockingMergeRequest := int(2)
+	blockingMergeRequest := int64(2)
 
 	path := fmt.Sprintf("/%sprojects/%s/merge_requests/%d/blocks", apiVersionPath, project, mergeRequest)
 	mux.HandleFunc(path, func(w http.ResponseWriter, r *http.Request) {

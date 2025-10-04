@@ -74,7 +74,7 @@ type Commit struct {
 	Stats            *CommitStats      `json:"stats"`
 	Status           *BuildStateValue  `json:"status"`
 	LastPipeline     *PipelineInfo     `json:"last_pipeline"`
-	ProjectID        int               `json:"project_id"`
+	ProjectID        int64             `json:"project_id"`
 	Trailers         map[string]string `json:"trailers"`
 	ExtendedTrailers map[string]string `json:"extended_trailers"`
 	WebURL           string            `json:"web_url"`
@@ -84,9 +84,9 @@ type Commit struct {
 //
 // GitLab API docs: https://docs.gitlab.com/api/commits/
 type CommitStats struct {
-	Additions int `json:"additions"`
-	Deletions int `json:"deletions"`
-	Total     int `json:"total"`
+	Additions int64 `json:"additions"`
+	Deletions int64 `json:"deletions"`
+	Total     int64 `json:"total"`
 }
 
 func (c Commit) String() string {
@@ -324,14 +324,14 @@ func (s *CommitsService) GetCommitDiff(pid any, sha string, opt *GetCommitDiffOp
 type CommitComment struct {
 	Note     string `json:"note"`
 	Path     string `json:"path"`
-	Line     int    `json:"line"`
+	Line     int64  `json:"line"`
 	LineType string `json:"line_type"`
 	Author   Author `json:"author"`
 }
 
 // Author represents a GitLab commit author
 type Author struct {
-	ID        int        `json:"id"`
+	ID        int64      `json:"id"`
 	Username  string     `json:"username"`
 	Email     string     `json:"email"`
 	Name      string     `json:"name"`
@@ -432,7 +432,7 @@ type GetCommitStatusesOptions struct {
 //
 // GitLab API docs: https://docs.gitlab.com/api/commits/#commit-status
 type CommitStatus struct {
-	ID           int        `json:"id"`
+	ID           int64      `json:"id"`
 	SHA          string     `json:"sha"`
 	Ref          string     `json:"ref"`
 	Status       string     `json:"status"`
@@ -442,7 +442,7 @@ type CommitStatus struct {
 	Name         string     `json:"name"`
 	AllowFailure bool       `json:"allow_failure"`
 	Coverage     float64    `json:"coverage"`
-	PipelineID   int        `json:"pipeline_id"`
+	PipelineID   int64      `json:"pipeline_id"`
 	Author       Author     `json:"author"`
 	Description  string     `json:"description"`
 	TargetURL    string     `json:"target_url"`
@@ -604,12 +604,12 @@ func (s *CommitsService) RevertCommit(pid any, sha string, opt *RevertCommitOpti
 // GitLab API docs:
 // https://docs.gitlab.com/api/commits/#get-signature-of-a-commit
 type GPGSignature struct {
-	KeyID              int    `json:"gpg_key_id"`
+	KeyID              int64  `json:"gpg_key_id"`
 	KeyPrimaryKeyID    string `json:"gpg_key_primary_keyid"`
 	KeyUserName        string `json:"gpg_key_user_name"`
 	KeyUserEmail       string `json:"gpg_key_user_email"`
 	VerificationStatus string `json:"verification_status"`
-	KeySubkeyID        int    `json:"gpg_key_subkey_id"`
+	KeySubkeyID        int64  `json:"gpg_key_subkey_id"`
 }
 
 // GetGPGSignature gets a GPG signature of a commit.
