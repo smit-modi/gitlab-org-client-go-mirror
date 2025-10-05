@@ -48,7 +48,7 @@ var _ ProjectMirrorServiceInterface = (*ProjectMirrorService)(nil)
 // GitLAb API docs: https://docs.gitlab.com/api/remote_mirrors/
 type ProjectMirror struct {
 	Enabled                bool       `json:"enabled"`
-	ID                     int        `json:"id"`
+	ID                     int64      `json:"id"`
 	LastError              string     `json:"last_error"`
 	LastSuccessfulUpdateAt *time.Time `json:"last_successful_update_at"`
 	LastUpdateAt           *time.Time `json:"last_update_at"`

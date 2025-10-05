@@ -51,7 +51,7 @@ type BroadcastMessage struct {
 	StartsAt           *time.Time         `json:"starts_at"`
 	EndsAt             *time.Time         `json:"ends_at"`
 	Font               string             `json:"font"`
-	ID                 int                `json:"id"`
+	ID                 int64              `json:"id"`
 	Active             bool               `json:"active"`
 	TargetAccessLevels []AccessLevelValue `json:"target_access_levels"`
 	TargetPath         string             `json:"target_path"`

@@ -45,7 +45,7 @@ var _ ReleaseLinksServiceInterface = (*ReleaseLinksService)(nil)
 //
 // GitLab API docs: https://docs.gitlab.com/api/releases/links/
 type ReleaseLink struct {
-	ID             int           `json:"id"`
+	ID             int64         `json:"id"`
 	Name           string        `json:"name"`
 	URL            string        `json:"url"`
 	DirectAssetURL string        `json:"direct_asset_url"`

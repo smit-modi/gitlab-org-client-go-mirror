@@ -56,7 +56,7 @@ var _ InstanceClustersServiceInterface = (*InstanceClustersService)(nil)
 //
 // GitLab API docs: https://docs.gitlab.com/api/instance_clusters/
 type InstanceCluster struct {
-	ID                 int                 `json:"id"`
+	ID                 int64               `json:"id"`
 	Name               string              `json:"name"`
 	Domain             string              `json:"domain"`
 	Managed            bool                `json:"managed"`

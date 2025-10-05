@@ -44,7 +44,7 @@ var _ GroupEpicBoardsServiceInterface = (*GroupEpicBoardsService)(nil)
 // GitLab API docs:
 // https://docs.gitlab.com/api/group_epic_boards/
 type GroupEpicBoard struct {
-	ID     int             `json:"id"`
+	ID     int64           `json:"id"`
 	Name   string          `json:"name"`
 	Group  *Group          `json:"group"`
 	Labels []*LabelDetails `json:"labels"`

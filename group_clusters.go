@@ -56,7 +56,7 @@ var _ GroupClustersServiceInterface = (*GroupClustersService)(nil)
 //
 // GitLab API docs: https://docs.gitlab.com/api/group_clusters/
 type GroupCluster struct {
-	ID                 int                 `json:"id"`
+	ID                 int64               `json:"id"`
 	Name               string              `json:"name"`
 	Domain             string              `json:"domain"`
 	CreatedAt          *time.Time          `json:"created_at"`

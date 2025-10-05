@@ -1229,7 +1229,7 @@ type JiraServiceProperties struct {
 	Username                     string   `json:"username" `
 	Password                     string   `json:"password" `
 	Active                       bool     `json:"active"`
-	JiraAuthType                 int      `json:"jira_auth_type"`
+	JiraAuthType                 int64    `json:"jira_auth_type"`
 	JiraIssuePrefix              string   `json:"jira_issue_prefix"`
 	JiraIssueRegex               string   `json:"jira_issue_regex"`
 	JiraIssueTransitionAutomatic bool     `json:"jira_issue_transition_automatic"`

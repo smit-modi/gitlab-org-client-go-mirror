@@ -421,7 +421,7 @@ func TestUnmarshal(t *testing.T) {
 	err := json.Unmarshal([]byte(jsonObject), &env)
 
 	if assert.NoError(t, err) {
-		assert.Equal(t, 10, env.ID)
+		assert.Equal(t, int64(10), env.ID)
 		assert.Equal(t, "production", env.Name)
 		assert.Equal(t, "test", env.Description)
 		assert.Equal(t, "https://example.com", env.ExternalURL)

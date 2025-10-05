@@ -46,7 +46,7 @@ type (
 
 // DeployToken represents a GitLab deploy token.
 type DeployToken struct {
-	ID        int        `json:"id"`
+	ID        int64      `json:"id"`
 	Name      string     `json:"name"`
 	Username  string     `json:"username"`
 	ExpiresAt *time.Time `json:"expires_at"`

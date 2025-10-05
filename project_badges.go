@@ -47,7 +47,7 @@ var _ ProjectBadgesServiceInterface = (*ProjectBadgesService)(nil)
 // GitLab API docs:
 // https://docs.gitlab.com/api/project_badges/#list-all-badges-of-a-project
 type ProjectBadge struct {
-	ID               int    `json:"id"`
+	ID               int64  `json:"id"`
 	Name             string `json:"name"`
 	LinkURL          string `json:"link_url"`
 	ImageURL         string `json:"image_url"`

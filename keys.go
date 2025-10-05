@@ -45,7 +45,7 @@ var _ KeysServiceInterface = (*KeysService)(nil)
 // GitLab API docs:
 // https://docs.gitlab.com/api/keys/
 type Key struct {
-	ID        int        `json:"id"`
+	ID        int64      `json:"id"`
 	Title     string     `json:"title"`
 	Key       string     `json:"key"`
 	CreatedAt *time.Time `json:"created_at"`

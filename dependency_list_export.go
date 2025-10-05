@@ -39,7 +39,7 @@ type CreateDependencyListExportOptions struct {
 // GitLab API docs:
 // https://docs.gitlab.com/api/dependency_list_export/#create-a-dependency-list-export
 type DependencyListExport struct {
-	ID          int    `json:"id"`
+	ID          int64  `json:"id"`
 	HasFinished bool   `json:"has_finished"`
 	Self        string `json:"self"`
 	Download    string `json:"download"`

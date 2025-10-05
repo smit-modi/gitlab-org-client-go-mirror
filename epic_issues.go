@@ -54,7 +54,7 @@ var _ EpicIssuesServiceInterface = (*EpicIssuesService)(nil)
 //
 // GitLab API docs: https://docs.gitlab.com/api/epic_issues/
 type EpicIssueAssignment struct {
-	ID    int    `json:"id"`
+	ID    int64  `json:"id"`
 	Epic  *Epic  `json:"epic"`
 	Issue *Issue `json:"issue"`
 }

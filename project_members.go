@@ -49,7 +49,7 @@ var _ ProjectMembersServiceInterface = (*ProjectMembersService)(nil)
 // GitLab API docs:
 // https://docs.gitlab.com/api/members/
 type ProjectMember struct {
-	ID          int              `json:"id"`
+	ID          int64            `json:"id"`
 	Username    string           `json:"username"`
 	Email       string           `json:"email"`
 	Name        string           `json:"name"`

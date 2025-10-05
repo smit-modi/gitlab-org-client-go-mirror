@@ -57,7 +57,7 @@ const (
 // GitLab API docs:
 // https://docs.gitlab.com/api/group_badges/
 type GroupBadge struct {
-	ID               int       `json:"id"`
+	ID               int64     `json:"id"`
 	Name             string    `json:"name"`
 	LinkURL          string    `json:"link_url"`
 	ImageURL         string    `json:"image_url"`

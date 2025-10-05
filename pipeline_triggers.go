@@ -48,7 +48,7 @@ var _ PipelineTriggersServiceInterface = (*PipelineTriggersService)(nil)
 // GitLab API docs:
 // https://docs.gitlab.com/api/pipeline_triggers/
 type PipelineTrigger struct {
-	ID          int        `json:"id"`
+	ID          int64      `json:"id"`
 	Description string     `json:"description"`
 	CreatedAt   *time.Time `json:"created_at"`
 	DeletedAt   *time.Time `json:"deleted_at"`

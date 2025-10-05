@@ -48,7 +48,7 @@ var _ EnvironmentsServiceInterface = (*EnvironmentsService)(nil)
 //
 // GitLab API docs: https://docs.gitlab.com/api/environments/
 type Environment struct {
-	ID                  int         `json:"id"`
+	ID                  int64       `json:"id"`
 	Name                string      `json:"name"`
 	Slug                string      `json:"slug"`
 	Description         string      `json:"description"`

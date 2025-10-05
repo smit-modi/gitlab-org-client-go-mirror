@@ -47,7 +47,7 @@ var _ SecureFilesServiceInterface = (*SecureFilesService)(nil)
 // GitLab API docs:
 // https://docs.gitlab.com/api/secure_files/
 type SecureFile struct {
-	ID                int                 `json:"id"`
+	ID                int64               `json:"id"`
 	Name              string              `json:"name"`
 	Checksum          string              `json:"checksum"`
 	ChecksumAlgorithm string              `json:"checksum_algorithm"`

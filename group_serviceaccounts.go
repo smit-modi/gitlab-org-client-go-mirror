@@ -27,7 +27,7 @@ import (
 // GitLab API docs:
 // https://docs.gitlab.com/api/group_service_accounts/#create-a-service-account-user
 type GroupServiceAccount struct {
-	ID       int    `json:"id"`
+	ID       int64  `json:"id"`
 	Name     string `json:"name"`
 	UserName string `json:"username"`
 	Email    string `json:"email"`

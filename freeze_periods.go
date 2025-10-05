@@ -52,7 +52,7 @@ var _ FreezePeriodsServiceInterface = (*FreezePeriodsService)(nil)
 // GitLab API docs:
 // https://docs.gitlab.com/api/freeze_periods/#list-freeze-periods
 type FreezePeriod struct {
-	ID           int        `json:"id"`
+	ID           int64      `json:"id"`
 	FreezeStart  string     `json:"freeze_start"`
 	FreezeEnd    string     `json:"freeze_end"`
 	CronTimezone string     `json:"cron_timezone"`

@@ -47,7 +47,7 @@ var _ ErrorTrackingServiceInterface = (*ErrorTrackingService)(nil)
 // GitLab docs:
 // https://docs.gitlab.com/api/error_tracking/#error-tracking-client-keys
 type ErrorTrackingClientKey struct {
-	ID        int    `json:"id"`
+	ID        int64  `json:"id"`
 	Active    bool   `json:"active"`
 	PublicKey string `json:"public_key"`
 	SentryDsn string `json:"sentry_dsn"`

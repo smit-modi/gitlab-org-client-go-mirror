@@ -52,7 +52,7 @@ var _ GroupIssueBoardsServiceInterface = (*GroupIssueBoardsService)(nil)
 // GitLab API docs:
 // https://docs.gitlab.com/api/group_boards/
 type GroupIssueBoard struct {
-	ID        int           `json:"id"`
+	ID        int64         `json:"id"`
 	Name      string        `json:"name"`
 	Group     *Group        `json:"group"`
 	Milestone *Milestone    `json:"milestone"`
