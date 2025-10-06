@@ -250,7 +250,7 @@ func (s *MergeRequestApprovalsService) GetConfiguration(pid any, mr int64, optio
 //
 // Deprecated: in GitLab 16.0
 type ChangeMergeRequestApprovalConfigurationOptions struct {
-	ApprovalsRequired *int `url:"approvals_required,omitempty" json:"approvals_required,omitempty"`
+	ApprovalsRequired *int64 `url:"approvals_required,omitempty" json:"approvals_required,omitempty"`
 }
 
 // ChangeApprovalConfiguration updates the approval configuration of a merge request.
@@ -333,11 +333,11 @@ func (s *MergeRequestApprovalsService) GetApprovalState(pid any, mergeRequest in
 // GitLab API docs:
 // https://docs.gitlab.com/api/merge_request_approvals/#create-merge-request-rule
 type CreateMergeRequestApprovalRuleOptions struct {
-	Name                  *string `url:"name,omitempty" json:"name,omitempty"`
-	ApprovalsRequired     *int    `url:"approvals_required,omitempty" json:"approvals_required,omitempty"`
-	ApprovalProjectRuleID *int    `url:"approval_project_rule_id,omitempty" json:"approval_project_rule_id,omitempty"`
-	UserIDs               *[]int  `url:"user_ids,omitempty" json:"user_ids,omitempty"`
-	GroupIDs              *[]int  `url:"group_ids,omitempty" json:"group_ids,omitempty"`
+	Name                  *string  `url:"name,omitempty" json:"name,omitempty"`
+	ApprovalsRequired     *int64   `url:"approvals_required,omitempty" json:"approvals_required,omitempty"`
+	ApprovalProjectRuleID *int64   `url:"approval_project_rule_id,omitempty" json:"approval_project_rule_id,omitempty"`
+	UserIDs               *[]int64 `url:"user_ids,omitempty" json:"user_ids,omitempty"`
+	GroupIDs              *[]int64 `url:"group_ids,omitempty" json:"group_ids,omitempty"`
 }
 
 // CreateApprovalRule creates a new MR level approval rule.
@@ -371,10 +371,10 @@ func (s *MergeRequestApprovalsService) CreateApprovalRule(pid any, mergeRequest 
 // GitLab API docs:
 // https://docs.gitlab.com/api/merge_request_approvals/#update-merge-request-rule
 type UpdateMergeRequestApprovalRuleOptions struct {
-	Name              *string `url:"name,omitempty" json:"name,omitempty"`
-	ApprovalsRequired *int    `url:"approvals_required,omitempty" json:"approvals_required,omitempty"`
-	UserIDs           *[]int  `url:"user_ids,omitempty" json:"user_ids,omitempty"`
-	GroupIDs          *[]int  `url:"group_ids,omitempty" json:"group_ids,omitempty"`
+	Name              *string  `url:"name,omitempty" json:"name,omitempty"`
+	ApprovalsRequired *int64   `url:"approvals_required,omitempty" json:"approvals_required,omitempty"`
+	UserIDs           *[]int64 `url:"user_ids,omitempty" json:"user_ids,omitempty"`
+	GroupIDs          *[]int64 `url:"group_ids,omitempty" json:"group_ids,omitempty"`
 }
 
 // UpdateApprovalRule updates an existing approval rule with new options.

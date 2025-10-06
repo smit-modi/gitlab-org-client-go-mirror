@@ -13,7 +13,7 @@ func TestRender(t *testing.T) {
 		name       string
 		options    *RenderOptions
 		wantHTML   string
-		statusCode int
+		statusCode int64
 	}{
 		{
 			name: "Basic Markdown",
@@ -21,7 +21,7 @@ func TestRender(t *testing.T) {
 				Text: Ptr("# Testing"),
 			},
 			wantHTML:   "<h1>Testing</h1>",
-			statusCode: http.StatusOK,
+			statusCode: int64(http.StatusOK),
 		},
 		{
 			name: "With GFM and project",
@@ -31,7 +31,7 @@ func TestRender(t *testing.T) {
 				Project:                 Ptr("group/project"),
 			},
 			wantHTML:   "<p><strong>bold</strong></p>",
-			statusCode: http.StatusOK,
+			statusCode: int64(http.StatusOK),
 		},
 	}
 
@@ -53,7 +53,7 @@ func TestRender(t *testing.T) {
 					t.Errorf("Expected 'text' field in request body, got nil")
 				}
 
-				w.WriteHeader(tc.statusCode)
+				w.WriteHeader(int(tc.statusCode))
 				_ = json.NewEncoder(w).Encode(Markdown{HTML: tc.wantHTML})
 			})
 
@@ -61,7 +61,7 @@ func TestRender(t *testing.T) {
 			if err != nil {
 				t.Fatalf("Render failed: %v", err)
 			}
-			if resp.StatusCode != tc.statusCode {
+			if resp.StatusCode != int(tc.statusCode) {
 				t.Fatalf("Expected status %d, got %d", tc.statusCode, resp.StatusCode)
 			}
 			if md == nil || md.HTML != tc.wantHTML {

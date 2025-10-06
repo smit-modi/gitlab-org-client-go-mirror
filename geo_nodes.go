@@ -29,17 +29,17 @@ type (
 		// Deprecated: will be removed in v5 of the API, use Geo Sites API instead
 		ListGeoNodes(*ListGeoNodesOptions, ...RequestOptionFunc) ([]*GeoNode, *Response, error)
 		// Deprecated: will be removed in v5 of the API, use Geo Sites API instead
-		GetGeoNode(int, ...RequestOptionFunc) (*GeoNode, *Response, error)
+		GetGeoNode(int64, ...RequestOptionFunc) (*GeoNode, *Response, error)
 		// Deprecated: will be removed in v5 of the API, use Geo Sites API instead
-		EditGeoNode(int, *UpdateGeoNodesOptions, ...RequestOptionFunc) (*GeoNode, *Response, error)
+		EditGeoNode(int64, *UpdateGeoNodesOptions, ...RequestOptionFunc) (*GeoNode, *Response, error)
 		// Deprecated: will be removed in v5 of the API, use Geo Sites API instead
-		DeleteGeoNode(int, ...RequestOptionFunc) (*Response, error)
+		DeleteGeoNode(int64, ...RequestOptionFunc) (*Response, error)
 		// Deprecated: will be removed in v5 of the API, use Geo Sites API instead
-		RepairGeoNode(int, ...RequestOptionFunc) (*GeoNode, *Response, error)
+		RepairGeoNode(int64, ...RequestOptionFunc) (*GeoNode, *Response, error)
 		// Deprecated: will be removed in v5 of the API, use Geo Sites API instead
 		RetrieveStatusOfAllGeoNodes(...RequestOptionFunc) ([]*GeoNodeStatus, *Response, error)
 		// Deprecated: will be removed in v5 of the API, use Geo Sites API instead
-		RetrieveStatusOfGeoNode(int, ...RequestOptionFunc) (*GeoNodeStatus, *Response, error)
+		RetrieveStatusOfGeoNode(int64, ...RequestOptionFunc) (*GeoNodeStatus, *Response, error)
 	}
 
 	// GeoNodesService handles communication with Geo Nodes related methods
@@ -72,7 +72,7 @@ type GeoNode struct {
 	VerificationMaxCapacity          int64        `json:"verification_max_capacity"`
 	SelectiveSyncType                string       `json:"selective_sync_type"`
 	SelectiveSyncShards              []string     `json:"selective_sync_shards"`
-	SelectiveSyncNamespaceIDs        []int        `json:"selective_sync_namespace_ids"`
+	SelectiveSyncNamespaceIDs        []int64      `json:"selective_sync_namespace_ids"`
 	MinimumReverificationInterval    int64        `json:"minimum_reverification_interval"`
 	ContainerRepositoriesMaxCapacity int64        `json:"container_repositories_max_capacity"`
 	SyncObjectStorage                bool         `json:"sync_object_storage"`
@@ -103,15 +103,15 @@ type CreateGeoNodesOptions struct {
 	Name                             *string   `url:"name,omitempty" json:"name,omitempty"`
 	URL                              *string   `url:"url,omitempty" json:"url,omitempty"`
 	InternalURL                      *string   `url:"internal_url,omitempty" json:"internal_url,omitempty"`
-	FilesMaxCapacity                 *int      `url:"files_max_capacity,omitempty" json:"files_max_capacity,omitempty"`
-	ReposMaxCapacity                 *int      `url:"repos_max_capacity,omitempty" json:"repos_max_capacity,omitempty"`
-	VerificationMaxCapacity          *int      `url:"verification_max_capacity,omitempty" json:"verification_max_capacity,omitempty"`
-	ContainerRepositoriesMaxCapacity *int      `url:"container_repositories_max_capacity,omitempty" json:"container_repositories_max_capacity,omitempty"`
+	FilesMaxCapacity                 *int64    `url:"files_max_capacity,omitempty" json:"files_max_capacity,omitempty"`
+	ReposMaxCapacity                 *int64    `url:"repos_max_capacity,omitempty" json:"repos_max_capacity,omitempty"`
+	VerificationMaxCapacity          *int64    `url:"verification_max_capacity,omitempty" json:"verification_max_capacity,omitempty"`
+	ContainerRepositoriesMaxCapacity *int64    `url:"container_repositories_max_capacity,omitempty" json:"container_repositories_max_capacity,omitempty"`
 	SyncObjectStorage                *bool     `url:"sync_object_storage,omitempty" json:"sync_object_storage,omitempty"`
 	SelectiveSyncType                *string   `url:"selective_sync_type,omitempty" json:"selective_sync_type,omitempty"`
 	SelectiveSyncShards              *[]string `url:"selective_sync_shards,omitempty" json:"selective_sync_shards,omitempty"`
-	SelectiveSyncNamespaceIDs        *[]int    `url:"selective_sync_namespace_ids,omitempty" json:"selective_sync_namespace_ids,omitempty"`
-	MinimumReverificationInterval    *int      `url:"minimum_reverification_interval,omitempty" json:"minimum_reverification_interval,omitempty"`
+	SelectiveSyncNamespaceIDs        *[]int64  `url:"selective_sync_namespace_ids,omitempty" json:"selective_sync_namespace_ids,omitempty"`
+	MinimumReverificationInterval    *int64    `url:"minimum_reverification_interval,omitempty" json:"minimum_reverification_interval,omitempty"`
 }
 
 // CreateGeoNode creates a new Geo Node.
@@ -168,7 +168,7 @@ func (s *GeoNodesService) ListGeoNodes(opt *ListGeoNodesOptions, options ...Requ
 //
 // GitLab API docs:
 // https://docs.gitlab.com/api/geo_nodes/#retrieve-configuration-about-a-specific-geo-node
-func (s *GeoNodesService) GetGeoNode(id int, options ...RequestOptionFunc) (*GeoNode, *Response, error) {
+func (s *GeoNodesService) GetGeoNode(id int64, options ...RequestOptionFunc) (*GeoNode, *Response, error) {
 	u := fmt.Sprintf("geo_nodes/%d", id)
 
 	req, err := s.client.NewRequest(http.MethodGet, u, nil, options)
@@ -191,20 +191,20 @@ func (s *GeoNodesService) GetGeoNode(id int, options ...RequestOptionFunc) (*Geo
 // GitLab API docs:
 // https://docs.gitlab.com/api/geo_nodes/#edit-a-geo-node
 type UpdateGeoNodesOptions struct {
-	ID                               *int      `url:"primary,omitempty" json:"primary,omitempty"`
+	ID                               *int64    `url:"primary,omitempty" json:"primary,omitempty"`
 	Enabled                          *bool     `url:"enabled,omitempty" json:"enabled,omitempty"`
 	Name                             *string   `url:"name,omitempty" json:"name,omitempty"`
 	URL                              *string   `url:"url,omitempty" json:"url,omitempty"`
 	InternalURL                      *string   `url:"internal_url,omitempty" json:"internal_url,omitempty"`
-	FilesMaxCapacity                 *int      `url:"files_max_capacity,omitempty" json:"files_max_capacity,omitempty"`
-	ReposMaxCapacity                 *int      `url:"repos_max_capacity,omitempty" json:"repos_max_capacity,omitempty"`
-	VerificationMaxCapacity          *int      `url:"verification_max_capacity,omitempty" json:"verification_max_capacity,omitempty"`
-	ContainerRepositoriesMaxCapacity *int      `url:"container_repositories_max_capacity,omitempty" json:"container_repositories_max_capacity,omitempty"`
+	FilesMaxCapacity                 *int64    `url:"files_max_capacity,omitempty" json:"files_max_capacity,omitempty"`
+	ReposMaxCapacity                 *int64    `url:"repos_max_capacity,omitempty" json:"repos_max_capacity,omitempty"`
+	VerificationMaxCapacity          *int64    `url:"verification_max_capacity,omitempty" json:"verification_max_capacity,omitempty"`
+	ContainerRepositoriesMaxCapacity *int64    `url:"container_repositories_max_capacity,omitempty" json:"container_repositories_max_capacity,omitempty"`
 	SyncObjectStorage                *bool     `url:"sync_object_storage,omitempty" json:"sync_object_storage,omitempty"`
 	SelectiveSyncType                *string   `url:"selective_sync_type,omitempty" json:"selective_sync_type,omitempty"`
 	SelectiveSyncShards              *[]string `url:"selective_sync_shards,omitempty" json:"selective_sync_shards,omitempty"`
-	SelectiveSyncNamespaceIDs        *[]int    `url:"selective_sync_namespace_ids,omitempty" json:"selective_sync_namespace_ids,omitempty"`
-	MinimumReverificationInterval    *int      `url:"minimum_reverification_interval,omitempty" json:"minimum_reverification_interval,omitempty"`
+	SelectiveSyncNamespaceIDs        *[]int64  `url:"selective_sync_namespace_ids,omitempty" json:"selective_sync_namespace_ids,omitempty"`
+	MinimumReverificationInterval    *int64    `url:"minimum_reverification_interval,omitempty" json:"minimum_reverification_interval,omitempty"`
 }
 
 // EditGeoNode updates settings of an existing Geo node.
@@ -212,7 +212,7 @@ type UpdateGeoNodesOptions struct {
 //
 // GitLab API docs:
 // https://docs.gitlab.com/api/geo_nodes/#edit-a-geo-node
-func (s *GeoNodesService) EditGeoNode(id int, opt *UpdateGeoNodesOptions, options ...RequestOptionFunc) (*GeoNode, *Response, error) {
+func (s *GeoNodesService) EditGeoNode(id int64, opt *UpdateGeoNodesOptions, options ...RequestOptionFunc) (*GeoNode, *Response, error) {
 	u := fmt.Sprintf("geo_nodes/%d", id)
 
 	req, err := s.client.NewRequest(http.MethodPut, u, opt, options)
@@ -234,7 +234,7 @@ func (s *GeoNodesService) EditGeoNode(id int, opt *UpdateGeoNodesOptions, option
 //
 // GitLab API docs:
 // https://docs.gitlab.com/api/geo_nodes/#delete-a-geo-node
-func (s *GeoNodesService) DeleteGeoNode(id int, options ...RequestOptionFunc) (*Response, error) {
+func (s *GeoNodesService) DeleteGeoNode(id int64, options ...RequestOptionFunc) (*Response, error) {
 	u := fmt.Sprintf("geo_nodes/%d", id)
 
 	req, err := s.client.NewRequest(http.MethodDelete, u, nil, options)
@@ -250,7 +250,7 @@ func (s *GeoNodesService) DeleteGeoNode(id int, options ...RequestOptionFunc) (*
 //
 // GitLab API docs:
 // https://docs.gitlab.com/api/geo_nodes/#repair-a-geo-node
-func (s *GeoNodesService) RepairGeoNode(id int, options ...RequestOptionFunc) (*GeoNode, *Response, error) {
+func (s *GeoNodesService) RepairGeoNode(id int64, options ...RequestOptionFunc) (*GeoNode, *Response, error) {
 	u := fmt.Sprintf("geo_nodes/%d/repair", id)
 
 	req, err := s.client.NewRequest(http.MethodPost, u, nil, options)
@@ -457,7 +457,7 @@ func (s *GeoNodesService) RetrieveStatusOfAllGeoNodes(options ...RequestOptionFu
 //
 // GitLab API docs:
 // https://docs.gitlab.com/api/geo_nodes/#retrieve-status-about-a-specific-geo-node
-func (s *GeoNodesService) RetrieveStatusOfGeoNode(id int, options ...RequestOptionFunc) (*GeoNodeStatus, *Response, error) {
+func (s *GeoNodesService) RetrieveStatusOfGeoNode(id int64, options ...RequestOptionFunc) (*GeoNodeStatus, *Response, error) {
 	u := fmt.Sprintf("geo_nodes/%d/status", id)
 
 	req, err := s.client.NewRequest(http.MethodGet, u, nil, options)

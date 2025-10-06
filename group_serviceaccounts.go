@@ -184,7 +184,7 @@ type ListServiceAccountPersonalAccessTokensOptions struct {
 	LastUsedAfter  *time.Time `url:"last_used_after,omitempty" json:"last_used_after,omitempty"`
 	LastUsedBefore *time.Time `url:"last_used_before,omitempty" json:"last_used_before,omitempty"`
 	Revoked        *bool      `url:"revoked,omitempty" json:"revoked,omitempty"`
-	UserID         *int       `url:"user_id,omitempty" json:"user_id,omitempty"`
+	UserID         *int64     `url:"user_id,omitempty" json:"user_id,omitempty"`
 	Search         *string    `url:"search,omitempty" json:"search,omitempty"`
 	Sort           *string    `url:"sort,omitempty" json:"sort,omitempty"`
 	State          *string    `url:"state,omitempty" json:"state,omitempty"`

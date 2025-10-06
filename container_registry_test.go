@@ -333,7 +333,7 @@ func TestDeleteRegistryRepositoryTags(t *testing.T) {
 			opt := &DeleteRegistryRepositoryTagsOptions{
 				NameRegexpDelete: &tc.nameRegexDelete,
 				NameRegexpKeep:   &tc.nameRegexKeep,
-				KeepN:            &tc.keepN,
+				KeepN:            Ptr(int64(tc.keepN)),
 				OlderThan:        &tc.olderThan,
 			}
 			_, err := client.ContainerRegistry.DeleteRegistryRepositoryTags(5, 2, opt)

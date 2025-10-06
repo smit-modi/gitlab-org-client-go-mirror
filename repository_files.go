@@ -213,8 +213,8 @@ func (c FileBlameRangeCommit) String() string {
 // https://docs.gitlab.com/api/repository_files/#get-file-blame-from-repository
 type GetFileBlameOptions struct {
 	Ref        *string `url:"ref,omitempty" json:"ref,omitempty"`
-	RangeStart *int    `url:"range[start],omitempty" json:"range[start],omitempty"`
-	RangeEnd   *int    `url:"range[end],omitempty" json:"range[end],omitempty"`
+	RangeStart *int64  `url:"range[start],omitempty" json:"range[start],omitempty"`
+	RangeEnd   *int64  `url:"range[end],omitempty" json:"range[end],omitempty"`
 }
 
 // GetFileBlame allows you to receive blame information. Each blame range

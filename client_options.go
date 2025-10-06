@@ -77,9 +77,9 @@ func WithCustomRetry(checkRetry retryablehttp.CheckRetry) ClientOptionFunc {
 }
 
 // WithCustomRetryMax can be used to configure a custom maximum number of retries.
-func WithCustomRetryMax(retryMax int) ClientOptionFunc {
+func WithCustomRetryMax(retryMax int64) ClientOptionFunc {
 	return func(c *Client) error {
-		c.client.RetryMax = retryMax
+		c.client.RetryMax = int(retryMax)
 		return nil
 	}
 }

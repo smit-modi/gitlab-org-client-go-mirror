@@ -851,37 +851,37 @@ func TestHasStatusCode(t *testing.T) {
 	tests := []struct {
 		name          string
 		err           error
-		hasStatusCode int
+		hasStatusCode int64
 		expect        bool
 	}{
 		{
 			name:          "error is nil",
 			err:           nil,
-			hasStatusCode: http.StatusOK,
+			hasStatusCode: int64(http.StatusOK),
 			expect:        false,
 		},
 		{
 			name:          "error is not a ErrorResponse",
 			err:           errors.New("dummy"),
-			hasStatusCode: http.StatusOK,
+			hasStatusCode: int64(http.StatusOK),
 			expect:        false,
 		},
 		{
 			name:          "error is a ErrorResponse, but has no http.Response",
 			err:           &ErrorResponse{},
-			hasStatusCode: http.StatusOK,
+			hasStatusCode: int64(http.StatusOK),
 			expect:        false,
 		},
 		{
 			name:          "error has different status code",
 			err:           &ErrorResponse{Response: &http.Response{StatusCode: http.StatusBadRequest}},
-			hasStatusCode: http.StatusOK,
+			hasStatusCode: int64(http.StatusOK),
 			expect:        false,
 		},
 		{
 			name:          "error has expected status code",
 			err:           &ErrorResponse{Response: &http.Response{StatusCode: http.StatusOK}},
-			hasStatusCode: http.StatusOK,
+			hasStatusCode: int64(http.StatusOK),
 			expect:        true,
 		},
 	}
@@ -1066,26 +1066,26 @@ func TestWithInterceptor(t *testing.T) {
 	})
 
 	t.Run("ordering aligned to how interceptors are provided, as this makes it easier to read a option setup", func(t *testing.T) {
-		var ordering []int
+		var ordering []int64
 		client, err := NewClient("",
 			WithInterceptor(func(next http.RoundTripper) http.RoundTripper {
 				assert.NotNil(t, next)
 				return StubRoundTripper(func(r *http.Request) (*http.Response, error) {
-					ordering = append(ordering, 1)
+					ordering = append(ordering, int64(1))
 					return next.RoundTrip(r)
 				})
 			}),
 			WithInterceptor(func(next http.RoundTripper) http.RoundTripper {
 				assert.NotNil(t, next)
 				return StubRoundTripper(func(r *http.Request) (*http.Response, error) {
-					ordering = append(ordering, 2)
+					ordering = append(ordering, int64(2))
 					return next.RoundTrip(r)
 				})
 			}),
 			WithInterceptor(func(next http.RoundTripper) http.RoundTripper {
 				assert.NotNil(t, next)
 				return StubRoundTripper(func(r *http.Request) (*http.Response, error) {
-					ordering = append(ordering, 3)
+					ordering = append(ordering, int64(3))
 					return &http.Response{StatusCode: http.StatusOK, Body: io.NopCloser(strings.NewReader("{}"))}, nil
 				})
 			}),
@@ -1093,7 +1093,7 @@ func TestWithInterceptor(t *testing.T) {
 		require.NoError(t, err)
 
 		_, _, _ = client.Users.CurrentUser()
-		assert.Equal(t, []int{1, 2, 3}, ordering)
+		assert.Equal(t, []int64{1, 2, 3}, ordering)
 	})
 
 	t.Run("e2e", func(t *testing.T) {

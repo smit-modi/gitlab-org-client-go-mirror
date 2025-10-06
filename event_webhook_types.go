@@ -325,7 +325,7 @@ type IssueCommentEventIssue struct {
 	TotalTimeSpent      int64         `json:"total_time_spent"`
 	HumanTotalTimeSpent string        `json:"human_total_time_spent"`
 	HumanTimeEstimate   string        `json:"human_time_estimate"`
-	AssigneeIDs         []int         `json:"assignee_ids"`
+	AssigneeIDs         []int64       `json:"assignee_ids"`
 	AssigneeID          int64         `json:"assignee_id"`
 }
 
@@ -367,7 +367,7 @@ type IssueEventProject struct {
 type IssueEventObjectAttributes struct {
 	ID                  int64                                      `json:"id"`
 	Title               string                                     `json:"title"`
-	AssigneeIDs         []int                                      `json:"assignee_ids"`
+	AssigneeIDs         []int64                                    `json:"assignee_ids"`
 	AssigneeID          int64                                      `json:"assignee_id"`
 	AuthorID            int64                                      `json:"author_id"`
 	ProjectID           int64                                      `json:"project_id"`
@@ -627,8 +627,8 @@ type MergeCommentEventMergeRequest struct {
 	SourceProjectID           int64                       `json:"source_project_id"`
 	AuthorID                  int64                       `json:"author_id"`
 	AssigneeID                int64                       `json:"assignee_id"`
-	AssigneeIDs               []int                       `json:"assignee_ids"`
-	ReviewerIDs               []int                       `json:"reviewer_ids"`
+	AssigneeIDs               []int64                     `json:"assignee_ids"`
+	ReviewerIDs               []int64                     `json:"reviewer_ids"`
 	Title                     string                      `json:"title"`
 	CreatedAt                 string                      `json:"created_at"`
 	UpdatedAt                 string                      `json:"updated_at"`
@@ -719,8 +719,8 @@ type MergeEventObjectAttributes struct {
 	SourceProjectID             int64                       `json:"source_project_id"`
 	AuthorID                    int64                       `json:"author_id"`
 	AssigneeID                  int64                       `json:"assignee_id"`
-	AssigneeIDs                 []int                       `json:"assignee_ids"`
-	ReviewerIDs                 []int                       `json:"reviewer_ids"`
+	AssigneeIDs                 []int64                     `json:"assignee_ids"`
+	ReviewerIDs                 []int64                     `json:"reviewer_ids"`
 	Title                       string                      `json:"title"`
 	CreatedAt                   string                      `json:"created_at"` // Should be *time.Time (see Gitlab issue #21468)
 	UpdatedAt                   string                      `json:"updated_at"` // Should be *time.Time (see Gitlab issue #21468)
@@ -751,7 +751,7 @@ type MergeEventObjectAttributes struct {
 	TimeEstimate                int64                       `json:"time_estimate"`
 	Source                      *Repository                 `json:"source"`
 	Target                      *Repository                 `json:"target"`
-	HeadPipelineID              *int                        `json:"head_pipeline_id"`
+	HeadPipelineID              *int64                      `json:"head_pipeline_id"`
 	LastCommit                  EventMergeRequestLastCommit `json:"last_commit"`
 	BlockingDiscussionsResolved bool                        `json:"blocking_discussions_resolved"`
 	WorkInProgress              bool                        `json:"work_in_progress"`

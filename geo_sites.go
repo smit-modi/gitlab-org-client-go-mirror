@@ -24,12 +24,12 @@ type (
 	GeoSitesServiceInterface interface {
 		CreateGeoSite(*CreateGeoSitesOptions, ...RequestOptionFunc) (*GeoSite, *Response, error)
 		ListGeoSites(*ListGeoSitesOptions, ...RequestOptionFunc) ([]*GeoSite, *Response, error)
-		GetGeoSite(int, ...RequestOptionFunc) (*GeoSite, *Response, error)
-		EditGeoSite(int, *EditGeoSiteOptions, ...RequestOptionFunc) (*GeoSite, *Response, error)
-		DeleteGeoSite(int, ...RequestOptionFunc) (*Response, error)
-		RepairGeoSite(int, ...RequestOptionFunc) (*GeoSite, *Response, error)
+		GetGeoSite(int64, ...RequestOptionFunc) (*GeoSite, *Response, error)
+		EditGeoSite(int64, *EditGeoSiteOptions, ...RequestOptionFunc) (*GeoSite, *Response, error)
+		DeleteGeoSite(int64, ...RequestOptionFunc) (*Response, error)
+		RepairGeoSite(int64, ...RequestOptionFunc) (*GeoSite, *Response, error)
 		ListStatusOfAllGeoSites(*ListStatusOfAllGeoSitesOptions, ...RequestOptionFunc) ([]*GeoSiteStatus, *Response, error)
-		GetStatusOfGeoSite(int, ...RequestOptionFunc) (*GeoSiteStatus, *Response, error)
+		GetStatusOfGeoSite(int64, ...RequestOptionFunc) (*GeoSiteStatus, *Response, error)
 	}
 
 	// GeoSitesService handles communication with Geo Sites related methods
@@ -60,7 +60,7 @@ type GeoSite struct {
 	ContainerRepositoriesMaxCapacity int64        `json:"container_repositories_max_capacity"`
 	SelectiveSyncType                string       `json:"selective_sync_type"`
 	SelectiveSyncShards              []string     `json:"selective_sync_shards"`
-	SelectiveSyncNamespaceIDs        []int        `json:"selective_sync_namespace_ids"`
+	SelectiveSyncNamespaceIDs        []int64      `json:"selective_sync_namespace_ids"`
 	MinimumReverificationInterval    int64        `json:"minimum_reverification_interval"`
 	SyncObjectStorage                bool         `json:"sync_object_storage"`
 	WebEditURL                       string       `json:"web_edit_url"`
@@ -87,15 +87,15 @@ type CreateGeoSitesOptions struct {
 	Name                             *string   `url:"name,omitempty" json:"name,omitempty"`
 	URL                              *string   `url:"url,omitempty" json:"url,omitempty"`
 	InternalURL                      *string   `url:"internal_url,omitempty" json:"internal_url,omitempty"`
-	FilesMaxCapacity                 *int      `url:"files_max_capacity,omitempty" json:"files_max_capacity,omitempty"`
-	ReposMaxCapacity                 *int      `url:"repos_max_capacity,omitempty" json:"repos_max_capacity,omitempty"`
-	VerificationMaxCapacity          *int      `url:"verification_max_capacity,omitempty" json:"verification_max_capacity,omitempty"`
-	ContainerRepositoriesMaxCapacity *int      `url:"container_repositories_max_capacity,omitempty" json:"container_repositories_max_capacity,omitempty"`
+	FilesMaxCapacity                 *int64    `url:"files_max_capacity,omitempty" json:"files_max_capacity,omitempty"`
+	ReposMaxCapacity                 *int64    `url:"repos_max_capacity,omitempty" json:"repos_max_capacity,omitempty"`
+	VerificationMaxCapacity          *int64    `url:"verification_max_capacity,omitempty" json:"verification_max_capacity,omitempty"`
+	ContainerRepositoriesMaxCapacity *int64    `url:"container_repositories_max_capacity,omitempty" json:"container_repositories_max_capacity,omitempty"`
 	SyncObjectStorage                *bool     `url:"sync_object_storage,omitempty" json:"sync_object_storage,omitempty"`
 	SelectiveSyncType                *string   `url:"selective_sync_type,omitempty" json:"selective_sync_type,omitempty"`
 	SelectiveSyncShards              *[]string `url:"selective_sync_shards,omitempty" json:"selective_sync_shards,omitempty"`
-	SelectiveSyncNamespaceIDs        *[]int    `url:"selective_sync_namespace_ids,omitempty" json:"selective_sync_namespace_ids,omitempty"`
-	MinimumReverificationInterval    *int      `url:"minimum_reverification_interval,omitempty" json:"minimum_reverification_interval,omitempty"`
+	SelectiveSyncNamespaceIDs        *[]int64  `url:"selective_sync_namespace_ids,omitempty" json:"selective_sync_namespace_ids,omitempty"`
+	MinimumReverificationInterval    *int64    `url:"minimum_reverification_interval,omitempty" json:"minimum_reverification_interval,omitempty"`
 }
 
 // CreateGeoSite creates a new Geo Site.
@@ -148,7 +148,7 @@ func (s *GeoSitesService) ListGeoSites(opt *ListGeoSitesOptions, options ...Requ
 //
 // GitLab API docs:
 // https://docs.gitlab.com/api/geo_sites/#retrieve-configuration-about-a-specific-geo-site
-func (s *GeoSitesService) GetGeoSite(id int, options ...RequestOptionFunc) (*GeoSite, *Response, error) {
+func (s *GeoSitesService) GetGeoSite(id int64, options ...RequestOptionFunc) (*GeoSite, *Response, error) {
 	u := fmt.Sprintf("geo_sites/%d", id)
 
 	req, err := s.client.NewRequest(http.MethodGet, u, nil, options)
@@ -174,21 +174,21 @@ type EditGeoSiteOptions struct {
 	Name                             *string   `url:"name,omitempty" json:"name,omitempty"`
 	URL                              *string   `url:"url,omitempty" json:"url,omitempty"`
 	InternalURL                      *string   `url:"internal_url,omitempty" json:"internal_url,omitempty"`
-	FilesMaxCapacity                 *int      `url:"files_max_capacity,omitempty" json:"files_max_capacity,omitempty"`
-	ReposMaxCapacity                 *int      `url:"repos_max_capacity,omitempty" json:"repos_max_capacity,omitempty"`
-	VerificationMaxCapacity          *int      `url:"verification_max_capacity,omitempty" json:"verification_max_capacity,omitempty"`
-	ContainerRepositoriesMaxCapacity *int      `url:"container_repositories_max_capacity,omitempty" json:"container_repositories_max_capacity,omitempty"`
+	FilesMaxCapacity                 *int64    `url:"files_max_capacity,omitempty" json:"files_max_capacity,omitempty"`
+	ReposMaxCapacity                 *int64    `url:"repos_max_capacity,omitempty" json:"repos_max_capacity,omitempty"`
+	VerificationMaxCapacity          *int64    `url:"verification_max_capacity,omitempty" json:"verification_max_capacity,omitempty"`
+	ContainerRepositoriesMaxCapacity *int64    `url:"container_repositories_max_capacity,omitempty" json:"container_repositories_max_capacity,omitempty"`
 	SelectiveSyncType                *string   `url:"selective_sync_type,omitempty" json:"selective_sync_type,omitempty"`
 	SelectiveSyncShards              *[]string `url:"selective_sync_shards,omitempty" json:"selective_sync_shards,omitempty"`
-	SelectiveSyncNamespaceIDs        *[]int    `url:"selective_sync_namespace_ids,omitempty" json:"selective_sync_namespace_ids,omitempty"`
-	MinimumReverificationInterval    *int      `url:"minimum_reverification_interval,omitempty" json:"minimum_reverification_interval,omitempty"`
+	SelectiveSyncNamespaceIDs        *[]int64  `url:"selective_sync_namespace_ids,omitempty" json:"selective_sync_namespace_ids,omitempty"`
+	MinimumReverificationInterval    *int64    `url:"minimum_reverification_interval,omitempty" json:"minimum_reverification_interval,omitempty"`
 }
 
 // EditGeoSite updates settings of an existing Geo site.
 //
 // GitLab API docs:
 // https://docs.gitlab.com/api/geo_sites/#edit-a-geo-site
-func (s *GeoSitesService) EditGeoSite(id int, opt *EditGeoSiteOptions, options ...RequestOptionFunc) (*GeoSite, *Response, error) {
+func (s *GeoSitesService) EditGeoSite(id int64, opt *EditGeoSiteOptions, options ...RequestOptionFunc) (*GeoSite, *Response, error) {
 	u := fmt.Sprintf("geo_sites/%d", id)
 
 	req, err := s.client.NewRequest(http.MethodPut, u, opt, options)
@@ -209,7 +209,7 @@ func (s *GeoSitesService) EditGeoSite(id int, opt *EditGeoSiteOptions, options .
 //
 // GitLab API docs:
 // https://docs.gitlab.com/api/geo_sites/#delete-a-geo-site
-func (s *GeoSitesService) DeleteGeoSite(id int, options ...RequestOptionFunc) (*Response, error) {
+func (s *GeoSitesService) DeleteGeoSite(id int64, options ...RequestOptionFunc) (*Response, error) {
 	u := fmt.Sprintf("geo_sites/%d", id)
 
 	req, err := s.client.NewRequest(http.MethodDelete, u, nil, options)
@@ -224,7 +224,7 @@ func (s *GeoSitesService) DeleteGeoSite(id int, options ...RequestOptionFunc) (*
 //
 // GitLab API docs:
 // https://docs.gitlab.com/api/geo_sites/#repair-a-geo-site
-func (s *GeoSitesService) RepairGeoSite(id int, options ...RequestOptionFunc) (*GeoSite, *Response, error) {
+func (s *GeoSitesService) RepairGeoSite(id int64, options ...RequestOptionFunc) (*GeoSite, *Response, error) {
 	u := fmt.Sprintf("geo_sites/%d/repair", id)
 
 	req, err := s.client.NewRequest(http.MethodPost, u, nil, options)
@@ -499,7 +499,7 @@ func (s *GeoSitesService) ListStatusOfAllGeoSites(opt *ListStatusOfAllGeoSitesOp
 //
 // GitLab API docs:
 // https://docs.gitlab.com/api/geo_sites/#retrieve-status-about-a-specific-geo-site
-func (s *GeoSitesService) GetStatusOfGeoSite(id int, options ...RequestOptionFunc) (*GeoSiteStatus, *Response, error) {
+func (s *GeoSitesService) GetStatusOfGeoSite(id int64, options ...RequestOptionFunc) (*GeoSiteStatus, *Response, error) {
 	u := fmt.Sprintf("geo_sites/%d/status", id)
 
 	req, err := s.client.NewRequest(http.MethodGet, u, nil, options)

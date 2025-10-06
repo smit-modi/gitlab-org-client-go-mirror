@@ -288,7 +288,7 @@ func TestRegisterNewRunnerInfo(t *testing.T) {
 		Active:         Ptr(true),
 		Locked:         Ptr(true),
 		RunUntagged:    Ptr(false),
-		MaximumTimeout: Ptr(45),
+		MaximumTimeout: Ptr(int64(45)),
 	}
 	runner, resp, err := client.Runners.RegisterNewRunner(opt, nil)
 	if err != nil {
@@ -348,7 +348,7 @@ func TestDeleteRegisteredRunnerByID(t *testing.T) {
 
 	rid := 11111
 
-	resp, err := client.Runners.DeleteRegisteredRunnerByID(rid, nil)
+	resp, err := client.Runners.DeleteRegisteredRunnerByID(int64(rid), nil)
 	if err != nil {
 		t.Fatalf("Runners.DeleteRegisteredRunnerByID returns an error: %v", err)
 	}

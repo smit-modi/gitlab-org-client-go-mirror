@@ -126,7 +126,7 @@ func Scan2[T any](f func(p PaginationOptionFunc) ([]T, *Response, error)) iter.S
 			case resp.NextLink != "":
 				nextOpt = WithKeysetPaginationParameters(resp.NextLink)
 			case resp.NextPage != 0:
-				nextOpt = WithOffsetPaginationParameters(resp.NextPage)
+				nextOpt = WithOffsetPaginationParameters(int64(resp.NextPage))
 			default:
 				// no more pages
 				break Pagination

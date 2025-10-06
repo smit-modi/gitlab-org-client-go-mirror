@@ -518,7 +518,7 @@ func TestIntSliceOrString(t *testing.T) {
 	})
 	t.Run("ids", func(t *testing.T) {
 		opts := &ListMergeRequestsOptions{}
-		opts.ApprovedByIDs = ApproverIDs([]int{1, 2, 3})
+		opts.ApprovedByIDs = ApproverIDs([]int64{1, 2, 3})
 		q, err := query.Values(opts)
 		assert.NoError(t, err)
 		includedIDs := q["approved_by_ids[]"]

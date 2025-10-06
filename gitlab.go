@@ -612,7 +612,7 @@ func (c *Client) retryHTTPCheck(ctx context.Context, resp *http.Response, err er
 func (c *Client) retryHTTPBackoff(min, max time.Duration, attemptNum int, resp *http.Response) time.Duration {
 	// Use the rate limit backoff function when we are rate limited.
 	if resp != nil && resp.StatusCode == 429 {
-		return rateLimitBackoff(min, max, attemptNum, resp)
+		return rateLimitBackoff(min, max, int64(attemptNum), resp)
 	}
 
 	// Set custom duration's when we experience a service interruption.
@@ -629,7 +629,7 @@ func (c *Client) retryHTTPBackoff(min, max time.Duration, attemptNum int, resp *
 // min and max are mainly used for bounding the jitter that will be added to
 // the reset time retrieved from the headers. But if the final wait time is
 // less then min, min will be used instead.
-func rateLimitBackoff(min, max time.Duration, attemptNum int, resp *http.Response) time.Duration {
+func rateLimitBackoff(min, max time.Duration, attemptNum int64, resp *http.Response) time.Duration {
 	// rnd is used to generate pseudo-random numbers.
 	rnd := rand.New(rand.NewSource(time.Now().UnixNano()))
 
@@ -1081,8 +1081,8 @@ func (e *ErrorResponse) Error() string {
 	}
 }
 
-func (e *ErrorResponse) HasStatusCode(statusCode int) bool {
-	return e != nil && e.Response != nil && e.Response.StatusCode == statusCode
+func (e *ErrorResponse) HasStatusCode(statusCode int64) bool {
+	return e != nil && e.Response != nil && e.Response.StatusCode == int(statusCode)
 }
 
 // CheckResponse checks the API response for errors, and returns them if present.
@@ -1155,7 +1155,7 @@ func parseError(raw any) string {
 	}
 }
 
-func HasStatusCode(err error, statusCode int) bool {
+func HasStatusCode(err error, statusCode int64) bool {
 	var errResponse *ErrorResponse
 	if !errors.As(err, &errResponse) {
 		return false

@@ -26,9 +26,9 @@ type (
 	PackagesServiceInterface interface {
 		ListProjectPackages(pid any, opt *ListProjectPackagesOptions, options ...RequestOptionFunc) ([]*Package, *Response, error)
 		ListGroupPackages(gid any, opt *ListGroupPackagesOptions, options ...RequestOptionFunc) ([]*GroupPackage, *Response, error)
-		ListPackageFiles(pid any, pkg int, opt *ListPackageFilesOptions, options ...RequestOptionFunc) ([]*PackageFile, *Response, error)
-		DeleteProjectPackage(pid any, pkg int, options ...RequestOptionFunc) (*Response, error)
-		DeletePackageFile(pid any, pkg, file int, options ...RequestOptionFunc) (*Response, error)
+		ListPackageFiles(pid any, pkg int64, opt *ListPackageFilesOptions, options ...RequestOptionFunc) ([]*PackageFile, *Response, error)
+		DeleteProjectPackage(pid any, pkg int64, options ...RequestOptionFunc) (*Response, error)
+		DeletePackageFile(pid any, pkg, file int64, options ...RequestOptionFunc) (*Response, error)
 	}
 
 	// PackagesService handles communication with the packages related methods
@@ -211,7 +211,7 @@ type ListPackageFilesOptions struct {
 //
 // GitLab API docs:
 // https://docs.gitlab.com/api/packages/#list-package-files
-func (s *PackagesService) ListPackageFiles(pid any, pkg int, opt *ListPackageFilesOptions, options ...RequestOptionFunc) ([]*PackageFile, *Response, error) {
+func (s *PackagesService) ListPackageFiles(pid any, pkg int64, opt *ListPackageFilesOptions, options ...RequestOptionFunc) ([]*PackageFile, *Response, error) {
 	project, err := parseID(pid)
 	if err != nil {
 		return nil, nil, err
@@ -240,7 +240,7 @@ func (s *PackagesService) ListPackageFiles(pid any, pkg int, opt *ListPackageFil
 //
 // GitLab API docs:
 // https://docs.gitlab.com/api/packages/#delete-a-project-package
-func (s *PackagesService) DeleteProjectPackage(pid any, pkg int, options ...RequestOptionFunc) (*Response, error) {
+func (s *PackagesService) DeleteProjectPackage(pid any, pkg int64, options ...RequestOptionFunc) (*Response, error) {
 	project, err := parseID(pid)
 	if err != nil {
 		return nil, err
@@ -259,7 +259,7 @@ func (s *PackagesService) DeleteProjectPackage(pid any, pkg int, options ...Requ
 //
 // GitLab API docs:
 // https://docs.gitlab.com/api/packages/#delete-a-package-file
-func (s *PackagesService) DeletePackageFile(pid any, pkg, file int, options ...RequestOptionFunc) (*Response, error) {
+func (s *PackagesService) DeletePackageFile(pid any, pkg, file int64, options ...RequestOptionFunc) (*Response, error) {
 	project, err := parseID(pid)
 	if err != nil {
 		return nil, err

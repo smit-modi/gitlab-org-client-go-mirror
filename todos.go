@@ -25,7 +25,7 @@ import (
 type (
 	TodosServiceInterface interface {
 		ListTodos(opt *ListTodosOptions, options ...RequestOptionFunc) ([]*Todo, *Response, error)
-		MarkTodoAsDone(id int, options ...RequestOptionFunc) (*Response, error)
+		MarkTodoAsDone(id int64, options ...RequestOptionFunc) (*Response, error)
 		MarkAllTodosAsDone(options ...RequestOptionFunc) (*Response, error)
 	}
 
@@ -120,9 +120,9 @@ type TodoTarget struct {
 type ListTodosOptions struct {
 	ListOptions
 	Action    *TodoAction `url:"action,omitempty" json:"action,omitempty"`
-	AuthorID  *int        `url:"author_id,omitempty" json:"author_id,omitempty"`
-	ProjectID *int        `url:"project_id,omitempty" json:"project_id,omitempty"`
-	GroupID   *int        `url:"group_id,omitempty" json:"group_id,omitempty"`
+	AuthorID  *int64      `url:"author_id,omitempty" json:"author_id,omitempty"`
+	ProjectID *int64      `url:"project_id,omitempty" json:"project_id,omitempty"`
+	GroupID   *int64      `url:"group_id,omitempty" json:"group_id,omitempty"`
 	State     *string     `url:"state,omitempty" json:"state,omitempty"`
 	Type      *string     `url:"type,omitempty" json:"type,omitempty"`
 }
@@ -150,7 +150,7 @@ func (s *TodosService) ListTodos(opt *ListTodosOptions, options ...RequestOption
 // MarkTodoAsDone marks a single pending todo given by its ID for the current user as done.
 //
 // GitLab API docs: https://docs.gitlab.com/api/todos/#mark-a-to-do-item-as-done
-func (s *TodosService) MarkTodoAsDone(id int, options ...RequestOptionFunc) (*Response, error) {
+func (s *TodosService) MarkTodoAsDone(id int64, options ...RequestOptionFunc) (*Response, error) {
 	u := fmt.Sprintf("todos/%d/mark_as_done", id)
 
 	req, err := s.client.NewRequest(http.MethodPost, u, nil, options)

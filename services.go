@@ -1308,7 +1308,7 @@ type SetJiraServiceOptions struct {
 	Username                     *string   `url:"username,omitempty" json:"username,omitempty" `
 	Password                     *string   `url:"password,omitempty" json:"password,omitempty" `
 	Active                       *bool     `url:"active,omitempty" json:"active,omitempty"`
-	JiraAuthType                 *int      `url:"jira_auth_type,omitempty" json:"jira_auth_type,omitempty"`
+	JiraAuthType                 *int64    `url:"jira_auth_type,omitempty" json:"jira_auth_type,omitempty"`
 	JiraIssuePrefix              *string   `url:"jira_issue_prefix,omitempty" json:"jira_issue_prefix,omitempty"`
 	JiraIssueRegex               *string   `url:"jira_issue_regex,omitempty" json:"jira_issue_regex,omitempty"`
 	JiraIssueTransitionAutomatic *bool     `url:"jira_issue_transition_automatic,omitempty" json:"jira_issue_transition_automatic,omitempty"`

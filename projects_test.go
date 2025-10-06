@@ -603,7 +603,7 @@ func TestDownloadAvatar(t *testing.T) {
 	assert.NoError(t, err)
 	assert.NotNil(t, resp)
 	assert.Equal(t, "200 OK", resp.Status)
-	assert.Equal(t, len(ico), int(resp.ContentLength))
+	assert.Equal(t, int64(len(ico)), resp.ContentLength)
 }
 
 func TestListProjectForks(t *testing.T) {
@@ -724,7 +724,7 @@ func TestChangeApprovalConfiguration(t *testing.T) {
 
 	mux.HandleFunc("/api/v4/projects/1/approvals", func(w http.ResponseWriter, r *http.Request) {
 		testMethod(t, r, http.MethodPost)
-		testBodyJSON(t, r, map[string]int{
+		testBodyJSON(t, r, map[string]int64{
 			"approvals_before_merge": 3,
 		})
 		fmt.Fprint(w, `{

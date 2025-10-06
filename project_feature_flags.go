@@ -155,7 +155,7 @@ type CreateProjectFeatureFlagOptions struct {
 // Gitlab API docs:
 // https://docs.gitlab.com/api/feature_flags/#create-a-feature-flag
 type FeatureFlagStrategyOptions struct {
-	ID         *int                                 `url:"id,omitempty" json:"id,omitempty"`
+	ID         *int64                               `url:"id,omitempty" json:"id,omitempty"`
 	Name       *string                              `url:"name,omitempty" json:"name,omitempty"`
 	Parameters *ProjectFeatureFlagStrategyParameter `url:"parameters,omitempty" json:"parameters,omitempty"`
 	Scopes     *[]*ProjectFeatureFlagScope          `url:"scopes,omitempty" json:"scopes,omitempty"`
@@ -167,7 +167,7 @@ type FeatureFlagStrategyOptions struct {
 // Gitlab API docs:
 // https://docs.gitlab.com/api/feature_flags/#create-a-feature-flag
 type ProjectFeatureFlagScopeOptions struct {
-	ID               *int    `url:"id,omitempty" json:"id,omitempty"`
+	ID               *int64  `url:"id,omitempty" json:"id,omitempty"`
 	EnvironmentScope *string `url:"id,omitempty" json:"environment_scope,omitempty"`
 }
 

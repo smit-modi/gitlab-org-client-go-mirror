@@ -130,16 +130,16 @@ func TestPagination_Scan2_Error(t *testing.T) {
 }
 
 func TestPagination_Must(t *testing.T) {
-	it := Must(func(yield func(int, error) bool) { yield(42, nil) })
+	it := Must(func(yield func(int64, error) bool) { yield(42, nil) })
 	xs := slices.Collect(it)
 
 	require.Len(t, xs, 1)
-	require.Equal(t, 42, xs[0])
+	require.Equal(t, int64(42), xs[0])
 }
 
 func TestPagination_Must_Error(t *testing.T) {
 	assert.Panics(t, func() {
-		it := Must(func(yield func(int, error) bool) { yield(0, errors.New("sentinel")) })
+		it := Must(func(yield func(int64, error) bool) { yield(0, errors.New("sentinel")) })
 		_ = slices.Collect(it)
 	})
 }

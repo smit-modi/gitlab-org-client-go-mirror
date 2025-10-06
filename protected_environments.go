@@ -151,7 +151,7 @@ func (s *ProtectedEnvironmentsService) GetProtectedEnvironment(pid any, environm
 type ProtectRepositoryEnvironmentsOptions struct {
 	Name                  *string                            `url:"name,omitempty" json:"name,omitempty"`
 	DeployAccessLevels    *[]*EnvironmentAccessOptions       `url:"deploy_access_levels,omitempty" json:"deploy_access_levels,omitempty"`
-	RequiredApprovalCount *int                               `url:"required_approval_count,omitempty" json:"required_approval_count,omitempty"`
+	RequiredApprovalCount *int64                             `url:"required_approval_count,omitempty" json:"required_approval_count,omitempty"`
 	ApprovalRules         *[]*EnvironmentApprovalRuleOptions `url:"approval_rules,omitempty" json:"approval_rules,omitempty"`
 }
 
@@ -162,9 +162,9 @@ type ProtectRepositoryEnvironmentsOptions struct {
 // https://docs.gitlab.com/api/protected_environments/#protect-a-single-environment
 type EnvironmentAccessOptions struct {
 	AccessLevel          *AccessLevelValue `url:"access_level,omitempty" json:"access_level,omitempty"`
-	UserID               *int              `url:"user_id,omitempty" json:"user_id,omitempty"`
-	GroupID              *int              `url:"group_id,omitempty" json:"group_id,omitempty"`
-	GroupInheritanceType *int              `url:"group_inheritance_type,omitempty" json:"group_inheritance_type,omitempty"`
+	UserID               *int64            `url:"user_id,omitempty" json:"user_id,omitempty"`
+	GroupID              *int64            `url:"group_id,omitempty" json:"group_id,omitempty"`
+	GroupInheritanceType *int64            `url:"group_inheritance_type,omitempty" json:"group_inheritance_type,omitempty"`
 }
 
 // EnvironmentApprovalRuleOptions represents the approval rules for a protected
@@ -173,12 +173,12 @@ type EnvironmentAccessOptions struct {
 // GitLab API docs:
 // https://docs.gitlab.com/api/protected_environments/#protect-a-single-environment
 type EnvironmentApprovalRuleOptions struct {
-	UserID                 *int              `url:"user_id,omitempty" json:"user_id,omitempty"`
-	GroupID                *int              `url:"group_id,omitempty" json:"group_id,omitempty"`
+	UserID                 *int64            `url:"user_id,omitempty" json:"user_id,omitempty"`
+	GroupID                *int64            `url:"group_id,omitempty" json:"group_id,omitempty"`
 	AccessLevel            *AccessLevelValue `url:"access_level,omitempty" json:"access_level,omitempty"`
 	AccessLevelDescription *string           `url:"access_level_description,omitempty" json:"access_level_description,omitempty"`
-	RequiredApprovalCount  *int              `url:"required_approvals,omitempty" json:"required_approvals,omitempty"`
-	GroupInheritanceType   *int              `url:"group_inheritance_type,omitempty" json:"group_inheritance_type,omitempty"`
+	RequiredApprovalCount  *int64            `url:"required_approvals,omitempty" json:"required_approvals,omitempty"`
+	GroupInheritanceType   *int64            `url:"group_inheritance_type,omitempty" json:"group_inheritance_type,omitempty"`
 }
 
 // ProtectRepositoryEnvironments protects a single repository environment or
@@ -215,7 +215,7 @@ func (s *ProtectedEnvironmentsService) ProtectRepositoryEnvironments(pid any, op
 type UpdateProtectedEnvironmentsOptions struct {
 	Name                  *string                                  `url:"name,omitempty" json:"name,omitempty"`
 	DeployAccessLevels    *[]*UpdateEnvironmentAccessOptions       `url:"deploy_access_levels,omitempty" json:"deploy_access_levels,omitempty"`
-	RequiredApprovalCount *int                                     `url:"required_approval_count,omitempty" json:"required_approval_count,omitempty"`
+	RequiredApprovalCount *int64                                   `url:"required_approval_count,omitempty" json:"required_approval_count,omitempty"`
 	ApprovalRules         *[]*UpdateEnvironmentApprovalRuleOptions `url:"approval_rules,omitempty" json:"approval_rules,omitempty"`
 }
 
@@ -226,10 +226,10 @@ type UpdateProtectedEnvironmentsOptions struct {
 // https://docs.gitlab.com/api/protected_environments/#update-a-protected-environment
 type UpdateEnvironmentAccessOptions struct {
 	AccessLevel          *AccessLevelValue `url:"access_level,omitempty" json:"access_level,omitempty"`
-	ID                   *int              `url:"id,omitempty" json:"id,omitempty"`
-	UserID               *int              `url:"user_id,omitempty" json:"user_id,omitempty"`
-	GroupID              *int              `url:"group_id,omitempty" json:"group_id,omitempty"`
-	GroupInheritanceType *int              `url:"group_inheritance_type,omitempty" json:"group_inheritance_type,omitempty"`
+	ID                   *int64            `url:"id,omitempty" json:"id,omitempty"`
+	UserID               *int64            `url:"user_id,omitempty" json:"user_id,omitempty"`
+	GroupID              *int64            `url:"group_id,omitempty" json:"group_id,omitempty"`
+	GroupInheritanceType *int64            `url:"group_inheritance_type,omitempty" json:"group_inheritance_type,omitempty"`
 	Destroy              *bool             `url:"_destroy,omitempty" json:"_destroy,omitempty"`
 }
 
@@ -239,13 +239,13 @@ type UpdateEnvironmentAccessOptions struct {
 // GitLab API docs:
 // https://docs.gitlab.com/api/protected_environments/#update-a-protected-environment
 type UpdateEnvironmentApprovalRuleOptions struct {
-	ID                     *int              `url:"id,omitempty" json:"id,omitempty"`
-	UserID                 *int              `url:"user_id,omitempty" json:"user_id,omitempty"`
-	GroupID                *int              `url:"group_id,omitempty" json:"group_id,omitempty"`
+	ID                     *int64            `url:"id,omitempty" json:"id,omitempty"`
+	UserID                 *int64            `url:"user_id,omitempty" json:"user_id,omitempty"`
+	GroupID                *int64            `url:"group_id,omitempty" json:"group_id,omitempty"`
 	AccessLevel            *AccessLevelValue `url:"access_level,omitempty" json:"access_level,omitempty"`
 	AccessLevelDescription *string           `url:"access_level_description,omitempty" json:"access_level_description,omitempty"`
-	RequiredApprovalCount  *int              `url:"required_approvals,omitempty" json:"required_approvals,omitempty"`
-	GroupInheritanceType   *int              `url:"group_inheritance_type,omitempty" json:"group_inheritance_type,omitempty"`
+	RequiredApprovalCount  *int64            `url:"required_approvals,omitempty" json:"required_approvals,omitempty"`
+	GroupInheritanceType   *int64            `url:"group_inheritance_type,omitempty" json:"group_inheritance_type,omitempty"`
 	Destroy                *bool             `url:"_destroy,omitempty" json:"_destroy,omitempty"`
 }
 

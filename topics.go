@@ -28,7 +28,7 @@ import (
 type (
 	TopicsServiceInterface interface {
 		ListTopics(opt *ListTopicsOptions, options ...RequestOptionFunc) ([]*Topic, *Response, error)
-		GetTopic(topic int, options ...RequestOptionFunc) (*Topic, *Response, error)
+		GetTopic(topic int64, options ...RequestOptionFunc) (*Topic, *Response, error)
 		CreateTopic(opt *CreateTopicOptions, options ...RequestOptionFunc) (*Topic, *Response, error)
 		UpdateTopic(topic int64, opt *UpdateTopicOptions, options ...RequestOptionFunc) (*Topic, *Response, error)
 		DeleteTopic(topic int64, options ...RequestOptionFunc) (*Response, error)
@@ -91,7 +91,7 @@ func (s *TopicsService) ListTopics(opt *ListTopicsOptions, options ...RequestOpt
 // GetTopic gets a project topic by ID.
 //
 // GitLab API docs: https://docs.gitlab.com/api/topics/#get-a-topic
-func (s *TopicsService) GetTopic(topic int, options ...RequestOptionFunc) (*Topic, *Response, error) {
+func (s *TopicsService) GetTopic(topic int64, options ...RequestOptionFunc) (*Topic, *Response, error) {
 	u := fmt.Sprintf("topics/%d", topic)
 
 	req, err := s.client.NewRequest(http.MethodGet, u, nil, options)

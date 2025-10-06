@@ -517,7 +517,7 @@ func (c *Config) NewClientForContext(name string, options ...gitlab.ClientOption
 	}
 
 	if c.config.Preferences.RetryMax != nil {
-		configOptions = append(configOptions, gitlab.WithCustomRetryMax(int(*c.config.Preferences.RetryMax)))
+		configOptions = append(configOptions, gitlab.WithCustomRetryMax(int64(*c.config.Preferences.RetryMax)))
 	}
 
 	if c.config.Preferences.RetryWaitMin != nil && c.config.Preferences.RetryWaitMax != nil {

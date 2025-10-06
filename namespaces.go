@@ -157,7 +157,7 @@ type NamespaceExistance struct {
 // GitLab API docs:
 // https://docs.gitlab.com/api/namespaces/#verify-namespace-availability
 type NamespaceExistsOptions struct {
-	ParentID *int `url:"parent_id,omitempty" json:"parent_id,omitempty"`
+	ParentID *int64 `url:"parent_id,omitempty" json:"parent_id,omitempty"`
 }
 
 // NamespaceExists checks the existence of a namespace.

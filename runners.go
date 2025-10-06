@@ -32,13 +32,13 @@ type (
 		ListRunnerJobs(rid any, opt *ListRunnerJobsOptions, options ...RequestOptionFunc) ([]*Job, *Response, error)
 		ListProjectRunners(pid any, opt *ListProjectRunnersOptions, options ...RequestOptionFunc) ([]*Runner, *Response, error)
 		EnableProjectRunner(pid any, opt *EnableProjectRunnerOptions, options ...RequestOptionFunc) (*Runner, *Response, error)
-		DisableProjectRunner(pid any, runner int, options ...RequestOptionFunc) (*Response, error)
+		DisableProjectRunner(pid any, runner int64, options ...RequestOptionFunc) (*Response, error)
 		ListGroupsRunners(gid any, opt *ListGroupsRunnersOptions, options ...RequestOptionFunc) ([]*Runner, *Response, error)
 		RegisterNewRunner(opt *RegisterNewRunnerOptions, options ...RequestOptionFunc) (*Runner, *Response, error)
 		DeleteRegisteredRunner(opt *DeleteRegisteredRunnerOptions, options ...RequestOptionFunc) (*Response, error)
-		DeleteRegisteredRunnerByID(rid int, options ...RequestOptionFunc) (*Response, error)
+		DeleteRegisteredRunnerByID(rid int64, options ...RequestOptionFunc) (*Response, error)
 		VerifyRegisteredRunner(opt *VerifyRegisteredRunnerOptions, options ...RequestOptionFunc) (*Response, error)
-		ResetRunnerAuthenticationToken(rid int, options ...RequestOptionFunc) (*RunnerAuthenticationToken, *Response, error)
+		ResetRunnerAuthenticationToken(rid int64, options ...RequestOptionFunc) (*RunnerAuthenticationToken, *Response, error)
 
 		// Deprecated: for removal in GitLab 20.0, see https://docs.gitlab.com/ci/runners/new_creation_workflow/ instead
 		ResetInstanceRunnerRegistrationToken(options ...RequestOptionFunc) (*RunnerRegistrationToken, *Response, error)
@@ -235,7 +235,7 @@ type UpdateRunnerDetailsOptions struct {
 	RunUntagged     *bool     `url:"run_untagged,omitempty" json:"run_untagged,omitempty"`
 	Locked          *bool     `url:"locked,omitempty" json:"locked,omitempty"`
 	AccessLevel     *string   `url:"access_level,omitempty" json:"access_level,omitempty"`
-	MaximumTimeout  *int      `url:"maximum_timeout,omitempty" json:"maximum_timeout,omitempty"`
+	MaximumTimeout  *int64    `url:"maximum_timeout,omitempty" json:"maximum_timeout,omitempty"`
 	MaintenanceNote *string   `url:"maintenance_note,omitempty" json:"maintenance_note,omitempty"`
 
 	// Deprecated: for removal in v5 of the API, use Paused instead
@@ -393,7 +393,7 @@ func (s *RunnersService) EnableProjectRunner(pid any, opt *EnableProjectRunnerOp
 //
 // GitLab API docs:
 // https://docs.gitlab.com/api/runners/#unassign-a-runner-from-project
-func (s *RunnersService) DisableProjectRunner(pid any, runner int, options ...RequestOptionFunc) (*Response, error) {
+func (s *RunnersService) DisableProjectRunner(pid any, runner int64, options ...RequestOptionFunc) (*Response, error) {
 	project, err := parseID(pid)
 	if err != nil {
 		return nil, err
@@ -460,7 +460,7 @@ type RegisterNewRunnerOptions struct {
 	RunUntagged     *bool                         `url:"run_untagged,omitempty" json:"run_untagged,omitempty"`
 	TagList         *[]string                     `url:"tag_list[],omitempty" json:"tag_list,omitempty"`
 	AccessLevel     *string                       `url:"access_level,omitempty" json:"access_level,omitempty"`
-	MaximumTimeout  *int                          `url:"maximum_timeout,omitempty" json:"maximum_timeout,omitempty"`
+	MaximumTimeout  *int64                        `url:"maximum_timeout,omitempty" json:"maximum_timeout,omitempty"`
 	MaintenanceNote *string                       `url:"maintenance_note,omitempty" json:"maintenance_note,omitempty"`
 
 	// Deprecated: for removal in v5 of the API, use Paused instead
@@ -525,7 +525,7 @@ func (s *RunnersService) DeleteRegisteredRunner(opt *DeleteRegisteredRunnerOptio
 //
 // GitLab API docs:
 // https://docs.gitlab.com/api/runners/#delete-a-runner-by-id
-func (s *RunnersService) DeleteRegisteredRunnerByID(rid int, options ...RequestOptionFunc) (*Response, error) {
+func (s *RunnersService) DeleteRegisteredRunnerByID(rid int64, options ...RequestOptionFunc) (*Response, error) {
 	req, err := s.client.NewRequest(http.MethodDelete, fmt.Sprintf("runners/%d", rid), nil, options)
 	if err != nil {
 		return nil, err
@@ -642,7 +642,7 @@ type RunnerAuthenticationToken struct {
 //
 // GitLab API docs:
 // https://docs.gitlab.com/api/runners/#reset-runners-authentication-token-by-using-the-runner-id
-func (s *RunnersService) ResetRunnerAuthenticationToken(rid int, options ...RequestOptionFunc) (*RunnerAuthenticationToken, *Response, error) {
+func (s *RunnersService) ResetRunnerAuthenticationToken(rid int64, options ...RequestOptionFunc) (*RunnerAuthenticationToken, *Response, error) {
 	u := fmt.Sprintf("runners/%d/reset_authentication_token", rid)
 	req, err := s.client.NewRequest(http.MethodPost, u, nil, options)
 	if err != nil {

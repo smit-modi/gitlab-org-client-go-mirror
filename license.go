@@ -26,7 +26,7 @@ type (
 	LicenseServiceInterface interface {
 		GetLicense(options ...RequestOptionFunc) (*License, *Response, error)
 		AddLicense(opt *AddLicenseOptions, options ...RequestOptionFunc) (*License, *Response, error)
-		DeleteLicense(licenseID int, options ...RequestOptionFunc) (*Response, error)
+		DeleteLicense(licenseID int64, options ...RequestOptionFunc) (*Response, error)
 	}
 
 	// LicenseService handles communication with the license
@@ -146,7 +146,7 @@ func (s *LicenseService) AddLicense(opt *AddLicenseOptions, options ...RequestOp
 //
 // GitLab API docs:
 // https://docs.gitlab.com/api/license/#delete-a-license
-func (s *LicenseService) DeleteLicense(licenseID int, options ...RequestOptionFunc) (*Response, error) {
+func (s *LicenseService) DeleteLicense(licenseID int64, options ...RequestOptionFunc) (*Response, error) {
 	u := fmt.Sprintf("license/%d", licenseID)
 
 	req, err := s.client.NewRequest(http.MethodDelete, u, nil, options)

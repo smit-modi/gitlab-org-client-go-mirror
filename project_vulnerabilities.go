@@ -140,7 +140,7 @@ func (s *ProjectVulnerabilitiesService) ListProjectVulnerabilities(pid any, opt 
 // GitLab API docs:
 // https://docs.gitlab.com/api/project_vulnerabilities/#new-vulnerability
 type CreateVulnerabilityOptions struct {
-	FindingID *int `url:"finding_id,omitempty" json:"finding_id,omitempty"`
+	FindingID *int64 `url:"finding_id,omitempty" json:"finding_id,omitempty"`
 }
 
 // CreateVulnerability creates a new vulnerability on the selected project.
