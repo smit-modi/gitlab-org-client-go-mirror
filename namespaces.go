@@ -143,14 +143,19 @@ func (s *NamespacesService) GetNamespace(id any, options ...RequestOptionFunc) (
 	return n, resp, nil
 }
 
-// NamespaceExistance represents a namespace exists result.
+// NamespaceExistence represents a namespace exists result.
 //
 // GitLab API docs:
 // https://docs.gitlab.com/api/namespaces/#verify-namespace-availability
-type NamespaceExistance struct {
+type NamespaceExistence struct {
 	Exists   bool     `json:"exists"`
 	Suggests []string `json:"suggests"`
 }
+
+// NamespaceExistance is kept for backward compatibility.
+//
+// Deprecated: use NamespaceExistence instead. The NamespaceExistance type will be removed in the next major release.
+type NamespaceExistance = NamespaceExistence
 
 // NamespaceExistsOptions represents the available NamespaceExists() options.
 //
@@ -176,7 +181,7 @@ func (s *NamespacesService) NamespaceExists(id any, opt *NamespaceExistsOptions,
 		return nil, nil, err
 	}
 
-	n := new(NamespaceExistance)
+	n := new(NamespaceExistence)
 	resp, err := s.client.Do(req, n)
 	if err != nil {
 		return nil, resp, err
