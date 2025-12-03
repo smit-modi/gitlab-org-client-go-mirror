@@ -237,7 +237,13 @@ func TestNamespaceExists(t *testing.T) {
 	exists, _, err := client.Namespaces.NamespaceExists("my-group", opt)
 	assert.NoError(t, err)
 
-	want := &NamespaceExistance{
+	want := &NamespaceExistence{
+		Exists:   true,
+		Suggests: []string{"my-group1"},
+	}
+	assert.Equal(t, want, exists)
+	// Check the output with a typo to ensure compatibility.
+	want = &NamespaceExistance{
 		Exists:   true,
 		Suggests: []string{"my-group1"},
 	}
