@@ -11,6 +11,7 @@
 // WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 // See the License for the specific language governing permissions and
 // limitations under the License.
+
 package gitlab
 
 import (
@@ -84,7 +85,7 @@ func TestListIssueIterationEventsService_ListIssueIterationEvents(t *testing.T) 
 		},
 		ResourceType: "Issue",
 		ResourceID:   11,
-		CreatedAt:    Ptr(time.Date(2023, time.September, 22, 0o6, 51, 0o4, 801000000, time.UTC)),
+		CreatedAt:    Ptr(time.Date(2023, time.September, 22, 6, 51, 4, 801000000, time.UTC)),
 		Iteration: &Iteration{
 			ID:          133,
 			IID:         1,
@@ -93,8 +94,8 @@ func TestListIssueIterationEventsService_ListIssueIterationEvents(t *testing.T) 
 			Title:       "Iteration 1",
 			Description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
 			State:       1,
-			CreatedAt:   Ptr(time.Date(2023, time.July, 15, 0o0, 0o5, 0o6, 509000000, time.UTC)),
-			UpdatedAt:   Ptr(time.Date(2023, time.September, 24, 0o0, 0o5, 10, 476000000, time.UTC)),
+			CreatedAt:   Ptr(time.Date(2023, time.July, 15, 0, 5, 6, 509000000, time.UTC)),
+			UpdatedAt:   Ptr(time.Date(2023, time.September, 24, 0, 5, 10, 476000000, time.UTC)),
 			StartDate:   &startDateISOTime,
 			DueDate:     &dueDateISOTime,
 			WebURL:      "https://gitlab.example.com/groups/project/-/iterations/1",
@@ -164,7 +165,7 @@ func TestListIssueIterationEventsService_GetIssueIterationEvent(t *testing.T) {
 		},
 		ResourceType: "Issue",
 		ResourceID:   11,
-		CreatedAt:    Ptr(time.Date(2023, time.September, 22, 0o6, 51, 0o4, 801000000, time.UTC)),
+		CreatedAt:    Ptr(time.Date(2023, time.September, 22, 6, 51, 4, 801000000, time.UTC)),
 		Iteration: &Iteration{
 			ID:          133,
 			IID:         1,
@@ -173,8 +174,8 @@ func TestListIssueIterationEventsService_GetIssueIterationEvent(t *testing.T) {
 			Title:       "Iteration 1",
 			Description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
 			State:       1,
-			CreatedAt:   Ptr(time.Date(2023, time.July, 15, 0o0, 0o5, 0o6, 509000000, time.UTC)),
-			UpdatedAt:   Ptr(time.Date(2023, time.September, 24, 0o0, 0o5, 10, 476000000, time.UTC)),
+			CreatedAt:   Ptr(time.Date(2023, time.July, 15, 0, 5, 6, 509000000, time.UTC)),
+			UpdatedAt:   Ptr(time.Date(2023, time.September, 24, 0, 5, 10, 476000000, time.UTC)),
 			StartDate:   &startDateISOTime,
 			DueDate:     &dueDateISOTime,
 			WebURL:      "https://gitlab.example.com/groups/project/-/iterations/2",

@@ -58,8 +58,8 @@ var (
 		"group::knowledge",
 		"missed:12.1",
 	}
-	pipelineCreation = time.Date(2019, 8, 19, 9, 50, 58, 157000000, time.UTC)
-	pipelineUpdate   = time.Date(2019, 8, 19, 19, 22, 29, 647000000, time.UTC)
+	pipelineCreation = time.Date(2019, time.August, 19, 9, 50, 58, 157000000, time.UTC)
+	pipelineUpdate   = time.Date(2019, time.August, 19, 19, 22, 29, 647000000, time.UTC)
 	pipelineBasic    = PipelineInfo{
 		ID:        77056819,
 		SHA:       "8e0b45049b6253b8984cde9241830d2851168142",
@@ -69,8 +69,8 @@ var (
 		CreatedAt: &pipelineCreation,
 		UpdatedAt: &pipelineUpdate,
 	}
-	pipelineStarted  = time.Date(2019, 8, 19, 9, 51, 6, 545000000, time.UTC)
-	pipelineFinished = time.Date(2019, 8, 19, 19, 22, 29, 632000000, time.UTC)
+	pipelineStarted  = time.Date(2019, time.August, 19, 9, 51, 6, 545000000, time.UTC)
+	pipelineFinished = time.Date(2019, time.August, 19, 19, 22, 29, 632000000, time.UTC)
 	pipelineDetailed = Pipeline{
 		ID:         77056819,
 		SHA:        "8e0b45049b6253b8984cde9241830d2851168142",
@@ -114,35 +114,33 @@ func TestGetMergeRequest(t *testing.T) {
 
 	require.NoError(t, err)
 
-	require.Equal(t, mergeRequest.ID, 33092005)
-	require.Equal(t, mergeRequest.SHA, "8e0b45049b6253b8984cde9241830d2851168142")
-	require.Equal(t, mergeRequest.IID, 14656)
-	require.Equal(t, mergeRequest.ProjectID, 278964)
-	require.Equal(t, mergeRequest.SourceBranch, "delete-designs-v2")
-	require.Equal(t, mergeRequest.TaskCompletionStatus.Count, 9)
-	require.Equal(t, mergeRequest.TaskCompletionStatus.CompletedCount, 8)
-	require.Equal(t, mergeRequest.Title, "Add deletion support for designs")
-	require.Equal(t, mergeRequest.Description,
-		"## What does this MR do?\r\n\r\nThis adds the capability to destroy/hide designs.")
-	require.Equal(t, mergeRequest.WebURL,
-		"https://gitlab.com/gitlab-org/gitlab-ee/merge_requests/14656")
-	require.Equal(t, mergeRequest.DetailedMergeStatus, "mergeable")
-	require.Equal(t, mergeRequest.Author, &ajk)
-	require.Equal(t, mergeRequest.Assignee, &tk)
-	require.Equal(t, mergeRequest.Assignees, []*BasicUser{&tk})
-	require.Equal(t, mergeRequest.Reviewers, []*BasicUser{&tk})
-	require.Equal(t, mergeRequest.Labels, labels)
-	require.Equal(t, mergeRequest.Squash, true)
-	require.Equal(t, mergeRequest.UserNotesCount, 245)
-	require.Equal(t, mergeRequest.Pipeline, &pipelineBasic)
-	require.Equal(t, mergeRequest.HeadPipeline, &pipelineDetailed)
-	mrCreation := time.Date(2019, 7, 11, 22, 34, 43, 500000000, time.UTC)
-	require.Equal(t, mergeRequest.CreatedAt, &mrCreation)
-	mrUpdate := time.Date(2019, 8, 20, 9, 9, 56, 690000000, time.UTC)
-	require.Equal(t, mergeRequest.UpdatedAt, &mrUpdate)
-	require.Equal(t, mergeRequest.FirstContribution, true)
-	require.Equal(t, mergeRequest.HasConflicts, true)
-	require.Equal(t, mergeRequest.Draft, true)
+	require.Equal(t, int64(33092005), mergeRequest.ID)
+	require.Equal(t, "8e0b45049b6253b8984cde9241830d2851168142", mergeRequest.SHA)
+	require.Equal(t, int64(14656), mergeRequest.IID)
+	require.Equal(t, int64(278964), mergeRequest.ProjectID)
+	require.Equal(t, "delete-designs-v2", mergeRequest.SourceBranch)
+	require.Equal(t, int64(9), mergeRequest.TaskCompletionStatus.Count)
+	require.Equal(t, int64(8), mergeRequest.TaskCompletionStatus.CompletedCount)
+	require.Equal(t, "Add deletion support for designs", mergeRequest.Title)
+	require.Equal(t, "## What does this MR do?\r\n\r\nThis adds the capability to destroy/hide designs.", mergeRequest.Description)
+	require.Equal(t, "https://gitlab.com/gitlab-org/gitlab-ee/merge_requests/14656", mergeRequest.WebURL)
+	require.Equal(t, "mergeable", mergeRequest.DetailedMergeStatus)
+	require.Equal(t, &ajk, mergeRequest.Author)
+	require.Equal(t, &tk, mergeRequest.Assignee)
+	require.Equal(t, []*BasicUser{&tk}, mergeRequest.Assignees)
+	require.Equal(t, []*BasicUser{&tk}, mergeRequest.Reviewers)
+	require.Equal(t, labels, mergeRequest.Labels)
+	require.True(t, mergeRequest.Squash)
+	require.Equal(t, int64(245), mergeRequest.UserNotesCount)
+	require.Equal(t, &pipelineBasic, mergeRequest.Pipeline)
+	require.Equal(t, &pipelineDetailed, mergeRequest.HeadPipeline)
+	mrCreation := time.Date(2019, time.July, 11, 22, 34, 43, 500000000, time.UTC)
+	require.Equal(t, &mrCreation, mergeRequest.CreatedAt)
+	mrUpdate := time.Date(2019, time.August, 20, 9, 9, 56, 690000000, time.UTC)
+	require.Equal(t, &mrUpdate, mergeRequest.UpdatedAt)
+	require.True(t, mergeRequest.FirstContribution)
+	require.True(t, mergeRequest.HasConflicts)
+	require.True(t, mergeRequest.Draft)
 }
 
 func TestListProjectMergeRequests(t *testing.T) {
@@ -168,7 +166,7 @@ func TestListProjectMergeRequests(t *testing.T) {
 	mergeRequests, _, err := client.MergeRequests.ListProjectMergeRequests(278964, &opts)
 
 	require.NoError(t, err)
-	require.Equal(t, 3, len(mergeRequests))
+	require.Len(t, mergeRequests, 3)
 
 	validStates := []string{"opened", "closed", "locked", "merged"}
 	detailedMergeStatuses := []string{
@@ -186,11 +184,11 @@ func TestListProjectMergeRequests(t *testing.T) {
 		"policies_denied",
 		"unchecked",
 	}
-	allCreatedBefore := time.Date(2019, 8, 21, 0, 0, 0, 0, time.UTC)
-	allCreatedAfter := time.Date(2019, 8, 17, 0, 0, 0, 0, time.UTC)
+	allCreatedBefore := time.Date(2019, time.August, 21, 0, 0, 0, 0, time.UTC)
+	allCreatedAfter := time.Date(2019, time.August, 17, 0, 0, 0, 0, time.UTC)
 
 	for _, mr := range mergeRequests {
-		require.Equal(t, 278964, mr.ProjectID)
+		require.Equal(t, int64(278964), mr.ProjectID)
 		require.Contains(t, validStates, mr.State)
 		assert.Less(t, mr.CreatedAt.Unix(), allCreatedBefore.Unix())
 		assert.Greater(t, mr.CreatedAt.Unix(), allCreatedAfter.Unix())
@@ -225,7 +223,7 @@ func TestListProjectMergeRequestsAuthorUsername(t *testing.T) {
 	mergeRequests, _, err := client.MergeRequests.ListProjectMergeRequests(278964, &opts)
 
 	require.NoError(t, err)
-	require.Equal(t, 1, len(mergeRequests))
+	require.Len(t, mergeRequests, 1)
 
 	validStates := []string{"opened", "closed", "locked", "merged"}
 	detailedMergeStatuses := []string{
@@ -243,11 +241,11 @@ func TestListProjectMergeRequestsAuthorUsername(t *testing.T) {
 		"policies_denied",
 		"unchecked",
 	}
-	allCreatedBefore := time.Date(2019, 8, 21, 0, 0, 0, 0, time.UTC)
-	allCreatedAfter := time.Date(2019, 8, 17, 0, 0, 0, 0, time.UTC)
+	allCreatedBefore := time.Date(2019, time.August, 21, 0, 0, 0, 0, time.UTC)
+	allCreatedAfter := time.Date(2019, time.August, 17, 0, 0, 0, 0, time.UTC)
 
 	for _, mr := range mergeRequests {
-		require.Equal(t, 278964, mr.ProjectID)
+		require.Equal(t, int64(278964), mr.ProjectID)
 		require.Contains(t, validStates, mr.State)
 		assert.Less(t, mr.CreatedAt.Unix(), allCreatedBefore.Unix())
 		assert.Greater(t, mr.CreatedAt.Unix(), allCreatedAfter.Unix())
@@ -282,7 +280,7 @@ func TestListProjectMergeRequestsNotAuthorUsername(t *testing.T) {
 	mergeRequests, _, err := client.MergeRequests.ListProjectMergeRequests(278964, &opts)
 
 	require.NoError(t, err)
-	require.Equal(t, 2, len(mergeRequests))
+	require.Len(t, mergeRequests, 2)
 
 	validStates := []string{"opened", "closed", "locked", "merged"}
 	detailedMergeStatuses := []string{
@@ -300,11 +298,11 @@ func TestListProjectMergeRequestsNotAuthorUsername(t *testing.T) {
 		"policies_denied",
 		"unchecked",
 	}
-	allCreatedBefore := time.Date(2019, 8, 21, 0, 0, 0, 0, time.UTC)
-	allCreatedAfter := time.Date(2019, 8, 17, 0, 0, 0, 0, time.UTC)
+	allCreatedBefore := time.Date(2019, time.August, 21, 0, 0, 0, 0, time.UTC)
+	allCreatedAfter := time.Date(2019, time.August, 17, 0, 0, 0, 0, time.UTC)
 
 	for _, mr := range mergeRequests {
-		require.Equal(t, 278964, mr.ProjectID)
+		require.Equal(t, int64(278964), mr.ProjectID)
 		require.Contains(t, validStates, mr.State)
 		assert.Less(t, mr.CreatedAt.Unix(), allCreatedBefore.Unix())
 		assert.Greater(t, mr.CreatedAt.Unix(), allCreatedAfter.Unix())
@@ -328,7 +326,7 @@ func TestCreateMergeRequestPipeline(t *testing.T) {
 		t.Errorf("MergeRequests.CreateMergeRequestPipeline returned error: %v", err)
 	}
 
-	assert.Equal(t, 1, pipeline.ID)
+	assert.Equal(t, int64(1), pipeline.ID)
 	assert.Equal(t, "pending", pipeline.Status)
 }
 
@@ -375,7 +373,7 @@ func TestGetMergeRequestReviewers(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	createdAt := time.Date(2022, 0o7, 27, 17, 3, 27, 684000000, time.UTC)
+	createdAt := time.Date(2022, time.July, 27, 17, 3, 27, 684000000, time.UTC)
 	user1 := BasicUser{ID: 1, Name: "John Doe1", Username: "user1", State: "active", AvatarURL: "http://www.gravatar.com/avatar/c922747a93b40d1ea88262bf1aebee62?s=80&d=identicon", WebURL: "http://localhost/user1"}
 	user2 := BasicUser{ID: 2, Name: "John Doe2", Username: "user2", State: "active", AvatarURL: "http://www.gravatar.com/avatar/10fc7f102be8de7657fb4d80898bbfe3?s=80&d=identicon", WebURL: "http://localhost/user2"}
 
@@ -505,6 +503,8 @@ index c7c7da3..ce2cd85 100644
 func TestIntSliceOrString(t *testing.T) {
 	t.Parallel()
 	t.Run("any", func(t *testing.T) {
+		t.Parallel()
+
 		opts := &ListMergeRequestsOptions{}
 		opts.ApprovedByIDs = ApproverIDs(UserIDAny)
 		q, err := query.Values(opts)
@@ -512,6 +512,8 @@ func TestIntSliceOrString(t *testing.T) {
 		assert.Equal(t, "Any", q.Get("approved_by_ids"))
 	})
 	t.Run("none", func(t *testing.T) {
+		t.Parallel()
+
 		opts := &ListMergeRequestsOptions{}
 		opts.ApprovedByIDs = ApproverIDs(UserIDNone)
 		q, err := query.Values(opts)
@@ -519,8 +521,10 @@ func TestIntSliceOrString(t *testing.T) {
 		assert.Equal(t, "None", q.Get("approved_by_ids"))
 	})
 	t.Run("ids", func(t *testing.T) {
+		t.Parallel()
+
 		opts := &ListMergeRequestsOptions{}
-		opts.ApprovedByIDs = ApproverIDs([]int{1, 2, 3})
+		opts.ApprovedByIDs = ApproverIDs([]int64{1, 2, 3})
 		q, err := query.Values(opts)
 		assert.NoError(t, err)
 		includedIDs := q["approved_by_ids[]"]
@@ -531,24 +535,30 @@ func TestIntSliceOrString(t *testing.T) {
 func TestAssigneeIDMarshalling(t *testing.T) {
 	t.Parallel()
 	t.Run("any", func(t *testing.T) {
+		t.Parallel()
+
 		opts := &ListMergeRequestsOptions{}
 		opts.AssigneeID = AssigneeID(UserIDAny)
 		q, err := query.Values(opts)
 		assert.NoError(t, err)
 		assert.Equal(t, "Any", q.Get("assignee_id"))
 		js, _ := json.Marshal(opts)
-		assert.Equal(t, `{"assignee_id":"Any"}`, string(js))
+		assert.JSONEq(t, `{"assignee_id":"Any"}`, string(js))
 	})
 	t.Run("none", func(t *testing.T) {
+		t.Parallel()
+
 		opts := &ListMergeRequestsOptions{}
 		opts.AssigneeID = AssigneeID(UserIDNone)
 		q, err := query.Values(opts)
 		assert.NoError(t, err)
 		assert.Equal(t, "None", q.Get("assignee_id"))
 		js, _ := json.Marshal(opts)
-		assert.Equal(t, `{"assignee_id":"None"}`, string(js))
+		assert.JSONEq(t, `{"assignee_id":"None"}`, string(js))
 	})
 	t.Run("id", func(t *testing.T) {
+		t.Parallel()
+
 		opts := &ListMergeRequestsOptions{}
 		opts.AssigneeID = AssigneeID(5)
 		q, err := query.Values(opts)
@@ -564,7 +574,7 @@ func TestCreateMergeRequestDependency(t *testing.T) {
 	mux, client := setup(t)
 	const project = "12345"
 	const mergeRequest = 1
-	blockingMergeRequest := int(2)
+	blockingMergeRequest := int64(2)
 
 	path := fmt.Sprintf("/%sprojects/%s/merge_requests/%d/blocks", apiVersionPath, project, mergeRequest)
 	mux.HandleFunc(path, func(w http.ResponseWriter, r *http.Request) {
@@ -680,4 +690,110 @@ func TestAcceptMergeRequest(t *testing.T) {
 	}
 
 	assert.Equal(t, want, mr)
+}
+
+func TestListGroupMergeRequests(t *testing.T) {
+	t.Parallel()
+	mux, client := setup(t)
+	const groupID = "12345"
+
+	path := fmt.Sprintf("/%sgroups/%s/merge_requests", apiVersionPath, groupID)
+	mux.HandleFunc(path, func(w http.ResponseWriter, r *http.Request) {
+		testMethod(t, r, http.MethodGet)
+		testFormBody(t, r, "scope", "all")
+		testFormBody(t, r, "target_branch", "main")
+		testFormBody(t, r, "state", "merged")
+		testFormBody(t, r, "with_labels_details", "true")
+
+		mustWriteHTTPResponse(t, w, "testdata/list_group_merge_requests.json")
+	})
+
+	opts := ListGroupMergeRequestsOptions{
+		Scope:             Ptr("all"),
+		TargetBranch:      Ptr("main"),
+		State:             Ptr("merged"),
+		WithLabelsDetails: Ptr(true),
+	}
+
+	mrs, resp, err := client.MergeRequests.ListGroupMergeRequests(groupID, &opts)
+	require.NoError(t, err)
+	require.NotNil(t, resp)
+	require.Len(t, mrs, 1)
+
+	mr := mrs[0]
+
+	assert.Equal(t, Labels{
+		"dependencies",
+		"dependency-type::patch",
+		"maintenance::dependency",
+		"type::maintenance",
+	}, mr.Labels)
+
+	assert.Equal(t, []*LabelDetails{
+		{
+			ID:              30201862,
+			Name:            "dependencies",
+			Description:     "Merge requests from Renovate (https://gitlab.com/gitlab-com/gl-infra/renovate/renovate-ci/)",
+			DescriptionHTML: "Merge requests from Renovate (<a href=\"https://gitlab.com/gitlab-com/gl-infra/renovate/renovate-ci/\">https://gitlab.com/gitlab-com/gl-infra/renovate/renovate-ci/</a>)",
+			TextColor:       "#FFFFFF",
+			Color:           "#6699cc",
+		},
+		{
+			ID:              39246230,
+			Name:            "dependency-type::patch",
+			Description:     "Renovate patch version upgrade",
+			DescriptionHTML: "Renovate patch version upgrade",
+			TextColor:       "#FFFFFF",
+			Color:           "#6699cc",
+		},
+		{
+			ID:              24287561,
+			Name:            "maintenance::dependency",
+			Description:     "Dependency updates and their version upgrades",
+			DescriptionHTML: "Dependency updates and their version upgrades",
+			TextColor:       "#FFFFFF",
+			Color:           "#7f8c8d",
+		},
+		{
+			ID:              23853047,
+			Name:            "type::maintenance",
+			Description:     "Upkeeping efforts and catch-up corrective improvements that are not Feature nor Bugs. Read more at https://handbook.gitlab.com/handbook/product/groups/product-analysis/engineering/metrics/#work-type-classification",
+			DescriptionHTML: "Upkeeping efforts and catch-up corrective improvements that are not Feature nor Bugs. Read more at <a href=\"https://handbook.gitlab.com/handbook/product/groups/product-analysis/engineering/metrics/#work-type-classification\" rel=\"nofollow noreferrer noopener\" target=\"_blank\">https://handbook.gitlab.com/handbook/product/groups/product-analysis/engineering/metrics/#work-type-classification</a>",
+			TextColor:       "#FFFFFF",
+			Color:           "#330066",
+		},
+	}, mr.LabelDetails)
+}
+
+func TestListGroupMergeRequests_search(t *testing.T) {
+	t.Parallel()
+	mux, client := setup(t)
+	const groupID = "12345"
+
+	path := fmt.Sprintf("/%sgroups/%s/merge_requests", apiVersionPath, groupID)
+	mux.HandleFunc(path, func(w http.ResponseWriter, r *http.Request) {
+		testMethod(t, r, http.MethodGet)
+		testFormBody(t, r, "search", "Renovate")
+		testFormBody(t, r, "in", "title,description")
+		testFormBody(t, r, "state", "merged")
+		testFormBody(t, r, "with_labels_details", "true")
+
+		mustWriteHTTPResponse(t, w, "testdata/list_group_merge_requests.json")
+	})
+
+	opts := ListGroupMergeRequestsOptions{
+		Search:            Ptr("Renovate"),
+		In:                Ptr("title,description"),
+		State:             Ptr("merged"),
+		WithLabelsDetails: Ptr(true),
+	}
+
+	mrs, resp, err := client.MergeRequests.ListGroupMergeRequests(groupID, &opts)
+	require.NoError(t, err)
+	require.NotNil(t, resp)
+	require.Len(t, mrs, 1)
+
+	mr := mrs[0]
+
+	assert.Contains(t, mr.Description, "Renovate")
 }

@@ -53,6 +53,8 @@ func TestListProjects(t *testing.T) {
 
 	for _, testCase := range testCases {
 		t.Run(testCase.name, func(t *testing.T) {
+			t.Parallel()
+
 			mux, client := setup(t)
 
 			mux.HandleFunc("/api/v4/projects", func(w http.ResponseWriter, r *http.Request) {
@@ -369,10 +371,10 @@ func TestEditProject(t *testing.T) {
 	project, resp, err := client.Projects.EditProject(1, opt)
 	assert.NoError(t, err)
 	assert.Equal(t, http.StatusOK, resp.StatusCode)
-	assert.Equal(t, true, attributesFound)
+	assert.True(t, attributesFound)
 	assert.Equal(t, developerRole, project.CIRestrictPipelineCancellationRole)
 	assert.Equal(t, developerPipelineVariablesRole, project.CIPipelineVariablesMinimumOverrideRole)
-	assert.Equal(t, 14, project.CIDeletePipelinesInSeconds)
+	assert.Equal(t, int64(14), project.CIDeletePipelinesInSeconds)
 }
 
 func TestListStarredProjects(t *testing.T) {
@@ -428,11 +430,12 @@ func TestGetProjectByID(t *testing.T) {
 			"ci_pipeline_variables_minimum_override_role": "no_one_allowed",
 			"packages_enabled": false,
 			"build_coverage_regex": "Total.*([0-9]{1,3})%",
-			"ci_delete_pipelines_in_seconds": 14
+			"ci_delete_pipelines_in_seconds": 14,
+			"resource_group_default_process_mode": "oldest_first"
 		  }`)
 	})
 
-	wantTimestamp := time.Date(2020, 0o1, 0o7, 21, 42, 58, 658000000, time.UTC)
+	wantTimestamp := time.Date(2020, time.January, 7, 21, 42, 58, 658000000, time.UTC)
 	want := &Project{
 		ID:                       1,
 		ContainerRegistryEnabled: true,
@@ -448,6 +451,7 @@ func TestGetProjectByID(t *testing.T) {
 		CIRestrictPipelineCancellationRole:     "developer",
 		CIPipelineVariablesMinimumOverrideRole: "no_one_allowed",
 		CIDeletePipelinesInSeconds:             14,
+		ResourceGroupDefaultProcessMode:        OldestFirst,
 	}
 
 	project, resp, err := client.Projects.GetProject(1, nil)
@@ -593,7 +597,7 @@ func TestDownloadAvatar(t *testing.T) {
 	mux.HandleFunc("/api/v4/projects/1/avatar",
 		func(w http.ResponseWriter, r *http.Request) {
 			testMethod(t, r, http.MethodGet)
-			w.Header().Add("Content-length", strconv.Itoa(len(ico)))
+			w.Header().Add("Content-Length", strconv.Itoa(len(ico)))
 			w.WriteHeader(http.StatusOK)
 			_, _ = w.Write(ico)
 		},
@@ -660,7 +664,7 @@ func TestShareProjectWithGroup(t *testing.T) {
 	})
 
 	opt := &ShareWithGroupOptions{
-		GroupID:     Ptr(1),
+		GroupID:     Ptr(int64(1)),
 		GroupAccess: Ptr(AccessLevelValue(50)),
 	}
 
@@ -740,7 +744,7 @@ func TestChangeApprovalConfiguration(t *testing.T) {
 	})
 
 	opt := &ChangeApprovalConfigurationOptions{
-		ApprovalsBeforeMerge: Ptr(3),
+		ApprovalsBeforeMerge: Ptr(int64(3)),
 	}
 
 	approvals, resp, err := client.Projects.ChangeApprovalConfiguration(1, opt)
@@ -765,7 +769,7 @@ func TestForkProject(t *testing.T) {
 	t.Parallel()
 	mux, client := setup(t)
 
-	namespaceID := 42
+	namespaceID := int64(42)
 	name := "myreponame"
 	path := "myrepopath"
 
@@ -774,7 +778,7 @@ func TestForkProject(t *testing.T) {
 		testBodyJSON(t, r, struct {
 			Branches    string `json:"branches"`
 			Name        string `json:"name"`
-			NamespaceID int    `json:"namespace_id"`
+			NamespaceID int64  `json:"namespace_id"`
 			Path        string `json:"path"`
 		}{"main", name, namespaceID, path})
 		fmt.Fprint(w, `{"id":2}`)
@@ -1239,9 +1243,9 @@ func TestCreateProjectApprovalRule(t *testing.T) {
 
 	opt := &CreateProjectLevelRuleOptions{
 		Name:              Ptr("security"),
-		ApprovalsRequired: Ptr(3),
-		UserIDs:           &[]int{5, 50},
-		GroupIDs:          &[]int{5},
+		ApprovalsRequired: Ptr(int64(3)),
+		UserIDs:           &[]int64{5, 50},
+		GroupIDs:          &[]int64{5},
 		ReportType:        Ptr("code_coverage"),
 		Usernames:         &([]string{"some-cool-user"}),
 	}
@@ -1358,7 +1362,12 @@ func TestGetProjectPullMirrorDetails(t *testing.T) {
 		  "last_update_at": "2020-01-06T17:32:02.823Z",
 		  "last_update_started_at": "2020-01-06T17:31:55.864Z",
 		  "update_status": "finished",
-		  "url": "https://*****:*****@gitlab.com/gitlab-org/security/gitlab.git"
+		  "url": "https://*****:*****@gitlab.com/gitlab-org/security/gitlab.git",
+		  "enabled": true,
+		  "mirror_trigger_builds": true,
+		  "only_mirror_protected_branches": null,
+		  "mirror_overwrites_diverged_branches": false,
+		  "mirror_branch_regex": null
 		}`)
 	})
 
@@ -1366,17 +1375,22 @@ func TestGetProjectPullMirrorDetails(t *testing.T) {
 	assert.NoError(t, err)
 	assert.NotNil(t, resp)
 
-	wantLastSuccessfulUpdateAtTimestamp := time.Date(2020, 0o1, 0o6, 17, 32, 0o2, 823000000, time.UTC)
-	wantLastUpdateAtTimestamp := time.Date(2020, 0o1, 0o6, 17, 32, 0o2, 823000000, time.UTC)
-	wantLastUpdateStartedAtTimestamp := time.Date(2020, 0o1, 0o6, 17, 31, 55, 864000000, time.UTC)
+	wantLastSuccessfulUpdateAtTimestamp := time.Date(2020, time.January, 6, 17, 32, 2, 823000000, time.UTC)
+	wantLastUpdateAtTimestamp := time.Date(2020, time.January, 6, 17, 32, 2, 823000000, time.UTC)
+	wantLastUpdateStartedAtTimestamp := time.Date(2020, time.January, 6, 17, 31, 55, 864000000, time.UTC)
 	want := &ProjectPullMirrorDetails{
-		ID:                     101486,
-		LastError:              "",
-		LastSuccessfulUpdateAt: &wantLastSuccessfulUpdateAtTimestamp,
-		LastUpdateAt:           &wantLastUpdateAtTimestamp,
-		LastUpdateStartedAt:    &wantLastUpdateStartedAtTimestamp,
-		UpdateStatus:           "finished",
-		URL:                    "https://*****:*****@gitlab.com/gitlab-org/security/gitlab.git",
+		ID:                               101486,
+		LastError:                        "",
+		LastSuccessfulUpdateAt:           &wantLastSuccessfulUpdateAtTimestamp,
+		LastUpdateAt:                     &wantLastUpdateAtTimestamp,
+		LastUpdateStartedAt:              &wantLastUpdateStartedAtTimestamp,
+		UpdateStatus:                     "finished",
+		URL:                              "https://*****:*****@gitlab.com/gitlab-org/security/gitlab.git",
+		Enabled:                          true,
+		MirrorTriggerBuilds:              true,
+		OnlyMirrorProtectedBranches:      false,
+		MirrorOverwritesDivergedBranches: false,
+		MirrorBranchRegex:                "",
 	}
 
 	assert.Equal(t, want, pullMirror)
@@ -1395,7 +1409,12 @@ func TestConfigureProjectPullMirror(t *testing.T) {
 		  "last_update_at": "2020-01-06T17:32:02.823Z",
 		  "last_update_started_at": "2020-01-06T17:31:55.864Z",
 		  "update_status": "finished",
-		  "url": "https://*****:*****@gitlab.com/gitlab-org/security/gitlab.git"
+		  "url": "https://gitlab.example.com/group/project.git",
+		  "enabled": true,
+		  "mirror_trigger_builds": false,
+		  "only_mirror_protected_branches": false,
+		  "mirror_overwrites_diverged_branches": true,
+		  "mirror_branch_regex": "releases/*"
 		}`)
 	})
 
@@ -1414,17 +1433,22 @@ func TestConfigureProjectPullMirror(t *testing.T) {
 	assert.NoError(t, err)
 	assert.NotNil(t, resp)
 
-	wantLastSuccessfulUpdateAtTimestamp := time.Date(2020, 0o1, 0o6, 17, 32, 0o2, 823000000, time.UTC)
-	wantLastUpdateAtTimestamp := time.Date(2020, 0o1, 0o6, 17, 32, 0o2, 823000000, time.UTC)
-	wantLastUpdateStartedAtTimestamp := time.Date(2020, 0o1, 0o6, 17, 31, 55, 864000000, time.UTC)
+	wantLastSuccessfulUpdateAtTimestamp := time.Date(2020, time.January, 6, 17, 32, 2, 823000000, time.UTC)
+	wantLastUpdateAtTimestamp := time.Date(2020, time.January, 6, 17, 32, 2, 823000000, time.UTC)
+	wantLastUpdateStartedAtTimestamp := time.Date(2020, time.January, 6, 17, 31, 55, 864000000, time.UTC)
 	want := &ProjectPullMirrorDetails{
-		ID:                     101486,
-		LastError:              "",
-		LastSuccessfulUpdateAt: &wantLastSuccessfulUpdateAtTimestamp,
-		LastUpdateAt:           &wantLastUpdateAtTimestamp,
-		LastUpdateStartedAt:    &wantLastUpdateStartedAtTimestamp,
-		UpdateStatus:           "finished",
-		URL:                    "https://*****:*****@gitlab.com/gitlab-org/security/gitlab.git",
+		ID:                               101486,
+		LastError:                        "",
+		LastSuccessfulUpdateAt:           &wantLastSuccessfulUpdateAtTimestamp,
+		LastUpdateAt:                     &wantLastUpdateAtTimestamp,
+		LastUpdateStartedAt:              &wantLastUpdateStartedAtTimestamp,
+		UpdateStatus:                     "finished",
+		URL:                              "https://gitlab.example.com/group/project.git",
+		Enabled:                          true,
+		MirrorTriggerBuilds:              false,
+		OnlyMirrorProtectedBranches:      false,
+		MirrorOverwritesDivergedBranches: true,
+		MirrorBranchRegex:                "releases/*",
 	}
 
 	assert.Equal(t, want, pullMirror)
@@ -1464,7 +1488,7 @@ func TestCreateProjectApprovalRuleEligibleApprovers(t *testing.T) {
 
 	opt := &CreateProjectLevelRuleOptions{
 		Name:              Ptr("Any name"),
-		ApprovalsRequired: Ptr(1),
+		ApprovalsRequired: Ptr(int64(1)),
 	}
 
 	rule, resp, err := client.Projects.CreateProjectApprovalRule(1, opt)
@@ -1492,14 +1516,14 @@ func TestProjectModelsOptionalMergeAttribute(t *testing.T) {
 		Name: Ptr("testProject"),
 	})
 	assert.NoError(t, err)
-	assert.False(t, strings.Contains(string(jsonString), "only_allow_merge_if_all_status_checks_passed"))
+	assert.NotContains(t, string(jsonString), "only_allow_merge_if_all_status_checks_passed")
 
 	// Test the same thing but for `EditProjectOptions` struct
 	jsonString, err = json.Marshal(&EditProjectOptions{
 		Name: Ptr("testProject"),
 	})
 	assert.NoError(t, err)
-	assert.False(t, strings.Contains(string(jsonString), "only_allow_merge_if_all_status_checks_passed"))
+	assert.NotContains(t, string(jsonString), "only_allow_merge_if_all_status_checks_passed")
 }
 
 func TestListProjectHooks(t *testing.T) {
@@ -1545,7 +1569,7 @@ func TestListProjectHooks(t *testing.T) {
 	assert.NoError(t, err)
 	assert.NotNil(t, resp)
 
-	createdAt := time.Date(2024, 10, 13, 13, 37, 0, 0, time.UTC)
+	createdAt := time.Date(2024, time.October, 13, 13, 37, 0, 0, time.UTC)
 	want := []*ProjectHook{{
 		ID:                        1,
 		URL:                       "http://example.com/hook",
@@ -1584,7 +1608,7 @@ func TestListProjectHooks(t *testing.T) {
 }
 
 // Test that the "CustomWebhookTemplate" serializes properly
-func TestProjectAddWebhook_CustomTemplateStuff(t *testing.T) {
+func TestAddProjectHook_CustomTemplateStuff(t *testing.T) {
 	t.Parallel()
 	mux, client := setup(t)
 	customWebhookSet := false
@@ -1632,14 +1656,14 @@ func TestProjectAddWebhook_CustomTemplateStuff(t *testing.T) {
 
 	assert.NoError(t, err)
 	assert.Equal(t, http.StatusCreated, resp.StatusCode)
-	assert.Equal(t, true, customWebhookSet)
-	assert.Equal(t, true, authValueSet)
+	assert.True(t, customWebhookSet)
+	assert.True(t, authValueSet)
 	assert.Equal(t, "testValue", hook.CustomWebhookTemplate)
-	assert.Equal(t, 2, len(hook.CustomHeaders))
+	assert.Len(t, hook.CustomHeaders, 2)
 }
 
 // Test that the "CustomWebhookTemplate" serializes properly when editing
-func TestProjectEditWebhook_CustomTemplateStuff(t *testing.T) {
+func TestEditProjectHook_CustomTemplateStuff(t *testing.T) {
 	t.Parallel()
 	mux, client := setup(t)
 	customWebhookSet := false
@@ -1686,10 +1710,57 @@ func TestProjectEditWebhook_CustomTemplateStuff(t *testing.T) {
 
 	assert.NoError(t, err)
 	assert.Equal(t, http.StatusOK, resp.StatusCode)
-	assert.Equal(t, true, customWebhookSet)
-	assert.Equal(t, true, authValueSet)
+	assert.True(t, customWebhookSet)
+	assert.True(t, authValueSet)
 	assert.Equal(t, "testValue", hook.CustomWebhookTemplate)
-	assert.Equal(t, 2, len(hook.CustomHeaders))
+	assert.Len(t, hook.CustomHeaders, 2)
+}
+
+func TestDeleteProjectHook(t *testing.T) {
+	t.Parallel()
+	mux, client := setup(t)
+
+	mux.HandleFunc("/api/v4/projects/1/hooks/1",
+		func(w http.ResponseWriter, r *http.Request) {
+			testMethod(t, r, http.MethodDelete)
+			w.WriteHeader(http.StatusNoContent)
+		},
+	)
+
+	resp, err := client.Projects.DeleteProjectHook(1, 1)
+
+	assert.NoError(t, err)
+
+	assert.Equal(t, http.StatusNoContent, resp.StatusCode)
+}
+
+func TestSetProjectWebhookURLVariable(t *testing.T) {
+	t.Parallel()
+	mux, client := setup(t)
+
+	mux.HandleFunc("/api/v4/projects/1/hooks/2/url_variables/TEST_KEY", func(w http.ResponseWriter, r *http.Request) {
+		testMethod(t, r, http.MethodPut)
+	})
+
+	opt := &SetProjectWebhookURLVariableOptions{
+		Value: Ptr("testValue"),
+	}
+	resp, err := client.Projects.SetProjectWebhookURLVariable(1, 2, "TEST_KEY", opt)
+	assert.NoError(t, err)
+	assert.NotNil(t, resp)
+}
+
+func TestDeleteProjectWebhookURLVariable(t *testing.T) {
+	t.Parallel()
+	mux, client := setup(t)
+
+	mux.HandleFunc("/api/v4/projects/1/hooks/2/url_variables/TEST_KEY", func(w http.ResponseWriter, r *http.Request) {
+		testMethod(t, r, http.MethodDelete)
+	})
+
+	resp, err := client.Projects.DeleteProjectWebhookURLVariable(1, 2, "TEST_KEY")
+	assert.NoError(t, err)
+	assert.NotNil(t, resp)
 }
 
 func TestGetProjectPushRules(t *testing.T) {
@@ -1773,7 +1844,7 @@ func TestAddProjectPushRules(t *testing.T) {
 		PreventSecrets:             Ptr(false),
 		AuthorEmailRegex:           Ptr("@company.com$"),
 		FileNameRegex:              Ptr("(jar|exe)$"),
-		MaxFileSize:                Ptr(5),
+		MaxFileSize:                Ptr(int64(5)),
 		CommitCommitterCheck:       Ptr(false),
 		CommitCommitterNameCheck:   Ptr(false),
 		RejectUnsignedCommits:      Ptr(false),
@@ -1837,7 +1908,7 @@ func TestEditProjectPushRules(t *testing.T) {
 		PreventSecrets:             Ptr(false),
 		AuthorEmailRegex:           Ptr("@company.com$"),
 		FileNameRegex:              Ptr("(jar|exe)$"),
-		MaxFileSize:                Ptr(5),
+		MaxFileSize:                Ptr(int64(5)),
 		CommitCommitterCheck:       Ptr(false),
 		CommitCommitterNameCheck:   Ptr(false),
 		RejectUnsignedCommits:      Ptr(false),
@@ -1912,7 +1983,7 @@ func TestGetProjectWebhookHeader(t *testing.T) {
 func TestSetProjectWebhookHeader(t *testing.T) {
 	t.Parallel()
 	mux, client := setup(t)
-	var bodyJson map[string]any
+	var bodyJSON map[string]any
 
 	// Removed most of the arguments to keep test slim
 	mux.HandleFunc("/api/v4/projects/1/hooks/1/custom_headers/Authorization", func(w http.ResponseWriter, r *http.Request) {
@@ -1926,7 +1997,7 @@ func TestSetProjectWebhookHeader(t *testing.T) {
 		}
 
 		// Unmarshal the body into JSON so we can check it
-		_ = json.Unmarshal(body, &bodyJson)
+		_ = json.Unmarshal(body, &bodyJSON)
 
 		fmt.Fprint(w, ``)
 	})
@@ -1934,7 +2005,7 @@ func TestSetProjectWebhookHeader(t *testing.T) {
 	resp, err := client.Projects.SetProjectCustomHeader(1, 1, "Authorization", &SetHookCustomHeaderOptions{Value: Ptr("testValue")})
 	assert.NoError(t, err)
 	assert.NotNil(t, resp)
-	assert.Equal(t, bodyJson["value"], "testValue")
+	assert.Equal(t, "testValue", bodyJSON["value"])
 	assert.Equal(t, http.StatusNoContent, resp.StatusCode)
 }
 
@@ -1981,7 +2052,7 @@ func TestGetRepositoryStorage(t *testing.T) {
 	storage, _, err := client.Projects.GetRepositoryStorage(1)
 
 	assert.NoError(t, err)
-	assert.Equal(t, &ProjectReposityStorage{
+	assert.Equal(t, &ProjectRepositoryStorage{
 		ProjectID:         1,
 		DiskPath:          "path/to/repo",
 		CreatedAt:         nil,
@@ -2004,7 +2075,7 @@ func TestTransferProject(t *testing.T) {
 	opt := &TransferProjectOptions{Namespace: Ptr("new-namespace")}
 	project, _, err := client.Projects.TransferProject(1, opt)
 	assert.NoError(t, err)
-	assert.Equal(t, 1, project.ID)
+	assert.Equal(t, int64(1), project.ID)
 }
 
 func TestDeleteProjectPushRule(t *testing.T) {
@@ -2142,6 +2213,102 @@ func TestEditProject_DuoReviewEnabledSetting(t *testing.T) {
 	project, resp, err := client.Projects.EditProject(1, opt)
 	assert.NoError(t, err)
 	assert.Equal(t, http.StatusOK, resp.StatusCode)
-	assert.Equal(t, true, attributeFound)
+	assert.True(t, attributeFound)
 	assert.True(t, project.AutoDuoCodeReviewEnabled)
+}
+
+func TestEditProject_ResourceGroupDefaultProcessModeSetting(t *testing.T) {
+	t.Parallel()
+	mux, client := setup(t)
+
+	opt := &EditProjectOptions{
+		ResourceGroupDefaultProcessMode: Ptr(OldestFirst),
+	}
+
+	// Store whether we've seen all the attributes we set
+	attributeFound := false
+
+	mux.HandleFunc("/api/v4/projects/1", func(w http.ResponseWriter, r *http.Request) {
+		testMethod(t, r, http.MethodPut)
+
+		// Check that our request properly included resource_group_default_process_mode
+		body, err := io.ReadAll(r.Body)
+		if err != nil {
+			t.Fatalf("Unable to read body properly. Error: %v", err)
+		}
+
+		// Set the value to check if our value is included
+		attributeFound = strings.Contains(string(body), "resource_group_default_process_mode")
+
+		// Print the start of the mock example from https://docs.gitlab.com/api/projects/#edit-a-project
+		// including the attribute we edited
+		fmt.Fprint(w, `
+		{
+			"id": 1,
+			"description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
+			"description_html": "<p data-sourcepos=\"1:1-1:56\" dir=\"auto\">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>",
+			"default_branch": "main",
+			"visibility": "private",
+			"ssh_url_to_repo": "git@example.com:diaspora/diaspora-project-site.git",
+			"http_url_to_repo": "http://example.com/diaspora/diaspora-project-site.git",
+			"web_url": "http://example.com/diaspora/diaspora-project-site",
+			"readme_url": "http://example.com/diaspora/diaspora-project-site/blob/main/README.md",
+			"resource_group_default_process_mode": "oldest_first"
+		}`)
+	})
+
+	project, resp, err := client.Projects.EditProject(1, opt)
+	assert.NoError(t, err)
+	assert.Equal(t, http.StatusOK, resp.StatusCode)
+	assert.True(t, attributeFound)
+	assert.Equal(t, OldestFirst, project.ResourceGroupDefaultProcessMode)
+}
+
+func TestListProjectStarrers(t *testing.T) {
+	t.Parallel()
+	mux, client := setup(t)
+
+	mux.HandleFunc("/api/v4/projects/123/starrers", func(w http.ResponseWriter, r *http.Request) {
+		testURL(t, r, "/api/v4/projects/123/starrers?page=2&per_page=3&search=jane_smith")
+		testMethod(t, r, http.MethodGet)
+		fmt.Fprint(w, `[
+			{
+				"starred_since": "2019-01-28T14:47:30.642Z",
+				"user": {
+					"id": 1,
+					"username": "jane_smith",
+					"name": "Jane Smith",
+					"state": "active",
+					"avatar_url": "http://localhost:3000/uploads/user/avatar/1/cd8.jpeg",
+					"web_url": "http://localhost:3000/jane_smith"
+				}
+			}
+		]`)
+	})
+
+	opts := &ListProjectStarrersOptions{
+		ListOptions: ListOptions{Page: 2, PerPage: 3},
+		Search:      Ptr("jane_smith"),
+	}
+
+	starrers, resp, err := client.Projects.ListProjectStarrers(123, opts)
+	assert.NoError(t, err)
+	assert.NotNil(t, resp)
+	assert.Len(t, starrers, 1)
+
+	want := []*ProjectStarrer{
+		{
+			StarredSince: *mustParseTime("2019-01-28T14:47:30.642Z"),
+			User: ProjectUser{
+				ID:        1,
+				Username:  "jane_smith",
+				Name:      "Jane Smith",
+				State:     "active",
+				AvatarURL: "http://localhost:3000/uploads/user/avatar/1/cd8.jpeg",
+				WebURL:    "http://localhost:3000/jane_smith",
+			},
+		},
+	}
+
+	assert.Equal(t, want, starrers)
 }

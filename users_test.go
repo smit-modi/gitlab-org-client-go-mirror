@@ -48,7 +48,7 @@ func TestGetUser(t *testing.T) {
 		Name:         "John Smith",
 		State:        "active",
 		WebURL:       "http://localhost:3000/john_smith",
-		CreatedAt:    Ptr(time.Date(2012, time.May, 23, 8, 0o0, 58, 0, time.UTC)),
+		CreatedAt:    Ptr(time.Date(2012, time.May, 23, 8, 0, 58, 0, time.UTC)),
 		Bio:          "Bio of John Smith",
 		Location:     "USA",
 		PublicEmail:  "john@example.com",
@@ -111,7 +111,7 @@ func TestGetUserAdmin(t *testing.T) {
 		CurrentSignInIP:  &currentSignInIP,
 		LastSignInAt:     Ptr(time.Date(2012, time.June, 1, 11, 41, 1, 0, time.UTC)),
 		LastSignInIP:     &lastSignInIP,
-		ConfirmedAt:      Ptr(time.Date(2012, time.May, 23, 9, 0o5, 22, 0, time.UTC)),
+		ConfirmedAt:      Ptr(time.Date(2012, time.May, 23, 9, 5, 22, 0, time.UTC)),
 		TwoFactorEnabled: true,
 		Note:             "DMCA Request: 2018-11-05 | DMCA Violation | Abuse | https://gitlab.zendesk.com/agent/tickets/123",
 		Identities:       []*UserIdentity{{Provider: "github", ExternUID: "2435223452345"}},
@@ -143,7 +143,7 @@ func TestCreatedBy(t *testing.T) {
 		Name:      "John Bot",
 		State:     "active",
 		WebURL:    "http://localhost:3000/project_1_bot_3cca1d029554e372cf8f39df76bf507d",
-		CreatedAt: Ptr(time.Date(2012, time.May, 23, 8, 0o0, 58, 0, time.UTC)),
+		CreatedAt: Ptr(time.Date(2012, time.May, 23, 8, 0, 58, 0, time.UTC)),
 		Bot:       true,
 		// Bio:          "Bio of John Smith",
 		// Location:     "USA",
@@ -159,7 +159,7 @@ func TestCreatedBy(t *testing.T) {
 		ColorSchemeID:  1,
 		IsAdmin:        false,
 		AvatarURL:      "http://localhost:3000/uploads/user/avatar/2/index.jpg",
-		ConfirmedAt:    Ptr(time.Date(2012, time.May, 23, 8, 0o0, 58, 0, time.UTC)),
+		ConfirmedAt:    Ptr(time.Date(2012, time.May, 23, 8, 0, 58, 0, time.UTC)),
 		Identities:     []*UserIdentity{},
 		NamespaceID:    4,
 		Locked:         false,
@@ -184,6 +184,7 @@ func TestBlockUser(t *testing.T) {
 	mux.HandleFunc(path, func(w http.ResponseWriter, r *http.Request) {
 		testMethod(t, r, http.MethodPost)
 		w.WriteHeader(http.StatusCreated)
+		fmt.Fprint(w, `true`)
 	})
 
 	err := client.Users.BlockUser(1)
@@ -198,10 +199,12 @@ func TestBlockUser_UserNotFound(t *testing.T) {
 	mux.HandleFunc(path, func(w http.ResponseWriter, r *http.Request) {
 		testMethod(t, r, http.MethodPost)
 		w.WriteHeader(http.StatusNotFound)
+		fmt.Fprint(w, `{"message": "404 User Not Found"}`)
 	})
 
 	err := client.Users.BlockUser(1)
-	assert.ErrorIs(t, err, ErrUserNotFound)
+	assert.Error(t, err)
+	assert.Contains(t, err.Error(), "404")
 }
 
 func TestBlockUser_BlockPrevented(t *testing.T) {
@@ -215,7 +218,8 @@ func TestBlockUser_BlockPrevented(t *testing.T) {
 	})
 
 	err := client.Users.BlockUser(1)
-	assert.ErrorIs(t, err, ErrUserBlockPrevented)
+	assert.Error(t, err)
+	assert.Contains(t, err.Error(), "403")
 }
 
 func TestBlockUser_UnknownError(t *testing.T) {
@@ -228,10 +232,8 @@ func TestBlockUser_UnknownError(t *testing.T) {
 		w.WriteHeader(http.StatusTeapot)
 	})
 
-	want := fmt.Sprintf("received unexpected result code: %d", http.StatusTeapot)
-
 	err := client.Users.BlockUser(1)
-	assert.EqualError(t, err, want)
+	assert.Error(t, err)
 }
 
 func TestUnblockUser(t *testing.T) {
@@ -286,23 +288,22 @@ func TestUnblockUser_UnknownError(t *testing.T) {
 		w.WriteHeader(http.StatusTeapot)
 	})
 
-	want := fmt.Sprintf("received unexpected result code: %d", http.StatusTeapot)
-
 	err := client.Users.UnblockUser(1)
-	assert.EqualError(t, err, want)
+	assert.ErrorIs(t, err, errUnexpectedResultCode)
 }
 
 func TestBanUser(t *testing.T) {
 	t.Parallel()
 	mux, client := setup(t)
 
-	path := fmt.Sprintf("/%susers/1/block", apiVersionPath)
+	path := fmt.Sprintf("/%susers/1/ban", apiVersionPath)
 	mux.HandleFunc(path, func(w http.ResponseWriter, r *http.Request) {
 		testMethod(t, r, http.MethodPost)
 		w.WriteHeader(http.StatusCreated)
+		fmt.Fprint(w, `{}`)
 	})
 
-	err := client.Users.BlockUser(1)
+	err := client.Users.BanUser(1)
 	assert.NoError(t, err)
 }
 
@@ -330,10 +331,8 @@ func TestBanUser_UnknownError(t *testing.T) {
 		w.WriteHeader(http.StatusTeapot)
 	})
 
-	want := fmt.Sprintf("received unexpected result code: %d", http.StatusTeapot)
-
 	err := client.Users.BanUser(1)
-	assert.EqualError(t, err, want)
+	assert.ErrorIs(t, err, errUnexpectedResultCode)
 }
 
 func TestUnbanUser(t *testing.T) {
@@ -374,10 +373,8 @@ func TestUnbanUser_UnknownError(t *testing.T) {
 		w.WriteHeader(http.StatusTeapot)
 	})
 
-	want := fmt.Sprintf("received unexpected result code: %d", http.StatusTeapot)
-
 	err := client.Users.UnbanUser(1)
-	assert.EqualError(t, err, want)
+	assert.ErrorIs(t, err, errUnexpectedResultCode)
 }
 
 func TestDeactivateUser(t *testing.T) {
@@ -516,10 +513,8 @@ func TestApproveUser_UnknownError(t *testing.T) {
 		w.WriteHeader(http.StatusTeapot)
 	})
 
-	want := fmt.Sprintf("received unexpected result code: %d", http.StatusTeapot)
-
 	err := client.Users.ApproveUser(1)
-	assert.EqualError(t, err, want)
+	assert.ErrorIs(t, err, errUnexpectedResultCode)
 }
 
 func TestRejectUser(t *testing.T) {
@@ -588,10 +583,8 @@ func TestRejectUser_UnknownError(t *testing.T) {
 		w.WriteHeader(http.StatusTeapot)
 	})
 
-	want := fmt.Sprintf("received unexpected result code: %d", http.StatusTeapot)
-
 	err := client.Users.RejectUser(1)
-	assert.EqualError(t, err, want)
+	assert.ErrorIs(t, err, errUnexpectedResultCode)
 }
 
 func TestGetMemberships(t *testing.T) {
@@ -655,7 +648,7 @@ func TestGetSingleSSHKeyForUser(t *testing.T) {
 	sshKey, _, err := client.Users.GetSSHKeyForUser(1, 1)
 	assert.NoError(t, err)
 
-	wantCreatedAt := time.Date(2014, 8, 1, 14, 47, 39, 80000000, time.UTC)
+	wantCreatedAt := time.Date(2014, time.August, 1, 14, 47, 39, 80000000, time.UTC)
 
 	want := &SSHKey{
 		ID:        1,
@@ -698,13 +691,13 @@ func TestCreateUserRunner(t *testing.T) {
 	})
 
 	createRunnerOpts := &CreateUserRunnerOptions{
-		ProjectID:  Ptr(1),
+		ProjectID:  Ptr(int64(1)),
 		RunnerType: Ptr("project_type"),
 	}
 
 	response, _, err := client.Users.CreateUserRunner(createRunnerOpts)
 	assert.NoError(t, err)
-	assert.Equal(t, 1234, response.ID)
+	assert.Equal(t, int64(1234), response.ID)
 	assert.Equal(t, "glrt-1234567890ABCD", response.Token)
 	assert.Equal(t, (*time.Time)(nil), response.TokenExpiresAt)
 }
@@ -1080,4 +1073,35 @@ func TestSetUserStatus(t *testing.T) {
 	}
 	assert.Equal(t, 0, want.ClearStatusAt.Nanosecond())
 	assert.Equal(t, want, got)
+}
+
+func TestListUsersWithPublicEmail(t *testing.T) {
+	t.Parallel()
+	mux, client := setup(t)
+
+	mux.HandleFunc("/api/v4/users", func(w http.ResponseWriter, r *http.Request) {
+		testMethod(t, r, http.MethodGet)
+
+		// Verify that the public_email parameter is correctly passed
+		publicEmail := r.URL.Query().Get("public_email")
+		assert.Equal(t, "longcat@example.com", publicEmail)
+
+		mustWriteHTTPResponse(t, w, "testdata/list_users_public_email.json")
+	})
+
+	opts := &ListUsersOptions{
+		PublicEmail: Ptr("longcat@example.com"),
+	}
+	users, _, err := client.Users.ListUsers(opts)
+	assert.NoError(t, err)
+
+	want := []*User{{
+		ID:          1,
+		Username:    "example_user",
+		Name:        "Example User",
+		State:       "active",
+		PublicEmail: "longcat@example.com",
+		WebURL:      "http://localhost:3000/example_user",
+	}}
+	assert.Equal(t, want, users)
 }

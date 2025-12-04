@@ -37,6 +37,7 @@ func TestEnterpriseUsers_ListEnterpriseUsers(t *testing.T) {
 				],
 				"can_create_group": true,
 				"can_create_project": true,
+				"can_create_organization": true,
 				"two_factor_enabled": false,
 				"external": false,
 				"private_profile": false,
@@ -45,7 +46,7 @@ func TestEnterpriseUsers_ListEnterpriseUsers(t *testing.T) {
 		]`)
 	})
 
-	date := time.Date(2021, 9, 10, 12, 48, 22, 0, time.UTC)
+	date := time.Date(2021, time.September, 10, 12, 48, 22, 0, time.UTC)
 	want := []*User{
 		{
 			ID:            66,
@@ -66,11 +67,12 @@ func TestEnterpriseUsers_ListEnterpriseUsers(t *testing.T) {
 					ExternUID: "2435223452345",
 				},
 			},
-			CanCreateGroup:   true,
-			CanCreateProject: true,
-			TwoFactorEnabled: false,
-			External:         false,
-			PrivateProfile:   false,
+			CanCreateGroup:        true,
+			CanCreateProject:      true,
+			CanCreateOrganization: true,
+			TwoFactorEnabled:      false,
+			External:              false,
+			PrivateProfile:        false,
 		},
 	}
 
@@ -116,7 +118,7 @@ func TestEnterpriseUsers_GetEnterpriseUser(t *testing.T) {
 		`)
 	})
 
-	date := time.Date(2021, 9, 10, 12, 48, 22, 0, time.UTC)
+	date := time.Date(2021, time.September, 10, 12, 48, 22, 0, time.UTC)
 	want := &User{
 		ID:            66,
 		Username:      "user22",
@@ -160,4 +162,22 @@ func TestEnterpriseUsers_Disable2FAForEnterpriseUser(t *testing.T) {
 	resp, err := client.EnterpriseUsers.Disable2FAForEnterpriseUser(1, 66)
 	assert.NoError(t, err)
 	assert.NotNil(t, resp)
+}
+
+func TestEnterpriseUsers_DeleteEnterpriseUser(t *testing.T) {
+	t.Parallel()
+	mux, client := setup(t)
+
+	mux.HandleFunc("/api/v4/groups/1/enterprise_users/66", func(w http.ResponseWriter, r *http.Request) {
+		testURL(t, r, "/api/v4/groups/1/enterprise_users/66?hard_delete=true")
+		testMethod(t, r, http.MethodDelete)
+		w.WriteHeader(http.StatusNoContent)
+	})
+
+	hard := true
+	resp, err := client.EnterpriseUsers.DeleteEnterpriseUser(1, 66, &DeleteEnterpriseUserOptions{HardDelete: &hard})
+
+	assert.NoError(t, err)
+	assert.NotNil(t, resp)
+	assert.Equal(t, http.StatusNoContent, resp.StatusCode)
 }

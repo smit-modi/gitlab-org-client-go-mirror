@@ -27,7 +27,7 @@ func TestProjectImportExportService_ScheduleExport(t *testing.T) {
 	require.Nil(t, resp)
 
 	resp, err = client.ProjectImportExport.ScheduleExport(1, nil, errorOption)
-	require.EqualError(t, err, "RequestOptionFunc returns an error")
+	require.ErrorIs(t, err, errRequestOptionFunc)
 	require.Nil(t, resp)
 
 	resp, err = client.ProjectImportExport.ScheduleExport(2, nil, nil)
@@ -45,8 +45,8 @@ func TestProjectImportExportService_ExportStatus(t *testing.T) {
 			{
 			  "id": 1,
 			  "description": "Itaque perspiciatis minima aspernatur corporis consequatur.",
-			  "name": "Gitlab Test",
-			  "name_with_namespace": "Gitlab Org / Gitlab Test",
+			  "name": "GitLab Test",
+			  "name_with_namespace": "GitLab Org / GitLab Test",
 			  "path": "gitlab-test",
 			  "path_with_namespace": "gitlab-org/gitlab-test",
 			  "export_status": "finished",
@@ -61,16 +61,13 @@ func TestProjectImportExportService_ExportStatus(t *testing.T) {
 	want := &ExportStatus{
 		ID:                1,
 		Description:       "Itaque perspiciatis minima aspernatur corporis consequatur.",
-		Name:              "Gitlab Test",
-		NameWithNamespace: "Gitlab Org / Gitlab Test",
+		Name:              "GitLab Test",
+		NameWithNamespace: "GitLab Org / GitLab Test",
 		Path:              "gitlab-test",
 		PathWithNamespace: "gitlab-org/gitlab-test",
 		ExportStatus:      "finished",
 		Message:           "",
-		Links: struct {
-			APIURL string `json:"api_url"`
-			WebURL string `json:"web_url"`
-		}{
+		Links: ExportStatusLinks{
 			APIURL: "https://gitlab.example.com/api/v4/projects/1/export/download",
 			WebURL: "https://gitlab.example.com/gitlab-org/gitlab-test/download_export",
 		},
@@ -87,7 +84,7 @@ func TestProjectImportExportService_ExportStatus(t *testing.T) {
 	require.Nil(t, es)
 
 	es, resp, err = client.ProjectImportExport.ExportStatus(1, nil, errorOption)
-	require.EqualError(t, err, "RequestOptionFunc returns an error")
+	require.ErrorIs(t, err, errRequestOptionFunc)
 	require.Nil(t, resp)
 	require.Nil(t, es)
 
@@ -119,7 +116,7 @@ func TestProjectImportExportService_ExportDownload(t *testing.T) {
 	require.Nil(t, es)
 
 	es, resp, err = client.ProjectImportExport.ExportDownload(1, nil, errorOption)
-	require.EqualError(t, err, "RequestOptionFunc returns an error")
+	require.ErrorIs(t, err, errRequestOptionFunc)
 	require.Nil(t, resp)
 	require.Nil(t, es)
 
@@ -167,7 +164,7 @@ func TestProjectImportExportService_ImportFile(t *testing.T) {
 	require.Equal(t, want, es)
 
 	es, resp, err = client.ProjectImportExport.ImportFromFile(file, nil, errorOption)
-	require.EqualError(t, err, "RequestOptionFunc returns an error")
+	require.ErrorIs(t, err, errRequestOptionFunc)
 	require.Nil(t, resp)
 	require.Nil(t, es)
 }
@@ -182,8 +179,8 @@ func TestProjectImportExportService_ImportStatus(t *testing.T) {
 			{
 			  "id": 1,
 			  "description": "Itaque perspiciatis minima aspernatur corporis consequatur.",
-			  "name": "Gitlab Test",
-			  "name_with_namespace": "Gitlab Org / Gitlab Test",
+			  "name": "GitLab Test",
+			  "name_with_namespace": "GitLab Org / GitLab Test",
 			  "path": "gitlab-test",
 			  "path_with_namespace": "gitlab-org/gitlab-test",
 			  "import_status": "started",
@@ -195,8 +192,8 @@ func TestProjectImportExportService_ImportStatus(t *testing.T) {
 	want := &ImportStatus{
 		ID:                1,
 		Description:       "Itaque perspiciatis minima aspernatur corporis consequatur.",
-		Name:              "Gitlab Test",
-		NameWithNamespace: "Gitlab Org / Gitlab Test",
+		Name:              "GitLab Test",
+		NameWithNamespace: "GitLab Org / GitLab Test",
 		Path:              "gitlab-test",
 		PathWithNamespace: "gitlab-org/gitlab-test",
 		ImportStatus:      "started",
@@ -214,7 +211,7 @@ func TestProjectImportExportService_ImportStatus(t *testing.T) {
 	require.Nil(t, es)
 
 	es, resp, err = client.ProjectImportExport.ImportStatus(1, errorOption)
-	require.EqualError(t, err, "RequestOptionFunc returns an error")
+	require.ErrorIs(t, err, errRequestOptionFunc)
 	require.Nil(t, resp)
 	require.Nil(t, es)
 

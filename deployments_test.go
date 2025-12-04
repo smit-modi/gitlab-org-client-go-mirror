@@ -4,7 +4,6 @@ import (
 	"fmt"
 	"net/http"
 	"testing"
-	"time"
 
 	"github.com/stretchr/testify/require"
 )
@@ -105,30 +104,7 @@ func TestDeploymentsService_ListProjectDeployments(t *testing.T) {
 			Project:        nil,
 			LastDeployment: nil,
 		},
-		Deployable: struct {
-			ID         int        `json:"id"`
-			Status     string     `json:"status"`
-			Stage      string     `json:"stage"`
-			Name       string     `json:"name"`
-			Ref        string     `json:"ref"`
-			Tag        bool       `json:"tag"`
-			Coverage   float64    `json:"coverage"`
-			CreatedAt  *time.Time `json:"created_at"`
-			StartedAt  *time.Time `json:"started_at"`
-			FinishedAt *time.Time `json:"finished_at"`
-			Duration   float64    `json:"duration"`
-			User       *User      `json:"user"`
-			Commit     *Commit    `json:"commit"`
-			Pipeline   struct {
-				ID        int        `json:"id"`
-				SHA       string     `json:"sha"`
-				Ref       string     `json:"ref"`
-				Status    string     `json:"status"`
-				CreatedAt *time.Time `json:"created_at"`
-				UpdatedAt *time.Time `json:"updated_at"`
-			} `json:"pipeline"`
-			Runner *Runner `json:"runner"`
-		}{
+		Deployable: DeploymentDeployable{
 			ID:         657,
 			Status:     "success",
 			Stage:      "deploy",
@@ -167,14 +143,7 @@ func TestDeploymentsService_ListProjectDeployments(t *testing.T) {
 				ProjectID:      0,
 				WebURL:         "",
 			},
-			Pipeline: struct {
-				ID        int        `json:"id"`
-				SHA       string     `json:"sha"`
-				Ref       string     `json:"ref"`
-				Status    string     `json:"status"`
-				CreatedAt *time.Time `json:"created_at"`
-				UpdatedAt *time.Time `json:"updated_at"`
-			}{
+			Pipeline: DeploymentDeployablePipeline{
 				ID:        36,
 				SHA:       "99d03678b90d914dbb1b109132516d71a4a03ea8",
 				Ref:       "main",
@@ -197,7 +166,7 @@ func TestDeploymentsService_ListProjectDeployments(t *testing.T) {
 	require.Nil(t, ds)
 
 	ds, resp, err = client.Deployments.ListProjectDeployments(1, nil, nil, errorOption)
-	require.EqualError(t, err, "RequestOptionFunc returns an error")
+	require.ErrorIs(t, err, errRequestOptionFunc)
 	require.Nil(t, resp)
 	require.Nil(t, ds)
 
@@ -301,30 +270,7 @@ func TestDeploymentsService_GetProjectDeployment(t *testing.T) {
 			Project:        nil,
 			LastDeployment: nil,
 		},
-		Deployable: struct {
-			ID         int        `json:"id"`
-			Status     string     `json:"status"`
-			Stage      string     `json:"stage"`
-			Name       string     `json:"name"`
-			Ref        string     `json:"ref"`
-			Tag        bool       `json:"tag"`
-			Coverage   float64    `json:"coverage"`
-			CreatedAt  *time.Time `json:"created_at"`
-			StartedAt  *time.Time `json:"started_at"`
-			FinishedAt *time.Time `json:"finished_at"`
-			Duration   float64    `json:"duration"`
-			User       *User      `json:"user"`
-			Commit     *Commit    `json:"commit"`
-			Pipeline   struct {
-				ID        int        `json:"id"`
-				SHA       string     `json:"sha"`
-				Ref       string     `json:"ref"`
-				Status    string     `json:"status"`
-				CreatedAt *time.Time `json:"created_at"`
-				UpdatedAt *time.Time `json:"updated_at"`
-			} `json:"pipeline"`
-			Runner *Runner `json:"runner"`
-		}{
+		Deployable: DeploymentDeployable{
 			ID:         657,
 			Status:     "success",
 			Stage:      "deploy",
@@ -363,14 +309,7 @@ func TestDeploymentsService_GetProjectDeployment(t *testing.T) {
 				ProjectID:      0,
 				WebURL:         "",
 			},
-			Pipeline: struct {
-				ID        int        `json:"id"`
-				SHA       string     `json:"sha"`
-				Ref       string     `json:"ref"`
-				Status    string     `json:"status"`
-				CreatedAt *time.Time `json:"created_at"`
-				UpdatedAt *time.Time `json:"updated_at"`
-			}{
+			Pipeline: DeploymentDeployablePipeline{
 				ID:        36,
 				SHA:       "99d03678b90d914dbb1b109132516d71a4a03ea8",
 				Ref:       "main",
@@ -393,7 +332,7 @@ func TestDeploymentsService_GetProjectDeployment(t *testing.T) {
 	require.Nil(t, d)
 
 	d, resp, err = client.Deployments.GetProjectDeployment(1, 1, nil, nil, errorOption)
-	require.EqualError(t, err, "RequestOptionFunc returns an error")
+	require.ErrorIs(t, err, errRequestOptionFunc)
 	require.Nil(t, resp)
 	require.Nil(t, d)
 
@@ -497,30 +436,7 @@ func TestDeploymentsService_CreateProjectDeployment(t *testing.T) {
 			Project:        nil,
 			LastDeployment: nil,
 		},
-		Deployable: struct {
-			ID         int        `json:"id"`
-			Status     string     `json:"status"`
-			Stage      string     `json:"stage"`
-			Name       string     `json:"name"`
-			Ref        string     `json:"ref"`
-			Tag        bool       `json:"tag"`
-			Coverage   float64    `json:"coverage"`
-			CreatedAt  *time.Time `json:"created_at"`
-			StartedAt  *time.Time `json:"started_at"`
-			FinishedAt *time.Time `json:"finished_at"`
-			Duration   float64    `json:"duration"`
-			User       *User      `json:"user"`
-			Commit     *Commit    `json:"commit"`
-			Pipeline   struct {
-				ID        int        `json:"id"`
-				SHA       string     `json:"sha"`
-				Ref       string     `json:"ref"`
-				Status    string     `json:"status"`
-				CreatedAt *time.Time `json:"created_at"`
-				UpdatedAt *time.Time `json:"updated_at"`
-			} `json:"pipeline"`
-			Runner *Runner `json:"runner"`
-		}{
+		Deployable: DeploymentDeployable{
 			ID:         657,
 			Status:     "success",
 			Stage:      "deploy",
@@ -559,14 +475,7 @@ func TestDeploymentsService_CreateProjectDeployment(t *testing.T) {
 				ProjectID:      0,
 				WebURL:         "",
 			},
-			Pipeline: struct {
-				ID        int        `json:"id"`
-				SHA       string     `json:"sha"`
-				Ref       string     `json:"ref"`
-				Status    string     `json:"status"`
-				CreatedAt *time.Time `json:"created_at"`
-				UpdatedAt *time.Time `json:"updated_at"`
-			}{
+			Pipeline: DeploymentDeployablePipeline{
 				ID:        36,
 				SHA:       "99d03678b90d914dbb1b109132516d71a4a03ea8",
 				Ref:       "main",
@@ -589,7 +498,7 @@ func TestDeploymentsService_CreateProjectDeployment(t *testing.T) {
 	require.Nil(t, d)
 
 	d, resp, err = client.Deployments.CreateProjectDeployment(1, nil, nil, errorOption)
-	require.EqualError(t, err, "RequestOptionFunc returns an error")
+	require.ErrorIs(t, err, errRequestOptionFunc)
 	require.Nil(t, resp)
 	require.Nil(t, d)
 
@@ -693,30 +602,7 @@ func TestDeploymentsService_UpdateProjectDeployment(t *testing.T) {
 			Project:        nil,
 			LastDeployment: nil,
 		},
-		Deployable: struct {
-			ID         int        `json:"id"`
-			Status     string     `json:"status"`
-			Stage      string     `json:"stage"`
-			Name       string     `json:"name"`
-			Ref        string     `json:"ref"`
-			Tag        bool       `json:"tag"`
-			Coverage   float64    `json:"coverage"`
-			CreatedAt  *time.Time `json:"created_at"`
-			StartedAt  *time.Time `json:"started_at"`
-			FinishedAt *time.Time `json:"finished_at"`
-			Duration   float64    `json:"duration"`
-			User       *User      `json:"user"`
-			Commit     *Commit    `json:"commit"`
-			Pipeline   struct {
-				ID        int        `json:"id"`
-				SHA       string     `json:"sha"`
-				Ref       string     `json:"ref"`
-				Status    string     `json:"status"`
-				CreatedAt *time.Time `json:"created_at"`
-				UpdatedAt *time.Time `json:"updated_at"`
-			} `json:"pipeline"`
-			Runner *Runner `json:"runner"`
-		}{
+		Deployable: DeploymentDeployable{
 			ID:         657,
 			Status:     "success",
 			Stage:      "deploy",
@@ -755,14 +641,7 @@ func TestDeploymentsService_UpdateProjectDeployment(t *testing.T) {
 				ProjectID:      0,
 				WebURL:         "",
 			},
-			Pipeline: struct {
-				ID        int        `json:"id"`
-				SHA       string     `json:"sha"`
-				Ref       string     `json:"ref"`
-				Status    string     `json:"status"`
-				CreatedAt *time.Time `json:"created_at"`
-				UpdatedAt *time.Time `json:"updated_at"`
-			}{
+			Pipeline: DeploymentDeployablePipeline{
 				ID:        36,
 				SHA:       "99d03678b90d914dbb1b109132516d71a4a03ea8",
 				Ref:       "main",
@@ -785,12 +664,100 @@ func TestDeploymentsService_UpdateProjectDeployment(t *testing.T) {
 	require.Nil(t, d)
 
 	d, resp, err = client.Deployments.UpdateProjectDeployment(1, 1, nil, nil, errorOption)
-	require.EqualError(t, err, "RequestOptionFunc returns an error")
+	require.ErrorIs(t, err, errRequestOptionFunc)
 	require.Nil(t, resp)
 	require.Nil(t, d)
 
 	d, resp, err = client.Deployments.UpdateProjectDeployment(3, 1, nil, nil)
 	require.Error(t, err)
 	require.Nil(t, d)
+	require.Equal(t, http.StatusNotFound, resp.StatusCode)
+}
+
+func TestDeploymentsService_ApproveOrRejectProjectDeployment(t *testing.T) {
+	t.Parallel()
+	mux, client := setup(t)
+
+	mux.HandleFunc("/api/v4/projects/1/deployments/1/approval", func(w http.ResponseWriter, r *http.Request) {
+		testMethod(t, r, http.MethodPost)
+		fmt.Fprint(w, `{
+			"id": 1,
+			"status": "approved",
+			"user": {
+				"id": 1,
+				"name": "Administrator",
+				"username": "root",
+				"state": "active",
+				"avatar_url": "http://www.gravatar.com/avatar/e64c7d89f26bd1972efa854d13d7dd61?s=80&d=identicon",
+				"web_url": "http://localhost:3000/root"
+			}
+		}`)
+	})
+
+	resp, err := client.Deployments.ApproveOrRejectProjectDeployment(1, 1, nil)
+	require.NoError(t, err)
+	require.NotNil(t, resp)
+	require.Equal(t, http.StatusOK, resp.StatusCode)
+}
+
+func TestDeploymentsService_ApproveOrRejectProjectDeployment_InvalidProjectIDType(t *testing.T) {
+	t.Parallel()
+	_, client := setup(t)
+
+	resp, err := client.Deployments.ApproveOrRejectProjectDeployment(1.01, 1, nil)
+	require.ErrorIs(t, err, ErrInvalidIDType)
+	require.Nil(t, resp)
+}
+
+func TestDeploymentsService_ApproveOrRejectProjectDeployment_RequestOptionError(t *testing.T) {
+	t.Parallel()
+	_, client := setup(t)
+
+	resp, err := client.Deployments.ApproveOrRejectProjectDeployment(1, 1, nil, errorOption)
+	require.ErrorIs(t, err, errRequestOptionFunc)
+	require.Nil(t, resp)
+}
+
+func TestDeploymentsService_ApproveOrRejectProjectDeployment_NonExistentProject(t *testing.T) {
+	t.Parallel()
+	mux, client := setup(t)
+
+	mux.HandleFunc("/api/v4/projects/3/deployments/1/approval", func(w http.ResponseWriter, r *http.Request) {
+		http.Error(w, "Not Found", http.StatusNotFound)
+	})
+
+	resp, err := client.Deployments.ApproveOrRejectProjectDeployment(3, 1, nil)
+	require.Error(t, err)
+	require.NotNil(t, resp)
+	require.Equal(t, http.StatusNotFound, resp.StatusCode)
+}
+
+func TestDeploymentsService_DeleteProjectDeployment(t *testing.T) {
+	t.Parallel()
+	mux, client := setup(t)
+
+	mux.HandleFunc("/api/v4/projects/1/deployments/1", func(w http.ResponseWriter, r *http.Request) {
+		testMethod(t, r, http.MethodDelete)
+		w.WriteHeader(http.StatusNoContent)
+	})
+
+	resp, err := client.Deployments.DeleteProjectDeployment(1, 1, nil)
+	require.NoError(t, err)
+	require.NotNil(t, resp)
+	require.Equal(t, http.StatusNoContent, resp.StatusCode)
+
+	resp, err = client.Deployments.DeleteProjectDeployment(1.01, 1, nil)
+	require.ErrorIs(t, err, ErrInvalidIDType)
+	require.Nil(t, resp)
+
+	resp, err = client.Deployments.DeleteProjectDeployment(1, 1, errorOption)
+	require.ErrorIs(t, err, errRequestOptionFunc)
+	require.Nil(t, resp)
+
+	mux.HandleFunc("/api/v4/projects/3/deployments/1", func(w http.ResponseWriter, r *http.Request) {
+		http.Error(w, "Not Found", http.StatusNotFound)
+	})
+	resp, err = client.Deployments.DeleteProjectDeployment(3, 1, nil)
+	require.Error(t, err)
 	require.Equal(t, http.StatusNotFound, resp.StatusCode)
 }

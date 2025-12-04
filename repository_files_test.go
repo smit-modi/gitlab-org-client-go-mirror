@@ -4,7 +4,6 @@ import (
 	"fmt"
 	"net/http"
 	"testing"
-	"time"
 
 	"github.com/stretchr/testify/assert"
 )
@@ -57,7 +56,7 @@ func TestRepositoryFilesService_GetFile(t *testing.T) {
 	assert.Nil(t, f)
 
 	f, resp, err = client.RepositoryFiles.GetFile(13083, "app/models/key.rb?ref=master", nil, errorOption)
-	assert.EqualError(t, err, "RequestOptionFunc returns an error")
+	assert.ErrorIs(t, err, errRequestOptionFunc)
 	assert.Nil(t, resp)
 	assert.Nil(t, f)
 
@@ -109,7 +108,7 @@ func TestRepositoryFilesService_GetFileMetaData(t *testing.T) {
 	assert.Nil(t, f)
 
 	f, resp, err = client.RepositoryFiles.GetFileMetaData(13083, "app/models/key.rb?ref=master", nil, errorOption)
-	assert.EqualError(t, err, "RequestOptionFunc returns an error")
+	assert.ErrorIs(t, err, errRequestOptionFunc)
 	assert.Nil(t, resp)
 	assert.Nil(t, f)
 
@@ -150,17 +149,7 @@ func TestRepositoryFilesService_GetFileBlame(t *testing.T) {
 
 	want := []*FileBlameRange{
 		{
-			Commit: struct {
-				ID             string     `json:"id"`
-				ParentIDs      []string   `json:"parent_ids"`
-				Message        string     `json:"message"`
-				AuthoredDate   *time.Time `json:"authored_date"`
-				AuthorName     string     `json:"author_name"`
-				AuthorEmail    string     `json:"author_email"`
-				CommittedDate  *time.Time `json:"committed_date"`
-				CommitterName  string     `json:"committer_name"`
-				CommitterEmail string     `json:"committer_email"`
-			}{
+			Commit: FileBlameRangeCommit{
 				ID:             "d42409d56517157c48bf3bd97d3f75974dde19fb",
 				ParentIDs:      []string{"cc6e14f9328fa6d7b5a0d3c30dc2002a3f2a3822"},
 				Message:        "Add feature also fix bug",
@@ -184,7 +173,7 @@ func TestRepositoryFilesService_GetFileBlame(t *testing.T) {
 	assert.Nil(t, fbr)
 
 	fbr, resp, err = client.RepositoryFiles.GetFileBlame(13083, "path/to/file.rb", nil, errorOption)
-	assert.EqualError(t, err, "RequestOptionFunc returns an error")
+	assert.ErrorIs(t, err, errRequestOptionFunc)
 	assert.Nil(t, resp)
 	assert.Nil(t, fbr)
 
@@ -239,7 +228,7 @@ func TestRepositoryFilesService_GetRawFile(t *testing.T) {
 	assert.Nil(t, b)
 
 	b, resp, err = client.RepositoryFiles.GetRawFile(13083, "app/models/key.rb", nil, errorOption)
-	assert.EqualError(t, err, "RequestOptionFunc returns an error")
+	assert.ErrorIs(t, err, errRequestOptionFunc)
 	assert.Nil(t, resp)
 	assert.Nil(t, b)
 
@@ -291,7 +280,7 @@ func TestRepositoryFilesService_GetRawFileMetaData(t *testing.T) {
 	assert.Nil(t, f)
 
 	f, resp, err = client.RepositoryFiles.GetRawFileMetaData(13083, "app/models/key.rb", nil, errorOption)
-	assert.EqualError(t, err, "RequestOptionFunc returns an error")
+	assert.ErrorIs(t, err, errRequestOptionFunc)
 	assert.Nil(t, resp)
 	assert.Nil(t, f)
 
@@ -336,7 +325,7 @@ func TestRepositoryFilesService_CreateFile(t *testing.T) {
 	assert.Nil(t, fi)
 
 	fi, resp, err = client.RepositoryFiles.CreateFile(13083, "app/project.rb", nil, errorOption)
-	assert.EqualError(t, err, "RequestOptionFunc returns an error")
+	assert.ErrorIs(t, err, errRequestOptionFunc)
 	assert.Nil(t, resp)
 	assert.Nil(t, fi)
 
@@ -381,7 +370,7 @@ func TestRepositoryFilesService_UpdateFile(t *testing.T) {
 	assert.Nil(t, fi)
 
 	fi, resp, err = client.RepositoryFiles.UpdateFile(13083, "app/project.rb", nil, errorOption)
-	assert.EqualError(t, err, "RequestOptionFunc returns an error")
+	assert.ErrorIs(t, err, errRequestOptionFunc)
 	assert.Nil(t, resp)
 	assert.Nil(t, fi)
 
@@ -408,7 +397,7 @@ func TestRepositoryFilesService_DeleteFile(t *testing.T) {
 	assert.Nil(t, resp)
 
 	resp, err = client.RepositoryFiles.DeleteFile(13083, "app/project.rb", nil, errorOption)
-	assert.EqualError(t, err, "RequestOptionFunc returns an error")
+	assert.ErrorIs(t, err, errRequestOptionFunc)
 	assert.Nil(t, resp)
 
 	resp, err = client.RepositoryFiles.DeleteFile(13084, "app/project.rb", nil)

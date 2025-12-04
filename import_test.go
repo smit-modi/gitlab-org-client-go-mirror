@@ -36,7 +36,7 @@ func TestImportService_ImportRepositoryFromGitHub(t *testing.T) {
 		Name:                  "my-repo",
 		FullPath:              "/root/my-repo",
 		FullName:              "Administrator / my-repo",
-		RefsUrl:               "/root/my-repo/refs",
+		RefsURL:               "/root/my-repo/refs",
 		ImportSource:          "my-github/repo",
 		ImportStatus:          "scheduled",
 		HumanImportStatusName: "scheduled",
@@ -45,7 +45,7 @@ func TestImportService_ImportRepositoryFromGitHub(t *testing.T) {
 
 	opt := &ImportRepositoryFromGitHubOptions{
 		PersonalAccessToken: Ptr("token"),
-		RepoID:              Ptr(34),
+		RepoID:              Ptr(int64(34)),
 		TargetNamespace:     Ptr("root"),
 	}
 
@@ -55,7 +55,7 @@ func TestImportService_ImportRepositoryFromGitHub(t *testing.T) {
 	require.Equal(t, want, gi)
 
 	gi, resp, err = client.Import.ImportRepositoryFromGitHub(opt, errorOption)
-	require.EqualError(t, err, "RequestOptionFunc returns an error")
+	require.ErrorIs(t, err, errRequestOptionFunc)
 	require.Nil(t, resp)
 	require.Nil(t, gi)
 }
@@ -92,7 +92,7 @@ func TestImportService_CancelGitHubProjectImport(t *testing.T) {
 	}
 
 	opt := &CancelGitHubProjectImportOptions{
-		ProjectID: Ptr(27),
+		ProjectID: Ptr(int64(27)),
 	}
 
 	cgi, resp, err := client.Import.CancelGitHubProjectImport(opt)
@@ -101,7 +101,7 @@ func TestImportService_CancelGitHubProjectImport(t *testing.T) {
 	require.Equal(t, want, cgi)
 
 	cgi, resp, err = client.Import.CancelGitHubProjectImport(opt, errorOption)
-	require.EqualError(t, err, "RequestOptionFunc returns an error")
+	require.ErrorIs(t, err, errRequestOptionFunc)
 	require.Nil(t, resp)
 	require.Nil(t, cgi)
 }
@@ -121,7 +121,7 @@ func TestImportService_ImportGitHubGistsIntoGitLabSnippets(t *testing.T) {
 	require.NotNil(t, resp)
 
 	resp, err = client.Import.ImportGitHubGistsIntoGitLabSnippets(opt, errorOption)
-	require.EqualError(t, err, "RequestOptionFunc returns an error")
+	require.ErrorIs(t, err, errRequestOptionFunc)
 	require.Nil(t, resp)
 }
 
@@ -147,11 +147,11 @@ func TestImportService_ImportRepositoryFromBitbucketServer(t *testing.T) {
 		Name:     "my-repo",
 		FullPath: "/root/my-repo",
 		FullName: "Administrator / my-repo",
-		RefsUrl:  "/root/my-repo/refs",
+		RefsURL:  "/root/my-repo/refs",
 	}
 
 	opt := &ImportRepositoryFromBitbucketServerOptions{
-		BitbucketServerUrl:      Ptr("https://bitbucket.example.com"),
+		BitbucketServerURL:      Ptr("https://bitbucket.example.com"),
 		BitbucketServerUsername: Ptr("username"),
 		PersonalAccessToken:     Ptr("token"),
 		BitbucketServerProject:  Ptr("root"),
@@ -167,7 +167,7 @@ func TestImportService_ImportRepositoryFromBitbucketServer(t *testing.T) {
 	require.Equal(t, want, bsi)
 
 	bsi, resp, err = client.Import.ImportRepositoryFromBitbucketServer(opt, errorOption)
-	require.EqualError(t, err, "RequestOptionFunc returns an error")
+	require.ErrorIs(t, err, errRequestOptionFunc)
 	require.Nil(t, resp)
 	require.Nil(t, bsi)
 }
@@ -200,7 +200,7 @@ func TestImportService_ImportRepositoryFromBitbucketCloud(t *testing.T) {
 		Name:                  "my-repo",
 		FullPath:              "/root/my-repo",
 		FullName:              "Administrator / my-repo",
-		RefsUrl:               "/root/my-repo/refs",
+		RefsURL:               "/root/my-repo/refs",
 		ImportSource:          "my-bitbucket/repo",
 		ImportStatus:          "scheduled",
 		HumanImportStatusName: "scheduled",
@@ -221,7 +221,7 @@ func TestImportService_ImportRepositoryFromBitbucketCloud(t *testing.T) {
 	require.Equal(t, want, bci)
 
 	bci, resp, err = client.Import.ImportRepositoryFromBitbucketCloud(opt, errorOption)
-	require.EqualError(t, err, "RequestOptionFunc returns an error")
+	require.ErrorIs(t, err, errRequestOptionFunc)
 	require.Nil(t, resp)
 	require.Nil(t, bci)
 }

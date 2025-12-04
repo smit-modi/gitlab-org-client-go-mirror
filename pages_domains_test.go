@@ -4,7 +4,6 @@ import (
 	"fmt"
 	"net/http"
 	"testing"
-	"time"
 
 	"github.com/stretchr/testify/require"
 )
@@ -40,13 +39,7 @@ func TestPagesDomainsService_ListPagesDomains(t *testing.T) {
 		Verified:         false,
 		VerificationCode: "",
 		EnabledUntil:     nil,
-		Certificate: struct {
-			Subject         string     `json:"subject"`
-			Expired         bool       `json:"expired"`
-			Expiration      *time.Time `json:"expiration"`
-			Certificate     string     `json:"certificate"`
-			CertificateText string     `json:"certificate_text"`
-		}{
+		Certificate: PagesDomainCertificate{
 			Expired:         false,
 			Expiration:      nil,
 			Subject:         "/O=Example, Inc./OU=Example Origin CA/CN=Example Origin Certificate",
@@ -66,7 +59,7 @@ func TestPagesDomainsService_ListPagesDomains(t *testing.T) {
 	require.Nil(t, pds)
 
 	pds, resp, err = client.PagesDomains.ListPagesDomains(5, nil, errorOption)
-	require.EqualError(t, err, "RequestOptionFunc returns an error")
+	require.ErrorIs(t, err, errRequestOptionFunc)
 	require.Nil(t, resp)
 	require.Nil(t, pds)
 
@@ -105,13 +98,7 @@ func TestPagesDomainsService_ListAllPagesDomains(t *testing.T) {
 		Verified:         false,
 		VerificationCode: "",
 		EnabledUntil:     nil,
-		Certificate: struct {
-			Subject         string     `json:"subject"`
-			Expired         bool       `json:"expired"`
-			Expiration      *time.Time `json:"expiration"`
-			Certificate     string     `json:"certificate"`
-			CertificateText string     `json:"certificate_text"`
-		}{
+		Certificate: PagesDomainCertificate{
 			Expired:    false,
 			Expiration: nil,
 		},
@@ -123,7 +110,7 @@ func TestPagesDomainsService_ListAllPagesDomains(t *testing.T) {
 	require.Equal(t, want, pds)
 
 	pds, resp, err = client.PagesDomains.ListAllPagesDomains(nil, errorOption)
-	require.EqualError(t, err, "RequestOptionFunc returns an error")
+	require.ErrorIs(t, err, errRequestOptionFunc)
 	require.Nil(t, resp)
 	require.Nil(t, pds)
 }
@@ -172,13 +159,7 @@ func TestPagesDomainsService_GetPagesDomain(t *testing.T) {
 		Verified:         false,
 		VerificationCode: "",
 		EnabledUntil:     nil,
-		Certificate: struct {
-			Subject         string     `json:"subject"`
-			Expired         bool       `json:"expired"`
-			Expiration      *time.Time `json:"expiration"`
-			Certificate     string     `json:"certificate"`
-			CertificateText string     `json:"certificate_text"`
-		}{
+		Certificate: PagesDomainCertificate{
 			Expired:         false,
 			Expiration:      nil,
 			Subject:         "/O=Example, Inc./OU=Example Origin CA/CN=Example Origin Certificate",
@@ -198,7 +179,7 @@ func TestPagesDomainsService_GetPagesDomain(t *testing.T) {
 	require.Nil(t, pd)
 
 	pd, resp, err = client.PagesDomains.GetPagesDomain(5, "www.domain.example", nil, errorOption)
-	require.EqualError(t, err, "RequestOptionFunc returns an error")
+	require.ErrorIs(t, err, errRequestOptionFunc)
 	require.Nil(t, resp)
 	require.Nil(t, pd)
 
@@ -237,13 +218,7 @@ func TestPagesDomainsService_CreatePagesDomain(t *testing.T) {
 		Verified:         false,
 		VerificationCode: "",
 		EnabledUntil:     nil,
-		Certificate: struct {
-			Subject         string     `json:"subject"`
-			Expired         bool       `json:"expired"`
-			Expiration      *time.Time `json:"expiration"`
-			Certificate     string     `json:"certificate"`
-			CertificateText string     `json:"certificate_text"`
-		}{
+		Certificate: PagesDomainCertificate{
 			Expired:         false,
 			Expiration:      nil,
 			Subject:         "/O=Example, Inc./OU=Example Origin CA/CN=Example Origin Certificate",
@@ -263,7 +238,7 @@ func TestPagesDomainsService_CreatePagesDomain(t *testing.T) {
 	require.Nil(t, pd)
 
 	pd, resp, err = client.PagesDomains.CreatePagesDomain(5, nil, errorOption)
-	require.EqualError(t, err, "RequestOptionFunc returns an error")
+	require.ErrorIs(t, err, errRequestOptionFunc)
 	require.Nil(t, resp)
 	require.Nil(t, pd)
 
@@ -302,13 +277,7 @@ func TestPagesDomainsService_UpdatePagesDomain(t *testing.T) {
 		Verified:         false,
 		VerificationCode: "",
 		EnabledUntil:     nil,
-		Certificate: struct {
-			Subject         string     `json:"subject"`
-			Expired         bool       `json:"expired"`
-			Expiration      *time.Time `json:"expiration"`
-			Certificate     string     `json:"certificate"`
-			CertificateText string     `json:"certificate_text"`
-		}{
+		Certificate: PagesDomainCertificate{
 			Expired:         false,
 			Expiration:      nil,
 			Subject:         "/O=Example, Inc./OU=Example Origin CA/CN=Example Origin Certificate",
@@ -328,7 +297,7 @@ func TestPagesDomainsService_UpdatePagesDomain(t *testing.T) {
 	require.Nil(t, pd)
 
 	pd, resp, err = client.PagesDomains.UpdatePagesDomain(5, "ssl.domain.example", nil, errorOption)
-	require.EqualError(t, err, "RequestOptionFunc returns an error")
+	require.ErrorIs(t, err, errRequestOptionFunc)
 	require.Nil(t, resp)
 	require.Nil(t, pd)
 
@@ -355,7 +324,7 @@ func TestPagesDomainsService_DeletePagesDomain(t *testing.T) {
 	require.Nil(t, resp)
 
 	resp, err = client.PagesDomains.DeletePagesDomain(5, "ssl.domain.example", nil, errorOption)
-	require.EqualError(t, err, "RequestOptionFunc returns an error")
+	require.ErrorIs(t, err, errRequestOptionFunc)
 	require.Nil(t, resp)
 
 	resp, err = client.PagesDomains.DeletePagesDomain(7, "ssl.domain.example", nil)

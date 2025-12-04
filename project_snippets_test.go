@@ -4,7 +4,6 @@ import (
 	"fmt"
 	"net/http"
 	"testing"
-	"time"
 
 	"github.com/stretchr/testify/require"
 )
@@ -42,14 +41,7 @@ func TestProjectSnippetsService_ListSnippets(t *testing.T) {
 		Title:       "test",
 		FileName:    "add.rb",
 		Description: "Ruby test snippet",
-		Author: struct {
-			ID        int        `json:"id"`
-			Username  string     `json:"username"`
-			Email     string     `json:"email"`
-			Name      string     `json:"name"`
-			State     string     `json:"state"`
-			CreatedAt *time.Time `json:"created_at"`
-		}{
+		Author: SnippetAuthor{
 			ID:       1,
 			Username: "venkatesh_thalluri",
 			Email:    "venky@example.com",
@@ -72,7 +64,7 @@ func TestProjectSnippetsService_ListSnippets(t *testing.T) {
 	require.Nil(t, ss)
 
 	ss, resp, err = client.ProjectSnippets.ListSnippets(1, nil, nil, errorOption)
-	require.EqualError(t, err, "RequestOptionFunc returns an error")
+	require.ErrorIs(t, err, errRequestOptionFunc)
 	require.Nil(t, resp)
 	require.Nil(t, ss)
 
@@ -113,14 +105,7 @@ func TestProjectSnippetsService_GetSnippet(t *testing.T) {
 		Title:       "test",
 		FileName:    "add.rb",
 		Description: "Ruby test snippet",
-		Author: struct {
-			ID        int        `json:"id"`
-			Username  string     `json:"username"`
-			Email     string     `json:"email"`
-			Name      string     `json:"name"`
-			State     string     `json:"state"`
-			CreatedAt *time.Time `json:"created_at"`
-		}{
+		Author: SnippetAuthor{
 			ID:       1,
 			Username: "venkatesh_thalluri",
 			Email:    "venky@example.com",
@@ -143,7 +128,7 @@ func TestProjectSnippetsService_GetSnippet(t *testing.T) {
 	require.Nil(t, s)
 
 	s, resp, err = client.ProjectSnippets.GetSnippet(1, 1, nil, nil, errorOption)
-	require.EqualError(t, err, "RequestOptionFunc returns an error")
+	require.ErrorIs(t, err, errRequestOptionFunc)
 	require.Nil(t, resp)
 	require.Nil(t, s)
 
@@ -190,14 +175,7 @@ func TestProjectSnippetsService_CreateSnippet(t *testing.T) {
 		Title:       "test",
 		FileName:    "add.rb",
 		Description: "Ruby test snippet",
-		Author: struct {
-			ID        int        `json:"id"`
-			Username  string     `json:"username"`
-			Email     string     `json:"email"`
-			Name      string     `json:"name"`
-			State     string     `json:"state"`
-			CreatedAt *time.Time `json:"created_at"`
-		}{
+		Author: SnippetAuthor{
 			ID:       1,
 			Username: "venkatesh_thalluri",
 			Email:    "venky@example.com",
@@ -207,10 +185,7 @@ func TestProjectSnippetsService_CreateSnippet(t *testing.T) {
 		ProjectID: 1,
 		WebURL:    "http://example.com/example/example/snippets/1",
 		RawURL:    "http://example.com/example/example/snippets/1/raw",
-		Files: []struct {
-			Path   string `json:"path"`
-			RawURL string `json:"raw_url"`
-		}{
+		Files: []SnippetFile{
 			{
 				Path:   "add.rb",
 				RawURL: "http://example.com/example/example/-/snippets/1/raw/main/add.rb",
@@ -229,7 +204,7 @@ func TestProjectSnippetsService_CreateSnippet(t *testing.T) {
 	require.Nil(t, s)
 
 	s, resp, err = client.ProjectSnippets.CreateSnippet(1, nil, nil, nil, errorOption)
-	require.EqualError(t, err, "RequestOptionFunc returns an error")
+	require.ErrorIs(t, err, errRequestOptionFunc)
 	require.Nil(t, resp)
 	require.Nil(t, s)
 
@@ -270,14 +245,7 @@ func TestProjectSnippetsService_UpdateSnippet(t *testing.T) {
 		Title:       "test",
 		FileName:    "add.rb",
 		Description: "Ruby test snippet",
-		Author: struct {
-			ID        int        `json:"id"`
-			Username  string     `json:"username"`
-			Email     string     `json:"email"`
-			Name      string     `json:"name"`
-			State     string     `json:"state"`
-			CreatedAt *time.Time `json:"created_at"`
-		}{
+		Author: SnippetAuthor{
 			ID:       1,
 			Username: "venkatesh_thalluri",
 			Email:    "venky@example.com",
@@ -300,7 +268,7 @@ func TestProjectSnippetsService_UpdateSnippet(t *testing.T) {
 	require.Nil(t, s)
 
 	s, resp, err = client.ProjectSnippets.UpdateSnippet(1, 1, nil, nil, nil, errorOption)
-	require.EqualError(t, err, "RequestOptionFunc returns an error")
+	require.ErrorIs(t, err, errRequestOptionFunc)
 	require.Nil(t, resp)
 	require.Nil(t, s)
 
@@ -345,7 +313,7 @@ func TestProjectSnippetsService_DeleteSnippet(t *testing.T) {
 	require.Nil(t, resp)
 
 	resp, err = client.ProjectSnippets.DeleteSnippet(1, 1, nil, nil, nil, errorOption)
-	require.EqualError(t, err, "RequestOptionFunc returns an error")
+	require.ErrorIs(t, err, errRequestOptionFunc)
 	require.Nil(t, resp)
 
 	resp, err = client.ProjectSnippets.DeleteSnippet(2, 1, nil, nil, nil)
@@ -389,7 +357,7 @@ func TestProjectSnippetsService_SnippetContent(t *testing.T) {
 	require.Nil(t, s)
 
 	s, resp, err = client.ProjectSnippets.SnippetContent(1, 1, nil, nil, nil, errorOption)
-	require.EqualError(t, err, "RequestOptionFunc returns an error")
+	require.ErrorIs(t, err, errRequestOptionFunc)
 	require.Nil(t, resp)
 	require.Nil(t, s)
 

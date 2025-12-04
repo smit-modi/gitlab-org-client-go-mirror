@@ -45,8 +45,8 @@ func TestGetGroup(t *testing.T) {
 			testMethod(t, r, http.MethodGet)
 			fmt.Fprint(w, `
 			{
-			"id": 1, 
-			"name": "g", 
+			"id": 1,
+			"name": "g",
 			"default_branch": "branch",
 			"shared_with_groups": [
 				{
@@ -65,7 +65,6 @@ func TestGetGroup(t *testing.T) {
 	}
 
 	// Create the group shares struct to test.
-	// We need to re-declare the struct here since it's an anonymous struct in the upstream struct.
 	shares := []SharedWithGroup{
 		{
 			GroupID:      1,
@@ -275,7 +274,7 @@ func TestTransferSubGroup(t *testing.T) {
 		})
 
 	opt := &TransferSubGroupOptions{
-		GroupID: Ptr(2),
+		GroupID: Ptr(int64(2)),
 	}
 
 	group, _, err := client.Groups.TransferSubGroup(1, opt)
@@ -784,7 +783,7 @@ func TestAddGroupSAMLLinkCustomRole(t *testing.T) {
 	opt := &AddGroupSAMLLinkOptions{
 		SAMLGroupName: Ptr("gitlab_group_example_developer"),
 		AccessLevel:   Ptr(DeveloperPermissions),
-		MemberRoleID:  Ptr(123),
+		MemberRoleID:  Ptr(int64(123)),
 	}
 
 	link, _, err := client.Groups.AddGroupSAMLLink(1, opt)
@@ -904,9 +903,9 @@ func TestShareGroupWithGroup(t *testing.T) {
 		})
 
 	group, _, err := client.Groups.ShareGroupWithGroup(1, &ShareGroupWithGroupOptions{
-		GroupID:      Ptr(1),
+		GroupID:      Ptr(int64(1)),
 		GroupAccess:  Ptr(DeveloperPermissions),
-		MemberRoleID: Ptr(1),
+		MemberRoleID: Ptr(int64(1)),
 	})
 	if err != nil {
 		t.Errorf("Groups.ShareGroupWithGroup returned error: %v", err)
@@ -917,7 +916,7 @@ func TestShareGroupWithGroup(t *testing.T) {
 		t.Errorf("Groups.ShareGroupWithGroup returned %+v, want %+v", group, want)
 	}
 
-	assert.Equal(t, 1, *input.MemberRoleID)
+	assert.Equal(t, int64(1), *input.MemberRoleID)
 }
 
 func TestUnshareGroupFromGroup(t *testing.T) {
@@ -952,14 +951,14 @@ func TestUpdateGroupWithIPRestrictionRanges(t *testing.T) {
 				t.Fatalf("Failed to read the request body. Error: %v", err)
 			}
 
-			var bodyJson map[string]any
-			err = json.Unmarshal(body, &bodyJson)
+			var bodyJSON map[string]any
+			err = json.Unmarshal(body, &bodyJSON)
 			if err != nil {
 				t.Fatalf("Failed to parse the request body into JSON. Error: %v", err)
 			}
 
-			if bodyJson["ip_restriction_ranges"] != ipRange {
-				t.Fatalf("Test failed. `ip_restriction_ranges` expected to be '%v', got %v", ipRange, bodyJson["ip_restriction_ranges"])
+			if bodyJSON["ip_restriction_ranges"] != ipRange {
+				t.Fatalf("Test failed. `ip_restriction_ranges` expected to be '%v', got %v", ipRange, bodyJSON["ip_restriction_ranges"])
 			}
 
 			fmt.Fprintf(w, `{"id": 1, "ip_restriction_ranges" : "%v"}`, ipRange)
@@ -1037,14 +1036,14 @@ func TestCreateGroupWithEmailsEnabled(t *testing.T) {
 			}
 
 			// unmarshal into generic JSON since we don't want to test CreateGroupOptions using itself to validate.
-			var bodyJson map[string]any
-			err = json.Unmarshal(body, &bodyJson)
+			var bodyJSON map[string]any
+			err = json.Unmarshal(body, &bodyJSON)
 			if err != nil {
 				t.Fatalf("Failed to parse the request body into JSON. Error: %v", err)
 			}
 
-			if bodyJson["emails_enabled"] != true {
-				t.Fatalf("Test failed. `emails_enabled` expected to be true, got %v", bodyJson["emails_enabled"])
+			if bodyJSON["emails_enabled"] != true {
+				t.Fatalf("Test failed. `emails_enabled` expected to be true, got %v", bodyJSON["emails_enabled"])
 			}
 
 			// Response is tested via the "GET" test, only test the actual request here.
@@ -1072,14 +1071,14 @@ func TestUpdateGroupWithEmailsEnabled(t *testing.T) {
 			}
 
 			// unmarshal into generic JSON since we don't want to test UpdateGroupOptions using itself to validate.
-			var bodyJson map[string]any
-			err = json.Unmarshal(body, &bodyJson)
+			var bodyJSON map[string]any
+			err = json.Unmarshal(body, &bodyJSON)
 			if err != nil {
 				t.Fatalf("Failed to parse the request body into JSON. Error: %v", err)
 			}
 
-			if bodyJson["emails_enabled"] != true {
-				t.Fatalf("Test failed. `emails_enabled` expected to be true, got %v", bodyJson["emails_enabled"])
+			if bodyJSON["emails_enabled"] != true {
+				t.Fatalf("Test failed. `emails_enabled` expected to be true, got %v", bodyJSON["emails_enabled"])
 			}
 
 			// Response is tested via the "GET" test, only test the actual request here.
@@ -1177,7 +1176,7 @@ func TestAddGroupPushRules(t *testing.T) {
 		PreventSecrets:             Ptr(false),
 		AuthorEmailRegex:           Ptr("@company.com$"),
 		FileNameRegex:              Ptr("(jar|exe)$"),
-		MaxFileSize:                Ptr(5),
+		MaxFileSize:                Ptr(int64(5)),
 		CommitCommitterCheck:       Ptr(false),
 		CommitCommitterNameCheck:   Ptr(false),
 		RejectUnsignedCommits:      Ptr(false),
@@ -1244,7 +1243,7 @@ func TestEditGroupPushRules(t *testing.T) {
 		PreventSecrets:             Ptr(false),
 		AuthorEmailRegex:           Ptr("@company.com$"),
 		FileNameRegex:              Ptr("(jar|exe)$"),
-		MaxFileSize:                Ptr(5),
+		MaxFileSize:                Ptr(int64(5)),
 		CommitCommitterCheck:       Ptr(false),
 		CommitCommitterNameCheck:   Ptr(false),
 		RejectUnsignedCommits:      Ptr(false),
@@ -1292,14 +1291,14 @@ func TestUpdateGroupWithAllowedEmailDomainsList(t *testing.T) {
 				t.Fatalf("Failed to read the request body. Error: %v", err)
 			}
 
-			var bodyJson map[string]any
-			err = json.Unmarshal(body, &bodyJson)
+			var bodyJSON map[string]any
+			err = json.Unmarshal(body, &bodyJSON)
 			if err != nil {
 				t.Fatalf("Failed to parse the request body into JSON. Error: %v", err)
 			}
 
-			if bodyJson["allowed_email_domains_list"] != domain {
-				t.Fatalf("Test failed. `allowed_email_domains_list` expected to be '%v', got %v", domain, bodyJson["allowed_email_domains_list"])
+			if bodyJSON["allowed_email_domains_list"] != domain {
+				t.Fatalf("Test failed. `allowed_email_domains_list` expected to be '%v', got %v", domain, bodyJSON["allowed_email_domains_list"])
 			}
 
 			fmt.Fprintf(w, `{"id": 1, "allowed_email_domains_list" : "%v"}`, domain)

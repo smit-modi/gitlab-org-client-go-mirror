@@ -113,7 +113,7 @@ func TestGetDataDogService(t *testing.T) {
 	t.Parallel()
 	mux, client := setup(t)
 
-	mux.HandleFunc("/api/v4/projects/1/services/datadog", func(w http.ResponseWriter, r *http.Request) {
+	mux.HandleFunc("/api/v4/projects/1/integrations/datadog", func(w http.ResponseWriter, r *http.Request) {
 		testMethod(t, r, http.MethodGet)
 		fmt.Fprint(w, `{
       "id": 1,
@@ -129,7 +129,7 @@ func TestGetDataDogService(t *testing.T) {
     }`)
 	})
 	want := &DataDogService{
-		Service: Service{ID: 1, Active: true},
+		Service: Integration{ID: 1, Active: true},
 		Properties: &DataDogServiceProperties{
 			APIURL:             "",
 			DataDogEnv:         "production",
@@ -150,7 +150,7 @@ func TestSetDataDogService(t *testing.T) {
 	t.Parallel()
 	mux, client := setup(t)
 
-	mux.HandleFunc("/api/v4/projects/1/services/datadog", func(w http.ResponseWriter, r *http.Request) {
+	mux.HandleFunc("/api/v4/projects/1/integrations/datadog", func(w http.ResponseWriter, r *http.Request) {
 		testMethod(t, r, http.MethodPut)
 		fmt.Fprint(w, `{"id":1, "properties": {}}`)
 	})
@@ -174,7 +174,7 @@ func TestDeleteDataDogService(t *testing.T) {
 	t.Parallel()
 	mux, client := setup(t)
 
-	mux.HandleFunc("/api/v4/projects/1/services/datadog", func(w http.ResponseWriter, r *http.Request) {
+	mux.HandleFunc("/api/v4/projects/1/integrations/datadog", func(w http.ResponseWriter, r *http.Request) {
 		testMethod(t, r, http.MethodDelete)
 	})
 
@@ -560,7 +560,7 @@ func TestSetJiraServiceAuthTypeBasicAuth(t *testing.T) {
 		URL:          Ptr("asd"),
 		Username:     Ptr("aas"),
 		Password:     Ptr("asd"),
-		JiraAuthType: Ptr(0),
+		JiraAuthType: Ptr(int64(0)),
 	}
 
 	_, resp, err := client.Services.SetJiraService(1, opt)
@@ -580,7 +580,7 @@ func TestSetJiraServiceAuthTypeTokenAuth(t *testing.T) {
 	opt := &SetJiraServiceOptions{
 		URL:          Ptr("asd"),
 		Password:     Ptr("asd"),
-		JiraAuthType: Ptr(1),
+		JiraAuthType: Ptr(int64(1)),
 	}
 
 	_, resp, err := client.Services.SetJiraService(1, opt)

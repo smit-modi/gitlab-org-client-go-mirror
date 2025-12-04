@@ -71,7 +71,7 @@ func TestListGroupHooks(t *testing.T) {
 	require.NoError(t, err)
 	require.NotNil(t, resp)
 
-	datePointer := time.Date(2012, 10, 12, 17, 4, 47, 0, time.UTC)
+	datePointer := time.Date(2012, time.October, 12, 17, 4, 47, 0, time.UTC)
 	want := []*GroupHook{{
 		ID:                        1,
 		URL:                       "http://example.com/hook",
@@ -151,7 +151,7 @@ func TestGetGroupHook(t *testing.T) {
 	require.NoError(t, err)
 	require.NotNil(t, resp)
 
-	datePointer := time.Date(2012, 10, 12, 17, 4, 47, 0, time.UTC)
+	datePointer := time.Date(2012, time.October, 12, 17, 4, 47, 0, time.UTC)
 	want := &GroupHook{
 		ID:                        1,
 		URL:                       "http://example.com/hook",
@@ -251,7 +251,7 @@ func TestAddGroupHook(t *testing.T) {
 	require.NoError(t, err)
 	require.NotNil(t, resp)
 
-	datePointer := time.Date(2012, 10, 12, 17, 4, 47, 0, time.UTC)
+	datePointer := time.Date(2012, time.October, 12, 17, 4, 47, 0, time.UTC)
 	want := &GroupHook{
 		ID:                        1,
 		URL:                       "http://example.com/hook",
@@ -339,7 +339,7 @@ func TestEditGroupHook(t *testing.T) {
 	require.NoError(t, err)
 	require.NotNil(t, resp)
 
-	datePointer := time.Date(2012, 10, 12, 17, 4, 47, 0, time.UTC)
+	datePointer := time.Date(2012, time.October, 12, 17, 4, 47, 0, time.UTC)
 	want := &GroupHook{
 		ID:                        1,
 		URL:                       "http://example.com/hook",
@@ -413,7 +413,7 @@ func TestTriggerTestGroupHook(t *testing.T) {
 	tests := []struct {
 		name       string
 		groupID    any
-		hookID     int
+		hookID     int64
 		trigger    GroupHookTrigger
 		wantErr    bool
 		wantStatus int
@@ -448,6 +448,8 @@ func TestTriggerTestGroupHook(t *testing.T) {
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
+			t.Parallel()
+
 			resp, err := client.Groups.TriggerTestGroupHook(tt.groupID, tt.hookID, tt.trigger)
 
 			if tt.wantErr {
@@ -470,7 +472,7 @@ func TestTriggerTestGroupHook(t *testing.T) {
 func TestSetGroupWebhookHeader(t *testing.T) {
 	t.Parallel()
 	mux, client := setup(t)
-	var bodyJson map[string]any
+	var bodyJSON map[string]any
 
 	// Removed most of the arguments to keep test slim
 	mux.HandleFunc("/api/v4/groups/1/hooks/1/custom_headers/Authorization", func(w http.ResponseWriter, r *http.Request) {
@@ -484,7 +486,7 @@ func TestSetGroupWebhookHeader(t *testing.T) {
 		}
 
 		// Unmarshal the body into JSON so we can check it
-		_ = json.Unmarshal(body, &bodyJson)
+		_ = json.Unmarshal(body, &bodyJSON)
 
 		fmt.Fprint(w, ``)
 	})
@@ -494,7 +496,7 @@ func TestSetGroupWebhookHeader(t *testing.T) {
 		t.Errorf("Groups.SetGroupCustomHeader returned error: %v", err)
 	}
 
-	require.Equal(t, bodyJson["value"], "testValue")
+	require.Equal(t, "testValue", bodyJSON["value"])
 	require.Equal(t, http.StatusNoContent, req.StatusCode)
 }
 

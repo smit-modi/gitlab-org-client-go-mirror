@@ -1,5 +1,4 @@
 //go:build go1.23
-// +build go1.23
 
 package gitlab
 
@@ -16,6 +15,8 @@ import (
 )
 
 func TestPagination_Scan_OffsetBased(t *testing.T) {
+	t.Parallel()
+
 	mux, client := setup(t)
 	handleTwoPagesSuccessfully(t, mux)
 
@@ -32,6 +33,8 @@ func TestPagination_Scan_OffsetBased(t *testing.T) {
 }
 
 func TestPagination_Scan_KeysetBased(t *testing.T) {
+	t.Parallel()
+
 	mux, client := setup(t)
 	handleTwoPagesSuccessfullyWithKeyset(t, mux)
 
@@ -53,6 +56,8 @@ func TestPagination_Scan_KeysetBased(t *testing.T) {
 }
 
 func TestPagination_Scan_Error(t *testing.T) {
+	t.Parallel()
+
 	mux, client := setup(t)
 	handleTwoPagesWithFailure(t, mux)
 
@@ -69,6 +74,8 @@ func TestPagination_Scan_Error(t *testing.T) {
 }
 
 func TestPagination_Scan_ExhaustedError(t *testing.T) {
+	t.Parallel()
+
 	mux, client := setup(t)
 	handleTwoPagesWithFailure(t, mux)
 
@@ -83,6 +90,8 @@ func TestPagination_Scan_ExhaustedError(t *testing.T) {
 }
 
 func TestPagination_Scan2(t *testing.T) {
+	t.Parallel()
+
 	mux, client := setup(t)
 	handleTwoPagesSuccessfully(t, mux)
 
@@ -102,6 +111,8 @@ func TestPagination_Scan2(t *testing.T) {
 }
 
 func TestPagination_Scan2_Error(t *testing.T) {
+	t.Parallel()
+
 	mux, client := setup(t)
 	handleTwoPagesWithFailure(t, mux)
 
@@ -130,6 +141,8 @@ func TestPagination_Scan2_Error(t *testing.T) {
 }
 
 func TestPagination_Must(t *testing.T) {
+	t.Parallel()
+
 	it := Must(func(yield func(int, error) bool) { yield(42, nil) })
 	xs := slices.Collect(it)
 
@@ -138,6 +151,8 @@ func TestPagination_Must(t *testing.T) {
 }
 
 func TestPagination_Must_Error(t *testing.T) {
+	t.Parallel()
+
 	assert.Panics(t, func() {
 		it := Must(func(yield func(int, error) bool) { yield(0, errors.New("sentinel")) })
 		_ = slices.Collect(it)
@@ -145,6 +160,8 @@ func TestPagination_Must_Error(t *testing.T) {
 }
 
 func TestPagination_ScanAndCollect(t *testing.T) {
+	t.Parallel()
+
 	mux, client := setup(t)
 	handleTwoPagesSuccessfully(t, mux)
 
@@ -158,6 +175,8 @@ func TestPagination_ScanAndCollect(t *testing.T) {
 }
 
 func TestPagination_ScanAndCollect_Error(t *testing.T) {
+	t.Parallel()
+
 	mux, client := setup(t)
 	handleTwoPagesWithFailure(t, mux)
 
@@ -180,7 +199,7 @@ func handleTwoPagesSuccessfully(t *testing.T, mux *http.ServeMux) {
 			w.Header().Add("X-Next-Page", "0")
 			fmt.Fprint(w, `[{"id":2}]`)
 		default:
-			require.Fail(t, fmt.Sprintf("received request for unexpected page '%s'", page))
+			assert.Fail(t, fmt.Sprintf("received request for unexpected page '%s'", page))
 		}
 	})
 }
@@ -190,12 +209,12 @@ func handleTwoPagesSuccessfullyWithKeyset(t *testing.T, mux *http.ServeMux) {
 		idBefore := r.URL.Query().Get("id_before")
 		switch idBefore {
 		case "":
-			w.Header().Add("link", `<https://gitlab.example.com/api/v4/projects?id_before=2>; rel="next"`)
+			w.Header().Add("Link", `<https://gitlab.example.com/api/v4/projects?id_before=2>; rel="next"`)
 			fmt.Fprint(w, `[{"id":1}]`)
 		case "2":
 			fmt.Fprint(w, `[{"id":2}]`)
 		default:
-			require.Fail(t, fmt.Sprintf("received request for unexpected page for id_before='%s'", idBefore))
+			assert.Fail(t, fmt.Sprintf("received request for unexpected page for id_before='%s'", idBefore))
 		}
 	})
 }
@@ -210,7 +229,7 @@ func handleTwoPagesWithFailure(t *testing.T, mux *http.ServeMux) {
 		case "2":
 			w.WriteHeader(http.StatusInternalServerError)
 		default:
-			require.Failf(t, "received request for unexpected page %d", page)
+			assert.Failf(t, "received request for unexpected page %d", page)
 		}
 	})
 }

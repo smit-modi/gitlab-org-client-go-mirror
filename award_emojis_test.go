@@ -2,7 +2,6 @@ package gitlab
 
 import (
 	"context"
-	"errors"
 	"fmt"
 	"net/http"
 	"testing"
@@ -40,14 +39,7 @@ func TestAwardEmojiService_ListMergeRequestAwardEmoji(t *testing.T) {
 	want := []*AwardEmoji{{
 		ID:   4,
 		Name: "1234",
-		User: struct {
-			Name      string `json:"name"`
-			Username  string `json:"username"`
-			ID        int    `json:"id"`
-			State     string `json:"state"`
-			AvatarURL string `json:"avatar_url"`
-			WebURL    string `json:"web_url"`
-		}{
+		User: BasicUser{
 			Name:      "Venkatesh Thalluri",
 			Username:  "venky333",
 			ID:        1,
@@ -72,7 +64,7 @@ func TestAwardEmojiService_ListMergeRequestAwardEmoji(t *testing.T) {
 	require.Nil(t, aes)
 
 	aes, resp, err = client.AwardEmoji.ListMergeRequestAwardEmoji(1, 80, nil, errorOption)
-	require.EqualError(t, err, "RequestOptionFunc returns an error")
+	require.ErrorIs(t, err, errRequestOptionFunc)
 	require.Nil(t, resp)
 	require.Nil(t, aes)
 
@@ -111,14 +103,7 @@ func TestAwardEmojiService_ListIssueAwardEmoji(t *testing.T) {
 	want := []*AwardEmoji{{
 		ID:   4,
 		Name: "1234",
-		User: struct {
-			Name      string `json:"name"`
-			Username  string `json:"username"`
-			ID        int    `json:"id"`
-			State     string `json:"state"`
-			AvatarURL string `json:"avatar_url"`
-			WebURL    string `json:"web_url"`
-		}{
+		User: BasicUser{
 			Name:      "Venkatesh Thalluri",
 			Username:  "venky333",
 			ID:        1,
@@ -143,7 +128,7 @@ func TestAwardEmojiService_ListIssueAwardEmoji(t *testing.T) {
 	require.Nil(t, aes)
 
 	aes, resp, err = client.AwardEmoji.ListIssueAwardEmoji(1, 80, nil, errorOption)
-	require.EqualError(t, err, "RequestOptionFunc returns an error")
+	require.ErrorIs(t, err, errRequestOptionFunc)
 	require.Nil(t, resp)
 	require.Nil(t, aes)
 
@@ -182,14 +167,7 @@ func TestAwardEmojiService_ListSnippetAwardEmoji(t *testing.T) {
 	want := []*AwardEmoji{{
 		ID:   4,
 		Name: "1234",
-		User: struct {
-			Name      string `json:"name"`
-			Username  string `json:"username"`
-			ID        int    `json:"id"`
-			State     string `json:"state"`
-			AvatarURL string `json:"avatar_url"`
-			WebURL    string `json:"web_url"`
-		}{
+		User: BasicUser{
 			Name:      "Venkatesh Thalluri",
 			Username:  "venky333",
 			ID:        1,
@@ -214,7 +192,7 @@ func TestAwardEmojiService_ListSnippetAwardEmoji(t *testing.T) {
 	require.Nil(t, aes)
 
 	aes, resp, err = client.AwardEmoji.ListSnippetAwardEmoji(1, 80, nil, errorOption)
-	require.EqualError(t, err, "RequestOptionFunc returns an error")
+	require.ErrorIs(t, err, errRequestOptionFunc)
 	require.Nil(t, resp)
 	require.Nil(t, aes)
 
@@ -251,14 +229,7 @@ func TestAwardEmojiService_GetMergeRequestAwardEmoji(t *testing.T) {
 	want := &AwardEmoji{
 		ID:   4,
 		Name: "1234",
-		User: struct {
-			Name      string `json:"name"`
-			Username  string `json:"username"`
-			ID        int    `json:"id"`
-			State     string `json:"state"`
-			AvatarURL string `json:"avatar_url"`
-			WebURL    string `json:"web_url"`
-		}{
+		User: BasicUser{
 			Name:      "Venkatesh Thalluri",
 			Username:  "venky333",
 			ID:        1,
@@ -283,7 +254,7 @@ func TestAwardEmojiService_GetMergeRequestAwardEmoji(t *testing.T) {
 	require.Nil(t, ae)
 
 	ae, resp, err = client.AwardEmoji.GetMergeRequestAwardEmoji(1, 80, 4, nil, errorOption)
-	require.EqualError(t, err, "RequestOptionFunc returns an error")
+	require.ErrorIs(t, err, errRequestOptionFunc)
 	require.Nil(t, resp)
 	require.Nil(t, ae)
 
@@ -320,14 +291,7 @@ func TestAwardEmojiService_GetIssueAwardEmoji(t *testing.T) {
 	want := &AwardEmoji{
 		ID:   4,
 		Name: "1234",
-		User: struct {
-			Name      string `json:"name"`
-			Username  string `json:"username"`
-			ID        int    `json:"id"`
-			State     string `json:"state"`
-			AvatarURL string `json:"avatar_url"`
-			WebURL    string `json:"web_url"`
-		}{
+		User: BasicUser{
 			Name:      "Venkatesh Thalluri",
 			Username:  "venky333",
 			ID:        1,
@@ -352,7 +316,7 @@ func TestAwardEmojiService_GetIssueAwardEmoji(t *testing.T) {
 	require.Nil(t, ae)
 
 	ae, resp, err = client.AwardEmoji.GetIssueAwardEmoji(1, 80, 4, nil, errorOption)
-	require.EqualError(t, err, "RequestOptionFunc returns an error")
+	require.ErrorIs(t, err, errRequestOptionFunc)
 	require.Nil(t, resp)
 	require.Nil(t, ae)
 
@@ -389,14 +353,7 @@ func TestAwardEmojiService_GetSnippetAwardEmoji(t *testing.T) {
 	want := &AwardEmoji{
 		ID:   4,
 		Name: "1234",
-		User: struct {
-			Name      string `json:"name"`
-			Username  string `json:"username"`
-			ID        int    `json:"id"`
-			State     string `json:"state"`
-			AvatarURL string `json:"avatar_url"`
-			WebURL    string `json:"web_url"`
-		}{
+		User: BasicUser{
 			Name:      "Venkatesh Thalluri",
 			Username:  "venky333",
 			ID:        1,
@@ -421,7 +378,7 @@ func TestAwardEmojiService_GetSnippetAwardEmoji(t *testing.T) {
 	require.Nil(t, ae)
 
 	ae, resp, err = client.AwardEmoji.GetSnippetAwardEmoji(1, 80, 4, nil, errorOption)
-	require.EqualError(t, err, "RequestOptionFunc returns an error")
+	require.ErrorIs(t, err, errRequestOptionFunc)
 	require.Nil(t, resp)
 	require.Nil(t, ae)
 
@@ -458,14 +415,7 @@ func TestAwardEmojiService_CreateMergeRequestAwardEmoji(t *testing.T) {
 	want := &AwardEmoji{
 		ID:   4,
 		Name: "1234",
-		User: struct {
-			Name      string `json:"name"`
-			Username  string `json:"username"`
-			ID        int    `json:"id"`
-			State     string `json:"state"`
-			AvatarURL string `json:"avatar_url"`
-			WebURL    string `json:"web_url"`
-		}{
+		User: BasicUser{
 			Name:      "Venkatesh Thalluri",
 			Username:  "venky333",
 			ID:        1,
@@ -490,7 +440,7 @@ func TestAwardEmojiService_CreateMergeRequestAwardEmoji(t *testing.T) {
 	require.Nil(t, ae)
 
 	ae, resp, err = client.AwardEmoji.CreateMergeRequestAwardEmoji(1, 80, nil, errorOption)
-	require.EqualError(t, err, "RequestOptionFunc returns an error")
+	require.ErrorIs(t, err, errRequestOptionFunc)
 	require.Nil(t, resp)
 	require.Nil(t, ae)
 
@@ -527,14 +477,7 @@ func TestAwardEmojiService_CreateIssueAwardEmoji(t *testing.T) {
 	want := &AwardEmoji{
 		ID:   4,
 		Name: "1234",
-		User: struct {
-			Name      string `json:"name"`
-			Username  string `json:"username"`
-			ID        int    `json:"id"`
-			State     string `json:"state"`
-			AvatarURL string `json:"avatar_url"`
-			WebURL    string `json:"web_url"`
-		}{
+		User: BasicUser{
 			Name:      "Venkatesh Thalluri",
 			Username:  "venky333",
 			ID:        1,
@@ -559,7 +502,7 @@ func TestAwardEmojiService_CreateIssueAwardEmoji(t *testing.T) {
 	require.Nil(t, ae)
 
 	ae, resp, err = client.AwardEmoji.CreateIssueAwardEmoji(1, 80, nil, errorOption)
-	require.EqualError(t, err, "RequestOptionFunc returns an error")
+	require.ErrorIs(t, err, errRequestOptionFunc)
 	require.Nil(t, resp)
 	require.Nil(t, ae)
 
@@ -596,14 +539,7 @@ func TestAwardEmojiService_CreateSnippetAwardEmoji(t *testing.T) {
 	want := &AwardEmoji{
 		ID:   4,
 		Name: "1234",
-		User: struct {
-			Name      string `json:"name"`
-			Username  string `json:"username"`
-			ID        int    `json:"id"`
-			State     string `json:"state"`
-			AvatarURL string `json:"avatar_url"`
-			WebURL    string `json:"web_url"`
-		}{
+		User: BasicUser{
 			Name:      "Venkatesh Thalluri",
 			Username:  "venky333",
 			ID:        1,
@@ -628,7 +564,7 @@ func TestAwardEmojiService_CreateSnippetAwardEmoji(t *testing.T) {
 	require.Nil(t, ae)
 
 	ae, resp, err = client.AwardEmoji.CreateSnippetAwardEmoji(1, 80, nil, errorOption)
-	require.EqualError(t, err, "RequestOptionFunc returns an error")
+	require.ErrorIs(t, err, errRequestOptionFunc)
 	require.Nil(t, resp)
 	require.Nil(t, ae)
 
@@ -655,7 +591,7 @@ func TestAwardEmojiService_DeleteMergeRequestAwardEmoji(t *testing.T) {
 	require.Nil(t, resp)
 
 	resp, err = client.AwardEmoji.DeleteMergeRequestAwardEmoji(1, 80, 1, nil, errorOption)
-	require.EqualError(t, err, "RequestOptionFunc returns an error")
+	require.ErrorIs(t, err, errRequestOptionFunc)
 	require.Nil(t, resp)
 
 	resp, err = client.AwardEmoji.DeleteMergeRequestAwardEmoji(3, 80, 1, nil)
@@ -680,7 +616,7 @@ func TestAwardEmojiService_DeleteIssueAwardEmoji(t *testing.T) {
 	require.Nil(t, resp)
 
 	resp, err = client.AwardEmoji.DeleteIssueAwardEmoji(1, 80, 1, nil, errorOption)
-	require.EqualError(t, err, "RequestOptionFunc returns an error")
+	require.ErrorIs(t, err, errRequestOptionFunc)
 	require.Nil(t, resp)
 
 	resp, err = client.AwardEmoji.DeleteIssueAwardEmoji(3, 80, 1, nil)
@@ -705,7 +641,7 @@ func TestAwardEmojiService_DeleteSnippetAwardEmoji(t *testing.T) {
 	require.Nil(t, resp)
 
 	resp, err = client.AwardEmoji.DeleteSnippetAwardEmoji(1, 80, 1, nil, errorOption)
-	require.EqualError(t, err, "RequestOptionFunc returns an error")
+	require.ErrorIs(t, err, errRequestOptionFunc)
 	require.Nil(t, resp)
 
 	resp, err = client.AwardEmoji.DeleteSnippetAwardEmoji(3, 80, 1, nil)
@@ -742,14 +678,7 @@ func TestAwardEmojiService_ListMergeRequestAwardEmojiOnNote(t *testing.T) {
 	want := []*AwardEmoji{{
 		ID:   4,
 		Name: "1234",
-		User: struct {
-			Name      string `json:"name"`
-			Username  string `json:"username"`
-			ID        int    `json:"id"`
-			State     string `json:"state"`
-			AvatarURL string `json:"avatar_url"`
-			WebURL    string `json:"web_url"`
-		}{
+		User: BasicUser{
 			Name:      "Venkatesh Thalluri",
 			Username:  "venky333",
 			ID:        1,
@@ -774,7 +703,7 @@ func TestAwardEmojiService_ListMergeRequestAwardEmojiOnNote(t *testing.T) {
 	require.Nil(t, aes)
 
 	aes, resp, err = client.AwardEmoji.ListMergeRequestAwardEmojiOnNote(1, 80, 1, nil, errorOption)
-	require.EqualError(t, err, "RequestOptionFunc returns an error")
+	require.ErrorIs(t, err, errRequestOptionFunc)
 	require.Nil(t, resp)
 	require.Nil(t, aes)
 
@@ -813,14 +742,7 @@ func TestAwardEmojiService_ListIssuesAwardEmojiOnNote(t *testing.T) {
 	want := []*AwardEmoji{{
 		ID:   4,
 		Name: "1234",
-		User: struct {
-			Name      string `json:"name"`
-			Username  string `json:"username"`
-			ID        int    `json:"id"`
-			State     string `json:"state"`
-			AvatarURL string `json:"avatar_url"`
-			WebURL    string `json:"web_url"`
-		}{
+		User: BasicUser{
 			Name:      "Venkatesh Thalluri",
 			Username:  "venky333",
 			ID:        1,
@@ -845,7 +767,7 @@ func TestAwardEmojiService_ListIssuesAwardEmojiOnNote(t *testing.T) {
 	require.Nil(t, aes)
 
 	aes, resp, err = client.AwardEmoji.ListIssuesAwardEmojiOnNote(1, 80, 1, nil, errorOption)
-	require.EqualError(t, err, "RequestOptionFunc returns an error")
+	require.ErrorIs(t, err, errRequestOptionFunc)
 	require.Nil(t, resp)
 	require.Nil(t, aes)
 
@@ -884,14 +806,7 @@ func TestAwardEmojiService_ListSnippetAwardEmojiOnNote(t *testing.T) {
 	want := []*AwardEmoji{{
 		ID:   4,
 		Name: "1234",
-		User: struct {
-			Name      string `json:"name"`
-			Username  string `json:"username"`
-			ID        int    `json:"id"`
-			State     string `json:"state"`
-			AvatarURL string `json:"avatar_url"`
-			WebURL    string `json:"web_url"`
-		}{
+		User: BasicUser{
 			Name:      "Venkatesh Thalluri",
 			Username:  "venky333",
 			ID:        1,
@@ -916,7 +831,7 @@ func TestAwardEmojiService_ListSnippetAwardEmojiOnNote(t *testing.T) {
 	require.Nil(t, aes)
 
 	aes, resp, err = client.AwardEmoji.ListSnippetAwardEmojiOnNote(1, 80, 1, nil, errorOption)
-	require.EqualError(t, err, "RequestOptionFunc returns an error")
+	require.ErrorIs(t, err, errRequestOptionFunc)
 	require.Nil(t, resp)
 	require.Nil(t, aes)
 
@@ -953,14 +868,7 @@ func TestAwardEmojiService_GetMergeRequestAwardEmojiOnNote(t *testing.T) {
 	want := &AwardEmoji{
 		ID:   4,
 		Name: "1234",
-		User: struct {
-			Name      string `json:"name"`
-			Username  string `json:"username"`
-			ID        int    `json:"id"`
-			State     string `json:"state"`
-			AvatarURL string `json:"avatar_url"`
-			WebURL    string `json:"web_url"`
-		}{
+		User: BasicUser{
 			Name:      "Venkatesh Thalluri",
 			Username:  "venky333",
 			ID:        1,
@@ -985,7 +893,7 @@ func TestAwardEmojiService_GetMergeRequestAwardEmojiOnNote(t *testing.T) {
 	require.Nil(t, ae)
 
 	ae, resp, err = client.AwardEmoji.GetMergeRequestAwardEmojiOnNote(1, 80, 1, 4, nil, errorOption)
-	require.EqualError(t, err, "RequestOptionFunc returns an error")
+	require.ErrorIs(t, err, errRequestOptionFunc)
 	require.Nil(t, resp)
 	require.Nil(t, ae)
 
@@ -1022,14 +930,7 @@ func TestAwardEmojiService_GetIssuesAwardEmojiOnNote(t *testing.T) {
 	want := &AwardEmoji{
 		ID:   4,
 		Name: "1234",
-		User: struct {
-			Name      string `json:"name"`
-			Username  string `json:"username"`
-			ID        int    `json:"id"`
-			State     string `json:"state"`
-			AvatarURL string `json:"avatar_url"`
-			WebURL    string `json:"web_url"`
-		}{
+		User: BasicUser{
 			Name:      "Venkatesh Thalluri",
 			Username:  "venky333",
 			ID:        1,
@@ -1054,7 +955,7 @@ func TestAwardEmojiService_GetIssuesAwardEmojiOnNote(t *testing.T) {
 	require.Nil(t, ae)
 
 	ae, resp, err = client.AwardEmoji.GetIssuesAwardEmojiOnNote(1, 80, 1, 4, nil, errorOption)
-	require.EqualError(t, err, "RequestOptionFunc returns an error")
+	require.ErrorIs(t, err, errRequestOptionFunc)
 	require.Nil(t, resp)
 	require.Nil(t, ae)
 
@@ -1091,14 +992,7 @@ func TestAwardEmojiService_GetSnippetAwardEmojiOnNote(t *testing.T) {
 	want := &AwardEmoji{
 		ID:   4,
 		Name: "1234",
-		User: struct {
-			Name      string `json:"name"`
-			Username  string `json:"username"`
-			ID        int    `json:"id"`
-			State     string `json:"state"`
-			AvatarURL string `json:"avatar_url"`
-			WebURL    string `json:"web_url"`
-		}{
+		User: BasicUser{
 			Name:      "Venkatesh Thalluri",
 			Username:  "venky333",
 			ID:        1,
@@ -1123,7 +1017,7 @@ func TestAwardEmojiService_GetSnippetAwardEmojiOnNote(t *testing.T) {
 	require.Nil(t, ae)
 
 	ae, resp, err = client.AwardEmoji.GetSnippetAwardEmojiOnNote(1, 80, 1, 4, nil, errorOption)
-	require.EqualError(t, err, "RequestOptionFunc returns an error")
+	require.ErrorIs(t, err, errRequestOptionFunc)
 	require.Nil(t, resp)
 	require.Nil(t, ae)
 
@@ -1160,14 +1054,7 @@ func TestAwardEmojiService_CCreateMergeRequestAwardEmojiOnNote(t *testing.T) {
 	want := &AwardEmoji{
 		ID:   4,
 		Name: "1234",
-		User: struct {
-			Name      string `json:"name"`
-			Username  string `json:"username"`
-			ID        int    `json:"id"`
-			State     string `json:"state"`
-			AvatarURL string `json:"avatar_url"`
-			WebURL    string `json:"web_url"`
-		}{
+		User: BasicUser{
 			Name:      "Venkatesh Thalluri",
 			Username:  "venky333",
 			ID:        1,
@@ -1192,7 +1079,7 @@ func TestAwardEmojiService_CCreateMergeRequestAwardEmojiOnNote(t *testing.T) {
 	require.Nil(t, ae)
 
 	ae, resp, err = client.AwardEmoji.CreateMergeRequestAwardEmojiOnNote(1, 80, 1, nil, errorOption)
-	require.EqualError(t, err, "RequestOptionFunc returns an error")
+	require.ErrorIs(t, err, errRequestOptionFunc)
 	require.Nil(t, resp)
 	require.Nil(t, ae)
 
@@ -1229,14 +1116,7 @@ func TestAwardEmojiService_CreateIssuesAwardEmojiOnNote(t *testing.T) {
 	want := &AwardEmoji{
 		ID:   4,
 		Name: "1234",
-		User: struct {
-			Name      string `json:"name"`
-			Username  string `json:"username"`
-			ID        int    `json:"id"`
-			State     string `json:"state"`
-			AvatarURL string `json:"avatar_url"`
-			WebURL    string `json:"web_url"`
-		}{
+		User: BasicUser{
 			Name:      "Venkatesh Thalluri",
 			Username:  "venky333",
 			ID:        1,
@@ -1261,7 +1141,7 @@ func TestAwardEmojiService_CreateIssuesAwardEmojiOnNote(t *testing.T) {
 	require.Nil(t, ae)
 
 	ae, resp, err = client.AwardEmoji.CreateIssuesAwardEmojiOnNote(1, 80, 1, nil, errorOption)
-	require.EqualError(t, err, "RequestOptionFunc returns an error")
+	require.ErrorIs(t, err, errRequestOptionFunc)
 	require.Nil(t, resp)
 	require.Nil(t, ae)
 
@@ -1298,14 +1178,7 @@ func TestAwardEmojiService_CreateSnippetAwardEmojiOnNote(t *testing.T) {
 	want := &AwardEmoji{
 		ID:   4,
 		Name: "1234",
-		User: struct {
-			Name      string `json:"name"`
-			Username  string `json:"username"`
-			ID        int    `json:"id"`
-			State     string `json:"state"`
-			AvatarURL string `json:"avatar_url"`
-			WebURL    string `json:"web_url"`
-		}{
+		User: BasicUser{
 			Name:      "Venkatesh Thalluri",
 			Username:  "venky333",
 			ID:        1,
@@ -1330,7 +1203,7 @@ func TestAwardEmojiService_CreateSnippetAwardEmojiOnNote(t *testing.T) {
 	require.Nil(t, ae)
 
 	ae, resp, err = client.AwardEmoji.CreateSnippetAwardEmojiOnNote(1, 80, 1, nil, errorOption)
-	require.EqualError(t, err, "RequestOptionFunc returns an error")
+	require.ErrorIs(t, err, errRequestOptionFunc)
 	require.Nil(t, resp)
 	require.Nil(t, ae)
 
@@ -1357,7 +1230,7 @@ func TestAwardEmojiService_DeleteMergeRequestAwardEmojiOnNote(t *testing.T) {
 	require.Nil(t, resp)
 
 	resp, err = client.AwardEmoji.DeleteMergeRequestAwardEmojiOnNote(1, 80, 1, 1, nil, errorOption)
-	require.EqualError(t, err, "RequestOptionFunc returns an error")
+	require.ErrorIs(t, err, errRequestOptionFunc)
 	require.Nil(t, resp)
 
 	resp, err = client.AwardEmoji.DeleteMergeRequestAwardEmojiOnNote(3, 80, 1, 1, nil)
@@ -1382,7 +1255,7 @@ func TestAwardEmojiService_DeleteIssuesAwardEmojiOnNote(t *testing.T) {
 	require.Nil(t, resp)
 
 	resp, err = client.AwardEmoji.DeleteIssuesAwardEmojiOnNote(1, 80, 1, 1, nil, errorOption)
-	require.EqualError(t, err, "RequestOptionFunc returns an error")
+	require.ErrorIs(t, err, errRequestOptionFunc)
 	require.Nil(t, resp)
 
 	resp, err = client.AwardEmoji.DeleteIssuesAwardEmojiOnNote(3, 80, 1, 1, nil)
@@ -1407,7 +1280,7 @@ func TestAwardEmojiService_DeleteSnippetAwardEmojiOnNote(t *testing.T) {
 	require.Nil(t, resp)
 
 	resp, err = client.AwardEmoji.DeleteSnippetAwardEmojiOnNote(1, 80, 1, 1, nil, errorOption)
-	require.EqualError(t, err, "RequestOptionFunc returns an error")
+	require.ErrorIs(t, err, errRequestOptionFunc)
 	require.Nil(t, resp)
 
 	resp, err = client.AwardEmoji.DeleteSnippetAwardEmojiOnNote(3, 80, 1, 1, nil)
@@ -1429,15 +1302,17 @@ func TestAwardEmojiService_Timeout(t *testing.T) {
 	defer cancel()
 
 	opt := &ListAwardEmojiOptions{
-		Page:    1,
-		PerPage: 20,
+		ListOptions: ListOptions{
+			Page:    1,
+			PerPage: 20,
+		},
 	}
 
 	aes, resp, err := client.AwardEmoji.ListMergeRequestAwardEmoji(1, 80, opt, WithContext(ctx))
 	require.Error(t, err)
 	require.Nil(t, aes)
 	require.Nil(t, resp)
-	require.True(t, errors.Is(err, context.DeadlineExceeded))
+	require.ErrorIs(t, err, context.DeadlineExceeded)
 }
 
 func TestAwardEmojiService_EdgeCases(t *testing.T) {
@@ -1527,7 +1402,7 @@ func TestAwardEmojiService_EdgeCases(t *testing.T) {
 				require.NoError(t, err)
 				require.NotNil(t, resp)
 				require.Len(t, aes, 1)
-				require.Equal(t, 0, aes[0].AwardableID)
+				require.Equal(t, int64(0), aes[0].AwardableID)
 				require.Empty(t, aes[0].AwardableType)
 			},
 		},
@@ -1609,6 +1484,8 @@ func TestAwardEmojiService_EdgeCases(t *testing.T) {
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
+			t.Parallel()
+
 			mux, client := setup(t)
 			mux.HandleFunc("/api/v4/projects/1/merge_requests/80/award_emoji", tt.handler)
 			aes, resp, err := client.AwardEmoji.ListMergeRequestAwardEmoji(1, 80, nil)
@@ -1617,6 +1494,8 @@ func TestAwardEmojiService_EdgeCases(t *testing.T) {
 	}
 
 	t.Run("invalid project ID format", func(t *testing.T) {
+		t.Parallel()
+
 		_, client := setup(t)
 		aes, resp, err := client.AwardEmoji.ListMergeRequestAwardEmoji("invalid-project-id", 80, nil)
 		require.Error(t, err)
@@ -1626,6 +1505,8 @@ func TestAwardEmojiService_EdgeCases(t *testing.T) {
 	})
 
 	t.Run("negative merge request IID", func(t *testing.T) {
+		t.Parallel()
+
 		_, client := setup(t)
 		aes, resp, err := client.AwardEmoji.ListMergeRequestAwardEmoji(1, -80, nil)
 		require.Error(t, err)
@@ -1635,6 +1516,8 @@ func TestAwardEmojiService_EdgeCases(t *testing.T) {
 	})
 
 	t.Run("zero merge request IID", func(t *testing.T) {
+		t.Parallel()
+
 		_, client := setup(t)
 		aes, resp, err := client.AwardEmoji.ListMergeRequestAwardEmoji(1, 0, nil)
 		require.Error(t, err)
