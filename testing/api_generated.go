@@ -2,6 +2,7 @@
 package testing
 
 //go:generate go run go.uber.org/mock/mockgen@v0.5.2 -typed -destination=access_requests_mock.go -package=testing gitlab.com/gitlab-org/api/client-go AccessRequestsServiceInterface
+//go:generate go run go.uber.org/mock/mockgen@v0.5.2 -typed -destination=admin_compliance_policy_settings_mock.go -package=testing gitlab.com/gitlab-org/api/client-go AdminCompliancePolicySettingsServiceInterface
 //go:generate go run go.uber.org/mock/mockgen@v0.5.2 -typed -destination=alert_management_mock.go -package=testing gitlab.com/gitlab-org/api/client-go AlertManagementServiceInterface
 //go:generate go run go.uber.org/mock/mockgen@v0.5.2 -typed -destination=appearance_mock.go -package=testing gitlab.com/gitlab-org/api/client-go AppearanceServiceInterface
 //go:generate go run go.uber.org/mock/mockgen@v0.5.2 -typed -destination=application_statistics_mock.go -package=testing gitlab.com/gitlab-org/api/client-go ApplicationStatisticsServiceInterface

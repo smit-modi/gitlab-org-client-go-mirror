@@ -1,0 +1,101 @@
+//
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//     http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+//
+
+package gitlab
+
+import (
+	"net/http"
+)
+
+type (
+	AdminCompliancePolicySettingsServiceInterface interface {
+		GetCompliancePolicySettings(options ...RequestOptionFunc) (*AdminCompliancePolicySettings, *Response, error)
+		UpdateCompliancePolicySettings(opt *UpdateAdminCompliancePolicySettingsOptions, options ...RequestOptionFunc) (*AdminCompliancePolicySettings, *Response, error)
+	}
+
+	// AdminCompliancePolicySettingsService handles communication with the
+	// admin compliance policy settings related methods of the GitLab API.
+	//
+	// GitLab API docs:
+	// https://docs.gitlab.com/api/admin_compliance_policy_settings.html
+	AdminCompliancePolicySettingsService struct {
+		client *Client
+	}
+)
+
+var _ AdminCompliancePolicySettingsServiceInterface = (*AdminCompliancePolicySettingsService)(nil)
+
+// AdminCompliancePolicySettings represents the GitLab admin compliance policy settings.
+//
+// GitLab API docs:
+// https://docs.gitlab.com/api/admin_compliance_policy_settings.html
+type AdminCompliancePolicySettings struct {
+	CSPNamespaceID *int `json:"csp_namespace_id"`
+}
+
+func (s AdminCompliancePolicySettings) String() string {
+	return Stringify(s)
+}
+
+// GetCompliancePolicySettings gets the current security policy settings for the GitLab instance.
+//
+// GitLab API docs:
+// https://docs.gitlab.com/api/admin_compliance_policy_settings.html#get-security-policy-settings
+func (s *AdminCompliancePolicySettingsService) GetCompliancePolicySettings(options ...RequestOptionFunc) (*AdminCompliancePolicySettings, *Response, error) {
+	u := "admin/security/compliance_policy_settings"
+
+	req, err := s.client.NewRequest(http.MethodGet, u, nil, options)
+	if err != nil {
+		return nil, nil, err
+	}
+
+	settings := new(AdminCompliancePolicySettings)
+	resp, err := s.client.Do(req, settings)
+	if err != nil {
+		return nil, resp, err
+	}
+
+	return settings, resp, nil
+}
+
+// UpdateAdminCompliancePolicySettingsOptions represents the available
+// UpdateCompliancePolicySettings() options.
+//
+// GitLab API docs:
+// https://docs.gitlab.com/api/admin_compliance_policy_settings.html#update-security-policy-settings
+type UpdateAdminCompliancePolicySettingsOptions struct {
+	CSPNamespaceID *int `url:"csp_namespace_id,omitempty" json:"csp_namespace_id,omitempty"`
+}
+
+// UpdateCompliancePolicySettings updates the security policy settings for the GitLab instance.
+//
+// GitLab API docs:
+// https://docs.gitlab.com/api/admin_compliance_policy_settings.html#update-security-policy-settings
+func (s *AdminCompliancePolicySettingsService) UpdateCompliancePolicySettings(opt *UpdateAdminCompliancePolicySettingsOptions, options ...RequestOptionFunc) (*AdminCompliancePolicySettings, *Response, error) {
+	u := "admin/security/compliance_policy_settings"
+
+	req, err := s.client.NewRequest(http.MethodPut, u, opt, options)
+	if err != nil {
+		return nil, nil, err
+	}
+
+	settings := new(AdminCompliancePolicySettings)
+	resp, err := s.client.Do(req, settings)
+	if err != nil {
+		return nil, resp, err
+	}
+
+	return settings, resp, nil
+}
