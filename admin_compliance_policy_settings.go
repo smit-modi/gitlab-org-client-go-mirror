@@ -58,25 +58,12 @@ func (s AdminCompliancePolicySettings) String() string {
 	return Stringify(s)
 }
 
-// GetCompliancePolicySettings gets the current security policy settings for the GitLab instance.
-//
-// GitLab API docs:
-// https://docs.gitlab.com/api/compliance_policy_settings/#get-security-policy-settings
 func (s *AdminCompliancePolicySettingsService) GetCompliancePolicySettings(options ...RequestOptionFunc) (*AdminCompliancePolicySettings, *Response, error) {
-	u := "admin/security/compliance_policy_settings"
-
-	req, err := s.client.NewRequest(http.MethodGet, u, nil, options)
-	if err != nil {
-		return nil, nil, err
-	}
-
-	settings := new(AdminCompliancePolicySettings)
-	resp, err := s.client.Do(req, settings)
-	if err != nil {
-		return nil, resp, err
-	}
-
-	return settings, resp, nil
+	return do[*AdminCompliancePolicySettings](s.client,
+		withMethod(http.MethodGet),
+		withPath("admin/security/compliance_policy_settings"),
+		withRequestOpts(options...),
+	)
 }
 
 // UpdateAdminCompliancePolicySettingsOptions represents the available
@@ -85,26 +72,14 @@ func (s *AdminCompliancePolicySettingsService) GetCompliancePolicySettings(optio
 // GitLab API docs:
 // https://docs.gitlab.com/api/compliance_policy_settings/#update-security-policy-settings
 type UpdateAdminCompliancePolicySettingsOptions struct {
-	CSPNamespaceID *int64 `json:"csp_namespace_id,omitempty"`
+	CSPNamespaceID *int64 `url:"csp_namespace_id,omitempty" json:"csp_namespace_id,omitempty"`
 }
 
-// UpdateCompliancePolicySettings updates the security policy settings for the GitLab instance.
-//
-// GitLab API docs:
-// https://docs.gitlab.com/api/compliance_policy_settings/#update-security-policy-settings
 func (s *AdminCompliancePolicySettingsService) UpdateCompliancePolicySettings(opt *UpdateAdminCompliancePolicySettingsOptions, options ...RequestOptionFunc) (*AdminCompliancePolicySettings, *Response, error) {
-	u := "admin/security/compliance_policy_settings"
-
-	req, err := s.client.NewRequest(http.MethodPut, u, opt, options)
-	if err != nil {
-		return nil, nil, err
-	}
-
-	settings := new(AdminCompliancePolicySettings)
-	resp, err := s.client.Do(req, settings)
-	if err != nil {
-		return nil, resp, err
-	}
-
-	return settings, resp, nil
+	return do[*AdminCompliancePolicySettings](s.client,
+		withMethod(http.MethodPut),
+		withPath("admin/security/compliance_policy_settings"),
+		withAPIOpts(opt),
+		withRequestOpts(options...),
+	)
 }
