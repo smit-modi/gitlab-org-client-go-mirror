@@ -21,7 +21,7 @@ func TestAdminCompliancePolicySettingsService_GetCompliancePolicySettings(t *tes
 		`)
 	})
 
-	cspNamespaceID := 42
+	cspNamespaceID := int64(42)
 	want := &AdminCompliancePolicySettings{
 		CSPNamespaceID: &cspNamespaceID,
 	}
@@ -88,7 +88,7 @@ func TestAdminCompliancePolicySettingsService_UpdateCompliancePolicySettings(t *
 		`)
 	})
 
-	cspNamespaceID := 42
+	cspNamespaceID := int64(42)
 	want := &AdminCompliancePolicySettings{
 		CSPNamespaceID: &cspNamespaceID,
 	}
@@ -144,7 +144,7 @@ func TestAdminCompliancePolicySettingsService_UpdateCompliancePolicySettings_Sta
 		w.WriteHeader(http.StatusInternalServerError)
 	})
 
-	cspNamespaceID := 42
+	cspNamespaceID := int64(42)
 	opt := &UpdateAdminCompliancePolicySettingsOptions{
 		CSPNamespaceID: &cspNamespaceID,
 	}
