@@ -28,8 +28,8 @@ type (
 	// AdminCompliancePolicySettingsService handles communication with the
 	// admin compliance policy settings related methods of the GitLab API.
 	//
-	// GitLab API docs:
-	// https://docs.gitlab.com/api/admin_compliance_policy_settings.html
+	// GitLab docs:
+	// https://docs.gitlab.com/security/compliance_security_policy_management/
 	AdminCompliancePolicySettingsService struct {
 		client *Client
 	}
@@ -39,8 +39,8 @@ var _ AdminCompliancePolicySettingsServiceInterface = (*AdminCompliancePolicySet
 
 // AdminCompliancePolicySettings represents the GitLab admin compliance policy settings.
 //
-// GitLab API docs:
-// https://docs.gitlab.com/api/admin_compliance_policy_settings.html
+// GitLab docs:
+// https://docs.gitlab.com/security/compliance_security_policy_management/
 type AdminCompliancePolicySettings struct {
 	CSPNamespaceID *int `json:"csp_namespace_id"`
 }
@@ -51,8 +51,8 @@ func (s AdminCompliancePolicySettings) String() string {
 
 // GetCompliancePolicySettings gets the current security policy settings for the GitLab instance.
 //
-// GitLab API docs:
-// https://docs.gitlab.com/api/admin_compliance_policy_settings.html#get-security-policy-settings
+// GitLab docs:
+// https://docs.gitlab.com/security/compliance_security_policy_management/
 func (s *AdminCompliancePolicySettingsService) GetCompliancePolicySettings(options ...RequestOptionFunc) (*AdminCompliancePolicySettings, *Response, error) {
 	u := "admin/security/compliance_policy_settings"
 
@@ -73,16 +73,16 @@ func (s *AdminCompliancePolicySettingsService) GetCompliancePolicySettings(optio
 // UpdateAdminCompliancePolicySettingsOptions represents the available
 // UpdateCompliancePolicySettings() options.
 //
-// GitLab API docs:
-// https://docs.gitlab.com/api/admin_compliance_policy_settings.html#update-security-policy-settings
+// GitLab docs:
+// https://docs.gitlab.com/security/compliance_security_policy_management/
 type UpdateAdminCompliancePolicySettingsOptions struct {
 	CSPNamespaceID *int `url:"csp_namespace_id,omitempty" json:"csp_namespace_id,omitempty"`
 }
 
 // UpdateCompliancePolicySettings updates the security policy settings for the GitLab instance.
 //
-// GitLab API docs:
-// https://docs.gitlab.com/api/admin_compliance_policy_settings.html#update-security-policy-settings
+// GitLab docs:
+// https://docs.gitlab.com/security/compliance_security_policy_management/
 func (s *AdminCompliancePolicySettingsService) UpdateCompliancePolicySettings(opt *UpdateAdminCompliancePolicySettingsOptions, options ...RequestOptionFunc) (*AdminCompliancePolicySettings, *Response, error) {
 	u := "admin/security/compliance_policy_settings"
 
