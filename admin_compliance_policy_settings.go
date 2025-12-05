@@ -21,7 +21,16 @@ import (
 
 type (
 	AdminCompliancePolicySettingsServiceInterface interface {
+		// GetCompliancePolicySettings gets the current security policy settings for the GitLab instance.
+		//
+		// GitLab API docs:
+		// https://docs.gitlab.com/api/compliance_policy_settings/#get-security-policy-settings
 		GetCompliancePolicySettings(options ...RequestOptionFunc) (*AdminCompliancePolicySettings, *Response, error)
+
+		// UpdateCompliancePolicySettings updates the security policy settings for the GitLab instance.
+		//
+		// GitLab API docs:
+		// https://docs.gitlab.com/api/compliance_policy_settings/#update-security-policy-settings
 		UpdateCompliancePolicySettings(opt *UpdateAdminCompliancePolicySettingsOptions, options ...RequestOptionFunc) (*AdminCompliancePolicySettings, *Response, error)
 	}
 
