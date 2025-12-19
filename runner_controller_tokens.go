@@ -12,10 +12,10 @@ import (
 // GitLab API docs: Documentation not yet available, see
 // https://gitlab.com/gitlab-org/gitlab/-/issues/581275
 type RunnerControllerTokensServiceInterface interface {
-	ListRunnerControllerTokens(rid any, opt *ListRunnerControllerTokensOptions, options ...RequestOptionFunc) ([]*RunnerControllerToken, *Response, error)
-	GetRunnerControllerToken(rid any, tokenID int64, options ...RequestOptionFunc) (*RunnerControllerToken, *Response, error)
-	CreateRunnerControllerToken(rid any, opt *CreateRunnerControllerTokenOptions, options ...RequestOptionFunc) (*RunnerControllerToken, *Response, error)
-	RevokeRunnerControllerToken(rid any, tokenID int64, options ...RequestOptionFunc) (*Response, error)
+	ListRunnerControllerTokens(rid int64, opt *ListRunnerControllerTokensOptions, options ...RequestOptionFunc) ([]*RunnerControllerToken, *Response, error)
+	GetRunnerControllerToken(rid int64, tokenID int64, options ...RequestOptionFunc) (*RunnerControllerToken, *Response, error)
+	CreateRunnerControllerToken(rid int64, opt *CreateRunnerControllerTokenOptions, options ...RequestOptionFunc) (*RunnerControllerToken, *Response, error)
+	RevokeRunnerControllerToken(rid int64, tokenID int64, options ...RequestOptionFunc) (*Response, error)
 }
 
 // RunnerControllerTokensService handles communication with the runner
@@ -36,6 +36,7 @@ type RunnerControllerToken struct {
 	Description string     `json:"description"`
 	Token       string     `json:"token,omitempty"`
 	CreatedAt   *time.Time `json:"created_at"`
+	UpdatedAt   *time.Time `json:"updated_at"`
 }
 
 // ListRunnerControllerTokensOptions represents the available
@@ -52,9 +53,9 @@ type ListRunnerControllerTokensOptions struct {
 //
 // GitLab API docs: Documentation not yet available, see
 // https://gitlab.com/gitlab-org/gitlab/-/issues/581275
-func (s *RunnerControllerTokensService) ListRunnerControllerTokens(rid any, opt *ListRunnerControllerTokensOptions, options ...RequestOptionFunc) ([]*RunnerControllerToken, *Response, error) {
+func (s *RunnerControllerTokensService) ListRunnerControllerTokens(rid int64, opt *ListRunnerControllerTokensOptions, options ...RequestOptionFunc) ([]*RunnerControllerToken, *Response, error) {
 	return do[[]*RunnerControllerToken](s.client,
-		withPath("runner_controllers/%s/tokens", RunnerControllerID{rid}),
+		withPath("runner_controllers/%d/tokens", rid),
 		withAPIOpts(opt),
 		withRequestOpts(options...),
 	)
@@ -65,9 +66,9 @@ func (s *RunnerControllerTokensService) ListRunnerControllerTokens(rid any, opt 
 //
 // GitLab API docs: Documentation not yet available, see
 // https://gitlab.com/gitlab-org/gitlab/-/issues/581275
-func (s *RunnerControllerTokensService) GetRunnerControllerToken(rid any, tokenID int64, options ...RequestOptionFunc) (*RunnerControllerToken, *Response, error) {
+func (s *RunnerControllerTokensService) GetRunnerControllerToken(rid int64, tokenID int64, options ...RequestOptionFunc) (*RunnerControllerToken, *Response, error) {
 	return do[*RunnerControllerToken](s.client,
-		withPath("runner_controllers/%s/tokens/%d", RunnerControllerID{rid}, tokenID),
+		withPath("runner_controllers/%d/tokens/%d", rid, tokenID),
 		withRequestOpts(options...),
 	)
 }
@@ -86,10 +87,10 @@ type CreateRunnerControllerTokenOptions struct {
 //
 // GitLab API docs: Documentation not yet available, see
 // https://gitlab.com/gitlab-org/gitlab/-/issues/581275
-func (s *RunnerControllerTokensService) CreateRunnerControllerToken(rid any, opt *CreateRunnerControllerTokenOptions, options ...RequestOptionFunc) (*RunnerControllerToken, *Response, error) {
+func (s *RunnerControllerTokensService) CreateRunnerControllerToken(rid int64, opt *CreateRunnerControllerTokenOptions, options ...RequestOptionFunc) (*RunnerControllerToken, *Response, error) {
 	return do[*RunnerControllerToken](s.client,
 		withMethod(http.MethodPost),
-		withPath("runner_controllers/%s/tokens", RunnerControllerID{rid}),
+		withPath("runner_controllers/%d/tokens", rid),
 		withAPIOpts(opt),
 		withRequestOpts(options...),
 	)
@@ -100,10 +101,10 @@ func (s *RunnerControllerTokensService) CreateRunnerControllerToken(rid any, opt
 //
 // GitLab API docs: Documentation not yet available, see
 // https://gitlab.com/gitlab-org/gitlab/-/issues/581275
-func (s *RunnerControllerTokensService) RevokeRunnerControllerToken(rid any, tokenID int64, options ...RequestOptionFunc) (*Response, error) {
+func (s *RunnerControllerTokensService) RevokeRunnerControllerToken(rid int64, tokenID int64, options ...RequestOptionFunc) (*Response, error) {
 	_, resp, err := do[none](s.client,
 		withMethod(http.MethodDelete),
-		withPath("runner_controllers/%s/tokens/%d", RunnerControllerID{rid}, tokenID),
+		withPath("runner_controllers/%d/tokens/%d", rid, tokenID),
 		withRequestOpts(options...),
 	)
 	return resp, err

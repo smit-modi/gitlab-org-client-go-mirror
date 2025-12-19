@@ -12,10 +12,10 @@ import (
 // https://gitlab.com/gitlab-org/gitlab/-/issues/581275
 type RunnerControllersServiceInterface interface {
 	ListRunnerControllers(opt *ListRunnerControllersOptions, options ...RequestOptionFunc) ([]*RunnerController, *Response, error)
-	GetRunnerController(rid any, options ...RequestOptionFunc) (*RunnerController, *Response, error)
+	GetRunnerController(rid int64, options ...RequestOptionFunc) (*RunnerController, *Response, error)
 	CreateRunnerController(opt *CreateRunnerControllerOptions, options ...RequestOptionFunc) (*RunnerController, *Response, error)
-	UpdateRunnerController(rid any, opt *UpdateRunnerControllerOptions, options ...RequestOptionFunc) (*RunnerController, *Response, error)
-	DeleteRunnerController(rid any, options ...RequestOptionFunc) (*Response, error)
+	UpdateRunnerController(rid int64, opt *UpdateRunnerControllerOptions, options ...RequestOptionFunc) (*RunnerController, *Response, error)
+	DeleteRunnerController(rid int64, options ...RequestOptionFunc) (*Response, error)
 }
 
 // RunnerControllersService handles communication with the runner controller
@@ -65,9 +65,9 @@ func (s *RunnerControllersService) ListRunnerControllers(opt *ListRunnerControll
 //
 // GitLab API docs: Documentation not yet available, see
 // https://gitlab.com/gitlab-org/gitlab/-/issues/581275
-func (s *RunnerControllersService) GetRunnerController(rid any, options ...RequestOptionFunc) (*RunnerController, *Response, error) {
+func (s *RunnerControllersService) GetRunnerController(rid int64, options ...RequestOptionFunc) (*RunnerController, *Response, error) {
 	return do[*RunnerController](s.client,
-		withPath("runner_controllers/%s", RunnerControllerID{rid}),
+		withPath("runner_controllers/%d", rid),
 		withRequestOpts(options...),
 	)
 }
@@ -111,10 +111,10 @@ type UpdateRunnerControllerOptions struct {
 //
 // GitLab API docs: Documentation not yet available, see
 // https://gitlab.com/gitlab-org/gitlab/-/issues/581275
-func (s *RunnerControllersService) UpdateRunnerController(rid any, opt *UpdateRunnerControllerOptions, options ...RequestOptionFunc) (*RunnerController, *Response, error) {
+func (s *RunnerControllersService) UpdateRunnerController(rid int64, opt *UpdateRunnerControllerOptions, options ...RequestOptionFunc) (*RunnerController, *Response, error) {
 	return do[*RunnerController](s.client,
 		withMethod(http.MethodPut),
-		withPath("runner_controllers/%s", RunnerControllerID{rid}),
+		withPath("runner_controllers/%d", rid),
 		withAPIOpts(opt),
 		withRequestOpts(options...),
 	)
@@ -125,21 +125,11 @@ func (s *RunnerControllersService) UpdateRunnerController(rid any, opt *UpdateRu
 //
 // GitLab API docs: Documentation not yet available, see
 // https://gitlab.com/gitlab-org/gitlab/-/issues/581275
-func (s *RunnerControllersService) DeleteRunnerController(rid any, options ...RequestOptionFunc) (*Response, error) {
+func (s *RunnerControllersService) DeleteRunnerController(rid int64, options ...RequestOptionFunc) (*Response, error) {
 	_, resp, err := do[none](s.client,
 		withMethod(http.MethodDelete),
-		withPath("runner_controllers/%s", RunnerControllerID{rid}),
+		withPath("runner_controllers/%d", rid),
 		withRequestOpts(options...),
 	)
 	return resp, err
-}
-
-// RunnerControllerID represents a runner controller ID.
-type RunnerControllerID struct {
-	ID any
-}
-
-// PathEscape returns the path-escaped runner controller ID.
-func (r RunnerControllerID) PathEscape() (string, error) {
-	return parseID(r.ID)
 }
