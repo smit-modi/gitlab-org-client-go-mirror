@@ -12,10 +12,35 @@ type (
 	// GitLab API docs: Documentation not yet available, see
 	// https://gitlab.com/gitlab-org/gitlab/-/issues/581275
 	RunnerControllersServiceInterface interface {
+		// ListRunnerControllers gets a list of runner controllers. This is an
+		// admin-only endpoint.
+		//
+		// GitLab API docs: Documentation not yet available, see
+		// https://gitlab.com/gitlab-org/gitlab/-/issues/581275
 		ListRunnerControllers(opt *ListRunnerControllersOptions, options ...RequestOptionFunc) ([]*RunnerController, *Response, error)
+		// GetRunnerController gets a single runner controller. This is an admin-only
+		// endpoint.
+		//
+		// GitLab API docs: Documentation not yet available, see
+		// https://gitlab.com/gitlab-org/gitlab/-/issues/581275
 		GetRunnerController(rid int64, options ...RequestOptionFunc) (*RunnerController, *Response, error)
+		// CreateRunnerController creates a new runner controller. This is an
+		// admin-only endpoint.
+		//
+		// GitLab API docs: Documentation not yet available, see
+		// https://gitlab.com/gitlab-org/gitlab/-/issues/581275
 		CreateRunnerController(opt *CreateRunnerControllerOptions, options ...RequestOptionFunc) (*RunnerController, *Response, error)
+		// UpdateRunnerController updates a runner controller. This is an admin-only
+		// endpoint.
+		//
+		// GitLab API docs: Documentation not yet available, see
+		// https://gitlab.com/gitlab-org/gitlab/-/issues/581275
 		UpdateRunnerController(rid int64, opt *UpdateRunnerControllerOptions, options ...RequestOptionFunc) (*RunnerController, *Response, error)
+		// DeleteRunnerController deletes a runner controller. This is an admin-only
+		// endpoint.
+		//
+		// GitLab API docs: Documentation not yet available, see
+		// https://gitlab.com/gitlab-org/gitlab/-/issues/581275
 		DeleteRunnerController(rid int64, options ...RequestOptionFunc) (*Response, error)
 	}
 
@@ -49,11 +74,6 @@ type ListRunnerControllersOptions struct {
 	ListOptions
 }
 
-// ListRunnerControllers gets a list of runner controllers. This is an
-// admin-only endpoint.
-//
-// GitLab API docs: Documentation not yet available, see
-// https://gitlab.com/gitlab-org/gitlab/-/issues/581275
 func (s *RunnerControllersService) ListRunnerControllers(opt *ListRunnerControllersOptions, options ...RequestOptionFunc) ([]*RunnerController, *Response, error) {
 	return do[[]*RunnerController](s.client,
 		withPath("runner_controllers"),
@@ -62,11 +82,6 @@ func (s *RunnerControllersService) ListRunnerControllers(opt *ListRunnerControll
 	)
 }
 
-// GetRunnerController gets a single runner controller. This is an admin-only
-// endpoint.
-//
-// GitLab API docs: Documentation not yet available, see
-// https://gitlab.com/gitlab-org/gitlab/-/issues/581275
 func (s *RunnerControllersService) GetRunnerController(rid int64, options ...RequestOptionFunc) (*RunnerController, *Response, error) {
 	return do[*RunnerController](s.client,
 		withPath("runner_controllers/%d", rid),
@@ -84,11 +99,6 @@ type CreateRunnerControllerOptions struct {
 	Enabled     *bool   `url:"enabled,omitempty" json:"enabled,omitempty"`
 }
 
-// CreateRunnerController creates a new runner controller. This is an
-// admin-only endpoint.
-//
-// GitLab API docs: Documentation not yet available, see
-// https://gitlab.com/gitlab-org/gitlab/-/issues/581275
 func (s *RunnerControllersService) CreateRunnerController(opt *CreateRunnerControllerOptions, options ...RequestOptionFunc) (*RunnerController, *Response, error) {
 	return do[*RunnerController](s.client,
 		withMethod(http.MethodPost),
@@ -108,11 +118,6 @@ type UpdateRunnerControllerOptions struct {
 	Enabled     *bool   `url:"enabled,omitempty" json:"enabled,omitempty"`
 }
 
-// UpdateRunnerController updates a runner controller. This is an admin-only
-// endpoint.
-//
-// GitLab API docs: Documentation not yet available, see
-// https://gitlab.com/gitlab-org/gitlab/-/issues/581275
 func (s *RunnerControllersService) UpdateRunnerController(rid int64, opt *UpdateRunnerControllerOptions, options ...RequestOptionFunc) (*RunnerController, *Response, error) {
 	return do[*RunnerController](s.client,
 		withMethod(http.MethodPut),
@@ -122,11 +127,6 @@ func (s *RunnerControllersService) UpdateRunnerController(rid int64, opt *Update
 	)
 }
 
-// DeleteRunnerController deletes a runner controller. This is an admin-only
-// endpoint.
-//
-// GitLab API docs: Documentation not yet available, see
-// https://gitlab.com/gitlab-org/gitlab/-/issues/581275
 func (s *RunnerControllersService) DeleteRunnerController(rid int64, options ...RequestOptionFunc) (*Response, error) {
 	_, resp, err := do[none](s.client,
 		withMethod(http.MethodDelete),

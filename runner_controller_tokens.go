@@ -13,9 +13,29 @@ type (
 	// GitLab API docs: Documentation not yet available, see
 	// https://gitlab.com/gitlab-org/gitlab/-/issues/581275
 	RunnerControllerTokensServiceInterface interface {
+		// ListRunnerControllerTokens gets a list of runner controller tokens. This is
+		// an admin-only endpoint.
+		//
+		// GitLab API docs: Documentation not yet available, see
+		// https://gitlab.com/gitlab-org/gitlab/-/issues/581275
 		ListRunnerControllerTokens(rid int64, opt *ListRunnerControllerTokensOptions, options ...RequestOptionFunc) ([]*RunnerControllerToken, *Response, error)
+		// GetRunnerControllerToken gets a single runner controller token. This is an
+		// admin-only endpoint.
+		//
+		// GitLab API docs: Documentation not yet available, see
+		// https://gitlab.com/gitlab-org/gitlab/-/issues/581275
 		GetRunnerControllerToken(rid int64, tokenID int64, options ...RequestOptionFunc) (*RunnerControllerToken, *Response, error)
+		// CreateRunnerControllerToken creates a new runner controller token. This is
+		// an admin-only endpoint.
+		//
+		// GitLab API docs: Documentation not yet available, see
+		// https://gitlab.com/gitlab-org/gitlab/-/issues/581275
 		CreateRunnerControllerToken(rid int64, opt *CreateRunnerControllerTokenOptions, options ...RequestOptionFunc) (*RunnerControllerToken, *Response, error)
+		// RevokeRunnerControllerToken revokes a runner controller token. This is an
+		// admin-only endpoint.
+		//
+		// GitLab API docs: Documentation not yet available, see
+		// https://gitlab.com/gitlab-org/gitlab/-/issues/581275
 		RevokeRunnerControllerToken(rid int64, tokenID int64, options ...RequestOptionFunc) (*Response, error)
 	}
 
@@ -50,11 +70,6 @@ type ListRunnerControllerTokensOptions struct {
 	ListOptions
 }
 
-// ListRunnerControllerTokens gets a list of runner controller tokens. This is
-// an admin-only endpoint.
-//
-// GitLab API docs: Documentation not yet available, see
-// https://gitlab.com/gitlab-org/gitlab/-/issues/581275
 func (s *RunnerControllerTokensService) ListRunnerControllerTokens(rid int64, opt *ListRunnerControllerTokensOptions, options ...RequestOptionFunc) ([]*RunnerControllerToken, *Response, error) {
 	return do[[]*RunnerControllerToken](s.client,
 		withPath("runner_controllers/%d/tokens", rid),
@@ -63,11 +78,6 @@ func (s *RunnerControllerTokensService) ListRunnerControllerTokens(rid int64, op
 	)
 }
 
-// GetRunnerControllerToken gets a single runner controller token. This is an
-// admin-only endpoint.
-//
-// GitLab API docs: Documentation not yet available, see
-// https://gitlab.com/gitlab-org/gitlab/-/issues/581275
 func (s *RunnerControllerTokensService) GetRunnerControllerToken(rid int64, tokenID int64, options ...RequestOptionFunc) (*RunnerControllerToken, *Response, error) {
 	return do[*RunnerControllerToken](s.client,
 		withPath("runner_controllers/%d/tokens/%d", rid, tokenID),
@@ -84,11 +94,6 @@ type CreateRunnerControllerTokenOptions struct {
 	Description *string `url:"description,omitempty" json:"description,omitempty"`
 }
 
-// CreateRunnerControllerToken creates a new runner controller token. This is
-// an admin-only endpoint.
-//
-// GitLab API docs: Documentation not yet available, see
-// https://gitlab.com/gitlab-org/gitlab/-/issues/581275
 func (s *RunnerControllerTokensService) CreateRunnerControllerToken(rid int64, opt *CreateRunnerControllerTokenOptions, options ...RequestOptionFunc) (*RunnerControllerToken, *Response, error) {
 	return do[*RunnerControllerToken](s.client,
 		withMethod(http.MethodPost),
@@ -98,11 +103,6 @@ func (s *RunnerControllerTokensService) CreateRunnerControllerToken(rid int64, o
 	)
 }
 
-// RevokeRunnerControllerToken revokes a runner controller token. This is an
-// admin-only endpoint.
-//
-// GitLab API docs: Documentation not yet available, see
-// https://gitlab.com/gitlab-org/gitlab/-/issues/581275
 func (s *RunnerControllerTokensService) RevokeRunnerControllerToken(rid int64, tokenID int64, options ...RequestOptionFunc) (*Response, error) {
 	_, resp, err := do[none](s.client,
 		withMethod(http.MethodDelete),
