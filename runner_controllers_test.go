@@ -1,19 +1,3 @@
-//
-// Copyright 2021, Sander van Harmelen
-//
-// Licensed under the Apache License, Version 2.0 (the "License");
-// you may not use this file except in compliance with the License.
-// You may obtain a copy of the License at
-//
-//     http://www.apache.org/licenses/LICENSE-2.0
-//
-// Unless required by applicable law or agreed to in writing, software
-// distributed under the License is distributed on an "AS IS" BASIS,
-// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-// See the License for the specific language governing permissions and
-// limitations under the License.
-//
-
 package gitlab
 
 import (
@@ -21,6 +5,7 @@ import (
 	"net/http"
 	"reflect"
 	"testing"
+	"time"
 )
 
 func TestListRunnerControllers(t *testing.T) {
@@ -34,12 +19,16 @@ func TestListRunnerControllers(t *testing.T) {
 			{
 				"id": 1,
 				"description": "Controller 1",
-				"enabled": true
+				"enabled": true,
+				"created_at": "2020-02-14T00:00:00.000Z",
+				"updated_at": "2020-02-15T00:00:00.000Z"
 			},
 			{
 				"id": 2,
 				"description": "Controller 2",
-				"enabled": false
+				"enabled": false,
+				"created_at": "2020-03-14T00:00:00.000Z",
+				"updated_at": "2020-03-15T00:00:00.000Z"
 			}
 		]`)
 	})
@@ -52,16 +41,25 @@ func TestListRunnerControllers(t *testing.T) {
 		t.Fatalf("RunnerControllers.ListRunnerControllers returned error: %v", err)
 	}
 
+	createdAt1 := time.Date(2020, time.February, 14, 0, 0, 0, 0, time.UTC)
+	updatedAt1 := time.Date(2020, time.February, 15, 0, 0, 0, 0, time.UTC)
+	createdAt2 := time.Date(2020, time.March, 14, 0, 0, 0, 0, time.UTC)
+	updatedAt2 := time.Date(2020, time.March, 15, 0, 0, 0, 0, time.UTC)
+
 	want := []*RunnerController{
 		{
 			ID:          1,
 			Description: "Controller 1",
 			Enabled:     true,
+			CreatedAt:   &createdAt1,
+			UpdatedAt:   &updatedAt1,
 		},
 		{
 			ID:          2,
 			Description: "Controller 2",
 			Enabled:     false,
+			CreatedAt:   &createdAt2,
+			UpdatedAt:   &updatedAt2,
 		},
 	}
 
@@ -80,7 +78,9 @@ func TestGetRunnerController(t *testing.T) {
 		fmt.Fprint(w, `{
 			"id": 1,
 			"description": "Test Controller",
-			"enabled": true
+			"enabled": true,
+			"created_at": "2020-02-14T00:00:00.000Z",
+			"updated_at": "2020-02-15T00:00:00.000Z"
 		}`)
 	})
 
@@ -92,10 +92,15 @@ func TestGetRunnerController(t *testing.T) {
 		t.Fatalf("RunnerControllers.GetRunnerController returned error: %v", err)
 	}
 
+	createdAt := time.Date(2020, time.February, 14, 0, 0, 0, 0, time.UTC)
+	updatedAt := time.Date(2020, time.February, 15, 0, 0, 0, 0, time.UTC)
+
 	want := &RunnerController{
 		ID:          1,
 		Description: "Test Controller",
 		Enabled:     true,
+		CreatedAt:   &createdAt,
+		UpdatedAt:   &updatedAt,
 	}
 
 	if !reflect.DeepEqual(want, controller) {
@@ -103,40 +108,51 @@ func TestGetRunnerController(t *testing.T) {
 	}
 }
 
-func TestRegisterRunnerController(t *testing.T) {
+func TestCreateRunnerController(t *testing.T) {
 	t.Parallel()
 	mux, client := setup(t)
 
-	// GIVEN a mock server that registers a new runner controller
+	// GIVEN a mock server that creates a new runner controller
 	mux.HandleFunc("/api/v4/runner_controllers", func(w http.ResponseWriter, r *http.Request) {
 		testMethod(t, r, http.MethodPost)
+		testBodyJSON(t, r, map[string]any{
+			"description": "New Controller",
+			"enabled":     true,
+		})
 		fmt.Fprint(w, `{
 			"id": 3,
 			"description": "New Controller",
-			"enabled": true
+			"enabled": true,
+			"created_at": "2020-04-14T00:00:00.000Z",
+			"updated_at": "2020-04-14T00:00:00.000Z"
 		}`)
 	})
 
-	// WHEN registering a new runner controller
-	opt := &RegisterRunnerControllerOptions{
+	// WHEN creating a new runner controller
+	opt := &CreateRunnerControllerOptions{
 		Description: Ptr("New Controller"),
 		Enabled:     Ptr(true),
 	}
-	controller, _, err := client.RunnerControllers.RegisterRunnerController(opt)
+	controller, _, err := client.RunnerControllers.CreateRunnerController(opt)
 
 	// THEN no error should occur and the new controller should be returned
 	if err != nil {
-		t.Fatalf("RunnerControllers.RegisterRunnerController returned error: %v", err)
+		t.Fatalf("RunnerControllers.CreateRunnerController returned error: %v", err)
 	}
+
+	createdAt := time.Date(2020, time.April, 14, 0, 0, 0, 0, time.UTC)
+	updatedAt := time.Date(2020, time.April, 14, 0, 0, 0, 0, time.UTC)
 
 	want := &RunnerController{
 		ID:          3,
 		Description: "New Controller",
 		Enabled:     true,
+		CreatedAt:   &createdAt,
+		UpdatedAt:   &updatedAt,
 	}
 
 	if !reflect.DeepEqual(want, controller) {
-		t.Errorf("RunnerControllers.RegisterRunnerController returned %+v, want %+v", controller, want)
+		t.Errorf("RunnerControllers.CreateRunnerController returned %+v, want %+v", controller, want)
 	}
 }
 
@@ -147,10 +163,16 @@ func TestUpdateRunnerController(t *testing.T) {
 	// GIVEN a mock server that updates a runner controller
 	mux.HandleFunc("/api/v4/runner_controllers/1", func(w http.ResponseWriter, r *http.Request) {
 		testMethod(t, r, http.MethodPut)
+		testBodyJSON(t, r, map[string]any{
+			"description": "Updated Controller",
+			"enabled":     false,
+		})
 		fmt.Fprint(w, `{
 			"id": 1,
 			"description": "Updated Controller",
-			"enabled": false
+			"enabled": false,
+			"created_at": "2020-02-14T00:00:00.000Z",
+			"updated_at": "2020-05-15T00:00:00.000Z"
 		}`)
 	})
 
@@ -166,10 +188,15 @@ func TestUpdateRunnerController(t *testing.T) {
 		t.Fatalf("RunnerControllers.UpdateRunnerController returned error: %v", err)
 	}
 
+	createdAt := time.Date(2020, time.February, 14, 0, 0, 0, 0, time.UTC)
+	updatedAt := time.Date(2020, time.May, 15, 0, 0, 0, 0, time.UTC)
+
 	want := &RunnerController{
 		ID:          1,
 		Description: "Updated Controller",
 		Enabled:     false,
+		CreatedAt:   &createdAt,
+		UpdatedAt:   &updatedAt,
 	}
 
 	if !reflect.DeepEqual(want, controller) {
