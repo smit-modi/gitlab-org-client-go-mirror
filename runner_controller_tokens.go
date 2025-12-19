@@ -5,28 +5,30 @@ import (
 	"time"
 )
 
-// RunnerControllerTokensServiceInterface handles communication with the runner
-// controller token related methods of the GitLab API. This is an admin-only
-// endpoint.
-//
-// GitLab API docs: Documentation not yet available, see
-// https://gitlab.com/gitlab-org/gitlab/-/issues/581275
-type RunnerControllerTokensServiceInterface interface {
-	ListRunnerControllerTokens(rid int64, opt *ListRunnerControllerTokensOptions, options ...RequestOptionFunc) ([]*RunnerControllerToken, *Response, error)
-	GetRunnerControllerToken(rid int64, tokenID int64, options ...RequestOptionFunc) (*RunnerControllerToken, *Response, error)
-	CreateRunnerControllerToken(rid int64, opt *CreateRunnerControllerTokenOptions, options ...RequestOptionFunc) (*RunnerControllerToken, *Response, error)
-	RevokeRunnerControllerToken(rid int64, tokenID int64, options ...RequestOptionFunc) (*Response, error)
-}
+type (
+	// RunnerControllerTokensServiceInterface handles communication with the runner
+	// controller token related methods of the GitLab API. This is an admin-only
+	// endpoint.
+	//
+	// GitLab API docs: Documentation not yet available, see
+	// https://gitlab.com/gitlab-org/gitlab/-/issues/581275
+	RunnerControllerTokensServiceInterface interface {
+		ListRunnerControllerTokens(rid int64, opt *ListRunnerControllerTokensOptions, options ...RequestOptionFunc) ([]*RunnerControllerToken, *Response, error)
+		GetRunnerControllerToken(rid int64, tokenID int64, options ...RequestOptionFunc) (*RunnerControllerToken, *Response, error)
+		CreateRunnerControllerToken(rid int64, opt *CreateRunnerControllerTokenOptions, options ...RequestOptionFunc) (*RunnerControllerToken, *Response, error)
+		RevokeRunnerControllerToken(rid int64, tokenID int64, options ...RequestOptionFunc) (*Response, error)
+	}
 
-// RunnerControllerTokensService handles communication with the runner
-// controller token related methods of the GitLab API. This is an admin-only
-// endpoint.
-//
-// GitLab API docs: Documentation not yet available, see
-// https://gitlab.com/gitlab-org/gitlab/-/issues/581275
-type RunnerControllerTokensService struct {
-	client *Client
-}
+	// RunnerControllerTokensService handles communication with the runner
+	// controller token related methods of the GitLab API. This is an admin-only
+	// endpoint.
+	//
+	// GitLab API docs: Documentation not yet available, see
+	// https://gitlab.com/gitlab-org/gitlab/-/issues/581275
+	RunnerControllerTokensService struct {
+		client *Client
+	}
+)
 
 var _ RunnerControllerTokensServiceInterface = (*RunnerControllerTokensService)(nil)
 

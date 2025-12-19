@@ -5,27 +5,29 @@ import (
 	"time"
 )
 
-// RunnerControllersServiceInterface handles communication with the runner
-// controller related methods of the GitLab API. This is an admin-only endpoint.
-//
-// GitLab API docs: Documentation not yet available, see
-// https://gitlab.com/gitlab-org/gitlab/-/issues/581275
-type RunnerControllersServiceInterface interface {
-	ListRunnerControllers(opt *ListRunnerControllersOptions, options ...RequestOptionFunc) ([]*RunnerController, *Response, error)
-	GetRunnerController(rid int64, options ...RequestOptionFunc) (*RunnerController, *Response, error)
-	CreateRunnerController(opt *CreateRunnerControllerOptions, options ...RequestOptionFunc) (*RunnerController, *Response, error)
-	UpdateRunnerController(rid int64, opt *UpdateRunnerControllerOptions, options ...RequestOptionFunc) (*RunnerController, *Response, error)
-	DeleteRunnerController(rid int64, options ...RequestOptionFunc) (*Response, error)
-}
+type (
+	// RunnerControllersServiceInterface handles communication with the runner
+	// controller related methods of the GitLab API. This is an admin-only endpoint.
+	//
+	// GitLab API docs: Documentation not yet available, see
+	// https://gitlab.com/gitlab-org/gitlab/-/issues/581275
+	RunnerControllersServiceInterface interface {
+		ListRunnerControllers(opt *ListRunnerControllersOptions, options ...RequestOptionFunc) ([]*RunnerController, *Response, error)
+		GetRunnerController(rid int64, options ...RequestOptionFunc) (*RunnerController, *Response, error)
+		CreateRunnerController(opt *CreateRunnerControllerOptions, options ...RequestOptionFunc) (*RunnerController, *Response, error)
+		UpdateRunnerController(rid int64, opt *UpdateRunnerControllerOptions, options ...RequestOptionFunc) (*RunnerController, *Response, error)
+		DeleteRunnerController(rid int64, options ...RequestOptionFunc) (*Response, error)
+	}
 
-// RunnerControllersService handles communication with the runner controller
-// related methods of the GitLab API. This is an admin-only endpoint.
-//
-// GitLab API docs: Documentation not yet available, see
-// https://gitlab.com/gitlab-org/gitlab/-/issues/581275
-type RunnerControllersService struct {
-	client *Client
-}
+	// RunnerControllersService handles communication with the runner controller
+	// related methods of the GitLab API. This is an admin-only endpoint.
+	//
+	// GitLab API docs: Documentation not yet available, see
+	// https://gitlab.com/gitlab-org/gitlab/-/issues/581275
+	RunnerControllersService struct {
+		client *Client
+	}
+)
 
 var _ RunnerControllersServiceInterface = (*RunnerControllersService)(nil)
 
