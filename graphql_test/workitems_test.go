@@ -1,4 +1,4 @@
-package gitlab
+package gitlab_test
 
 import (
 	"bytes"
@@ -16,6 +16,7 @@ import (
 	graphql "github.com/graph-gophers/graphql-go"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
+	gitlab "gitlab.com/gitlab-org/api/client-go/v2"
 )
 
 //go:embed testdata/get_workitem.json
@@ -32,7 +33,7 @@ func TestGetWorkItem(t *testing.T) {
 		fullPath string
 		iid      int64
 		response io.WriterTo
-		want     *WorkItem
+		want     *gitlab.WorkItem
 		wantErr  error
 	}{
 		{
@@ -40,41 +41,41 @@ func TestGetWorkItem(t *testing.T) {
 			fullPath: "gitlab-com/gl-infra/platform/runway/team",
 			iid:      756,
 			response: bytes.NewReader(getWorkItemResponse),
-			want: &WorkItem{
+			want: &gitlab.WorkItem{
 				ID:          179785913,
 				IID:         756,
 				Type:        "Task",
 				State:       "OPEN",
-				Status:      Ptr("New"),
+				Status:      gitlab.Ptr("New"),
 				Title:       "Update Helm charts to use Argo Rollouts for progressive deployments",
 				Description: "## Overview\n\nUpdate Runway Helm charts to generate Argo Rollout resources ...",
-				CreatedAt:   Ptr(time.Date(2026, time.January, 6, 15, 9, 24, 0, time.UTC)),
-				UpdatedAt:   Ptr(time.Date(2026, time.January, 9, 13, 6, 8, 0, time.UTC)),
+				CreatedAt:   gitlab.Ptr(time.Date(2026, time.January, 6, 15, 9, 24, 0, time.UTC)),
+				UpdatedAt:   gitlab.Ptr(time.Date(2026, time.January, 9, 13, 6, 8, 0, time.UTC)),
 				WebURL:      "https://gitlab.com/gitlab-com/gl-infra/platform/runway/team/-/work_items/756",
-				Author: &BasicUser{
+				Author: &gitlab.BasicUser{
 					ID:        5532616,
 					Username:  "swainaina",
 					Name:      "Silvester Wainaina",
 					State:     "active",
-					CreatedAt: Ptr(time.Date(2020, time.March, 2, 6, 29, 14, 0, time.UTC)),
+					CreatedAt: gitlab.Ptr(time.Date(2020, time.March, 2, 6, 29, 14, 0, time.UTC)),
 					AvatarURL: "/uploads/-/system/user/avatar/5532616/avatar.png",
 					WebURL:    "https://gitlab.com/swainaina",
 				},
-				Assignees: []*BasicUser{
+				Assignees: []*gitlab.BasicUser{
 					{
 						ID:        5532616,
 						Username:  "swainaina",
 						Name:      "Silvester Wainaina",
 						State:     "active",
-						CreatedAt: Ptr(time.Date(2020, time.March, 2, 6, 29, 14, 0, time.UTC)),
+						CreatedAt: gitlab.Ptr(time.Date(2020, time.March, 2, 6, 29, 14, 0, time.UTC)),
 						AvatarURL: "/uploads/-/system/user/avatar/5532616/avatar.png",
 						WebURL:    "https://gitlab.com/swainaina",
 					},
 				},
-				DueDate:      Ptr(ISOTime(time.Date(2026, time.July, 31, 0, 0, 0, 0, time.UTC))),
-				HealthStatus: Ptr("onTrack"),
-				IterationID:  Ptr(int64(2748074)),
-				Labels: []LabelDetails{
+				DueDate:      gitlab.Ptr(gitlab.ISOTime(time.Date(2026, time.July, 31, 0, 0, 0, 0, time.UTC))),
+				HealthStatus: gitlab.Ptr("onTrack"),
+				IterationID:  gitlab.Ptr(int64(2748074)),
+				Labels: []gitlab.LabelDetails{
 					{
 						ID:              32754251,
 						Name:            "Category:Runway",
@@ -100,22 +101,22 @@ func TestGetWorkItem(t *testing.T) {
 						TextColor:       "#1F1E24",
 					},
 				},
-				LinkedItems: []LinkedWorkItem{
+				LinkedItems: []gitlab.LinkedWorkItem{
 					{
-						WorkItemIID: WorkItemIID{
+						WorkItemIID: gitlab.WorkItemIID{
 							NamespacePath: "gitlab-com/gl-infra/platform/runway/team",
 							IID:           774,
 						},
 						LinkType: "relates_to",
 					},
 				},
-				MilestoneID: Ptr(int64(6161376)),
-				Parent: &WorkItemIID{
+				MilestoneID: gitlab.Ptr(int64(6161376)),
+				Parent: &gitlab.WorkItemIID{
 					NamespacePath: "gitlab-com/gl-infra/platform/runway/team",
 					IID:           673,
 				},
-				StartDate: Ptr(ISOTime(time.Date(2025, time.August, 1, 0, 0, 0, 0, time.UTC))),
-				Weight:    Ptr(int64(8)),
+				StartDate: gitlab.Ptr(gitlab.ISOTime(time.Date(2025, time.August, 1, 0, 0, 0, 0, time.UTC))),
+				Weight:    gitlab.Ptr(int64(8)),
 			},
 		},
 		{
@@ -135,7 +136,7 @@ func TestGetWorkItem(t *testing.T) {
 				}
 			`),
 			want:    nil,
-			wantErr: ErrNotFound,
+			wantErr: gitlab.ErrNotFound,
 		},
 		{
 			name:     "successful response without project returns not found error",
@@ -150,7 +151,7 @@ func TestGetWorkItem(t *testing.T) {
 				}
 			`),
 			want:    nil,
-			wantErr: ErrNotFound,
+			wantErr: gitlab.ErrNotFound,
 		},
 	}
 
@@ -164,9 +165,9 @@ func TestGetWorkItem(t *testing.T) {
 			mux.HandleFunc("/api/graphql", func(w http.ResponseWriter, r *http.Request) {
 				defer r.Body.Close()
 
-				testMethod(t, r, http.MethodPost)
+				assert.Equal(t, http.MethodPost, r.Method)
 
-				var q GraphQLQuery
+				var q gitlab.GraphQLQuery
 
 				if err := json.NewDecoder(r.Body).Decode(&q); err != nil {
 					http.Error(w, err.Error(), http.StatusBadRequest)
@@ -206,20 +207,20 @@ func TestListWorkItems(t *testing.T) {
 	tests := []struct {
 		name         string
 		fullPath     string
-		opt          *ListWorkItemsOptions
+		opt          *gitlab.ListWorkItemsOptions
 		response     io.WriterTo
-		want         []*WorkItem
-		wantPageInfo *PageInfo
+		want         []*gitlab.WorkItem
+		wantPageInfo *gitlab.PageInfo
 		wantErr      error
 	}{
 		{
 			name:     "successful query with authorUsername",
 			fullPath: "gitlab-com/gl-infra/platform/runway/team",
-			opt: &ListWorkItemsOptions{
-				AuthorUsername: Ptr("fforster"),
+			opt: &gitlab.ListWorkItemsOptions{
+				AuthorUsername: gitlab.Ptr("fforster"),
 			},
 			response: bytes.NewReader(listWorkItemResponse),
-			want: []*WorkItem{
+			want: []*gitlab.WorkItem{
 				{
 					ID:    181297786,
 					IID:   39,
@@ -231,7 +232,7 @@ func TestListWorkItems(t *testing.T) {
 					Title: "Phase 5: Dedicated Integration",
 				},
 			},
-			wantPageInfo: &PageInfo{
+			wantPageInfo: &gitlab.PageInfo{
 				EndCursor:       "eyJjcmVhdGVkX2F0IjoiMjAyNi0wMS0xNiAxMzozMjo0Ny44NTEyMTUwMDAgKzAwMDAiLCJpZCI6IjE4MTI5Nzc3OSJ9",
 				HasNextPage:     true,
 				StartCursor:     "eyJjcmVhdGVkX2F0IjoiMjAyNi0wMS0xNiAxMzozMjo1Ny43NjgxNzYwMDAgKzAwMDAiLCJpZCI6IjE4MTI5Nzc4NiJ9",
@@ -241,9 +242,9 @@ func TestListWorkItems(t *testing.T) {
 		{
 			name:     "successful response with work item",
 			fullPath: "gitlab-com/gl-infra/platform/runway/team",
-			opt: &ListWorkItemsOptions{
-				State:          Ptr("opened"),
-				AuthorUsername: Ptr("fforster"),
+			opt: &gitlab.ListWorkItemsOptions{
+				State:          gitlab.Ptr("opened"),
+				AuthorUsername: gitlab.Ptr("fforster"),
 			},
 			response: strings.NewReader(`
 				{
@@ -263,7 +264,7 @@ func TestListWorkItems(t *testing.T) {
 				  "correlationId": "9c88d56b0061dfef-IAD"
 				}
 			`),
-			want: []*WorkItem{
+			want: []*gitlab.WorkItem{
 				{
 					ID:    181297786,
 					IID:   39,
@@ -274,9 +275,9 @@ func TestListWorkItems(t *testing.T) {
 		{
 			name:     "empty response is not an error",
 			fullPath: "gitlab-com/gl-infra/platform/runway/team",
-			opt: &ListWorkItemsOptions{
-				State:          Ptr("opened"),
-				AuthorUsername: Ptr("fforster"),
+			opt: &gitlab.ListWorkItemsOptions{
+				State:          gitlab.Ptr("opened"),
+				AuthorUsername: gitlab.Ptr("fforster"),
 			},
 			response: strings.NewReader(`
 				{
@@ -292,55 +293,55 @@ func TestListWorkItems(t *testing.T) {
 			want: nil,
 		},
 		{
-			name:     "all ListWorkItemsOptions fields are included in query",
+			name:     "all gitlab.ListWorkItemsOptions fields are included in query",
 			fullPath: "gitlab-com/gl-infra/platform/runway/team",
-			opt: &ListWorkItemsOptions{
+			opt: &gitlab.ListWorkItemsOptions{
 				// Main filters
 				AssigneeUsernames:    []string{"user1", "user2"},
-				AssigneeWildcardID:   Ptr("NONE"),
-				AuthorUsername:       Ptr("fforster"),
-				Confidential:         Ptr(true),
-				CRMContactID:         Ptr("contact123"),
-				CRMOrganizationID:    Ptr("org456"),
-				HealthStatusFilter:   Ptr("onTrack"),
+				AssigneeWildcardID:   gitlab.Ptr("NONE"),
+				AuthorUsername:       gitlab.Ptr("fforster"),
+				Confidential:         gitlab.Ptr(true),
+				CRMContactID:         gitlab.Ptr("contact123"),
+				CRMOrganizationID:    gitlab.Ptr("org456"),
+				HealthStatusFilter:   gitlab.Ptr("onTrack"),
 				IDs:                  []string{"gid://gitlab/WorkItem/1", "gid://gitlab/WorkItem/2"},
 				IIDs:                 []string{"1", "2", "3"},
-				IncludeAncestors:     Ptr(true),
-				IncludeDescendants:   Ptr(false),
+				IncludeAncestors:     gitlab.Ptr(true),
+				IncludeDescendants:   gitlab.Ptr(false),
 				IterationCadenceID:   []string{"cadence1"},
 				IterationID:          []string{"iter1", "iter2"},
-				IterationWildcardID:  Ptr("CURRENT"),
+				IterationWildcardID:  gitlab.Ptr("CURRENT"),
 				LabelName:            []string{"bug", "urgent"},
 				MilestoneTitle:       []string{"v1.0", "v2.0"},
-				MilestoneWildcardID:  Ptr("STARTED"),
-				MyReactionEmoji:      Ptr("thumbsup"),
+				MilestoneWildcardID:  gitlab.Ptr("STARTED"),
+				MyReactionEmoji:      gitlab.Ptr("thumbsup"),
 				ParentIDs:            []string{"gid://gitlab/WorkItem/100"},
 				ReleaseTag:           []string{"v1.0.0"},
-				ReleaseTagWildcardID: Ptr("ANY"),
-				State:                Ptr("opened"),
-				Subscribed:           Ptr("EXPLICITLY_SUBSCRIBED"),
+				ReleaseTagWildcardID: gitlab.Ptr("ANY"),
+				State:                gitlab.Ptr("opened"),
+				Subscribed:           gitlab.Ptr("EXPLICITLY_SUBSCRIBED"),
 				Types:                []string{"ISSUE", "TASK"},
-				Weight:               Ptr("5"),
-				WeightWildcardID:     Ptr("NONE"),
+				Weight:               gitlab.Ptr("5"),
+				WeightWildcardID:     gitlab.Ptr("NONE"),
 				// Time filters
-				ClosedAfter:   Ptr(time.Date(2026, time.January, 1, 0, 0, 0, 0, time.UTC)),
-				ClosedBefore:  Ptr(time.Date(2026, time.February, 1, 0, 0, 0, 0, time.UTC)),
-				CreatedAfter:  Ptr(time.Date(2026, time.January, 1, 0, 0, 0, 0, time.UTC)),
-				CreatedBefore: Ptr(time.Date(2026, time.February, 1, 0, 0, 0, 0, time.UTC)),
-				DueAfter:      Ptr(time.Date(2026, time.January, 1, 0, 0, 0, 0, time.UTC)),
-				DueBefore:     Ptr(time.Date(2026, time.February, 1, 0, 0, 0, 0, time.UTC)),
-				UpdatedAfter:  Ptr(time.Date(2026, time.January, 1, 0, 0, 0, 0, time.UTC)),
-				UpdatedBefore: Ptr(time.Date(2026, time.February, 1, 0, 0, 0, 0, time.UTC)),
+				ClosedAfter:   gitlab.Ptr(time.Date(2026, time.January, 1, 0, 0, 0, 0, time.UTC)),
+				ClosedBefore:  gitlab.Ptr(time.Date(2026, time.February, 1, 0, 0, 0, 0, time.UTC)),
+				CreatedAfter:  gitlab.Ptr(time.Date(2026, time.January, 1, 0, 0, 0, 0, time.UTC)),
+				CreatedBefore: gitlab.Ptr(time.Date(2026, time.February, 1, 0, 0, 0, 0, time.UTC)),
+				DueAfter:      gitlab.Ptr(time.Date(2026, time.January, 1, 0, 0, 0, 0, time.UTC)),
+				DueBefore:     gitlab.Ptr(time.Date(2026, time.February, 1, 0, 0, 0, 0, time.UTC)),
+				UpdatedAfter:  gitlab.Ptr(time.Date(2026, time.January, 1, 0, 0, 0, 0, time.UTC)),
+				UpdatedBefore: gitlab.Ptr(time.Date(2026, time.February, 1, 0, 0, 0, 0, time.UTC)),
 				// Sorting
-				Sort: Ptr("CREATED_DESC"),
+				Sort: gitlab.Ptr("CREATED_DESC"),
 				// Search
-				Search: Ptr("bug"),
+				Search: gitlab.Ptr("bug"),
 				In:     []string{"TITLE", "DESCRIPTION"},
 				// Pagination
-				After:  Ptr("cursor123"),
-				Before: Ptr("cursor456"),
-				First:  Ptr(int64(10)),
-				Last:   Ptr(int64(5)),
+				After:  gitlab.Ptr("cursor123"),
+				Before: gitlab.Ptr("cursor456"),
+				First:  gitlab.Ptr(int64(10)),
+				Last:   gitlab.Ptr(int64(5)),
 			},
 			response: strings.NewReader(`
 				{
@@ -367,9 +368,9 @@ func TestListWorkItems(t *testing.T) {
 			mux.HandleFunc("/api/graphql", func(w http.ResponseWriter, r *http.Request) {
 				defer r.Body.Close()
 
-				testMethod(t, r, http.MethodPost)
+				assert.Equal(t, http.MethodPost, r.Method)
 
-				var q GraphQLQuery
+				var q gitlab.GraphQLQuery
 
 				if err := json.NewDecoder(r.Body).Decode(&q); err != nil {
 					http.Error(w, err.Error(), http.StatusBadRequest)
@@ -504,9 +505,9 @@ func TestListWorkItems_Pagination(t *testing.T) {
 	mux.HandleFunc("/api/graphql", func(w http.ResponseWriter, r *http.Request) {
 		defer r.Body.Close()
 
-		testMethod(t, r, http.MethodPost)
+		assert.Equal(t, http.MethodPost, r.Method)
 
-		var q GraphQLQuery
+		var q gitlab.GraphQLQuery
 
 		if err := json.NewDecoder(r.Body).Decode(&q); err != nil {
 			http.Error(w, err.Error(), http.StatusBadRequest)
@@ -538,19 +539,19 @@ func TestListWorkItems_Pagination(t *testing.T) {
 		}
 	})
 
-	opt := ListWorkItemsOptions{
-		State:          Ptr("opened"),
-		AuthorUsername: Ptr("fforster"),
-		First:          Ptr(int64(2)),
+	opt := gitlab.ListWorkItemsOptions{
+		State:          gitlab.Ptr("opened"),
+		AuthorUsername: gitlab.Ptr("fforster"),
+		First:          gitlab.Ptr(int64(2)),
 	}
 
-	got, err := ScanAndCollect(func(p PaginationOptionFunc) ([]*WorkItem, *Response, error) {
+	got, err := gitlab.ScanAndCollect(func(p gitlab.PaginationOptionFunc) ([]*gitlab.WorkItem, *gitlab.Response, error) {
 		return client.WorkItems.ListWorkItems("unit/test", &opt, p)
 	})
 
 	require.NoError(t, err)
 
-	want := []*WorkItem{
+	want := []*gitlab.WorkItem{
 		{
 			ID:    181297786,
 			IID:   39,
@@ -592,16 +593,16 @@ func TestCreateWorkItem(t *testing.T) {
 	tests := []struct {
 		name            string
 		fullPath        string
-		opt             *CreateWorkItemOptions
+		opt             *gitlab.CreateWorkItemOptions
 		response        io.WriterTo
 		wantInputs      map[string]any
-		want            *WorkItem
+		want            *gitlab.WorkItem
 		wantErrContains string
 	}{
 		{
 			name:     "successful creation with title only",
 			fullPath: "gitlab-com/gl-infra/platform/runway/team",
-			opt: &CreateWorkItemOptions{
+			opt: &gitlab.CreateWorkItemOptions{
 				Title: "New Task",
 			},
 			response: strings.NewReader(`
@@ -653,23 +654,23 @@ func TestCreateWorkItem(t *testing.T) {
 			wantInputs: map[string]any{
 				"title": "New Task",
 			},
-			want: &WorkItem{
+			want: &gitlab.WorkItem{
 				ID:          181297786,
 				IID:         40,
 				Type:        "Task",
 				State:       "OPEN",
-				Status:      Ptr("New"),
+				Status:      gitlab.Ptr("New"),
 				Title:       "New Task",
 				Description: "",
-				CreatedAt:   Ptr(time.Date(2026, time.February, 6, 10, 0, 0, 0, time.UTC)),
-				UpdatedAt:   Ptr(time.Date(2026, time.February, 6, 10, 0, 0, 0, time.UTC)),
+				CreatedAt:   gitlab.Ptr(time.Date(2026, time.February, 6, 10, 0, 0, 0, time.UTC)),
+				UpdatedAt:   gitlab.Ptr(time.Date(2026, time.February, 6, 10, 0, 0, 0, time.UTC)),
 				WebURL:      "https://gitlab.com/gitlab-com/gl-infra/platform/runway/team/-/work_items/40",
-				Author: &BasicUser{
+				Author: &gitlab.BasicUser{
 					ID:        5532616,
 					Username:  "fforster",
 					Name:      "Florian Forster",
 					State:     "active",
-					CreatedAt: Ptr(time.Date(2020, time.March, 2, 6, 29, 14, 0, time.UTC)),
+					CreatedAt: gitlab.Ptr(time.Date(2020, time.March, 2, 6, 29, 14, 0, time.UTC)),
 					AvatarURL: "/uploads/-/system/user/avatar/5532616/avatar.png",
 					WebURL:    "https://gitlab.com/fforster",
 				},
@@ -679,29 +680,29 @@ func TestCreateWorkItem(t *testing.T) {
 		{
 			name:     "successful creation with all options",
 			fullPath: "gitlab-com/gl-infra/platform/runway/team",
-			opt: &CreateWorkItemOptions{
+			opt: &gitlab.CreateWorkItemOptions{
 				// Required
 				Title: "New Issue",
 				// Optional
-				Description:   Ptr("This is a detailed description"),
-				Confidential:  Ptr(true),
+				Description:   gitlab.Ptr("This is a detailed description"),
+				Confidential:  gitlab.Ptr(true),
 				AssigneeIDs:   []int64{123, 456},
-				MilestoneID:   Ptr(int64(234)),
-				CreateSource:  Ptr("api"),
-				CreatedAt:     Ptr(time.Date(2026, time.February, 5, 10, 0, 0, 0, time.UTC)),
+				MilestoneID:   gitlab.Ptr(int64(234)),
+				CreateSource:  gitlab.Ptr("api"),
+				CreatedAt:     gitlab.Ptr(time.Date(2026, time.February, 5, 10, 0, 0, 0, time.UTC)),
 				CRMContactIDs: []int64{1001, 1002},
-				ParentID:      Ptr(int64(100)),
+				ParentID:      gitlab.Ptr(int64(100)),
 				LabelIDs:      []int64{789, 790},
-				LinkedItems: &CreateWorkItemOptionsLinkedItems{
-					LinkType:    Ptr("RELATED"),
+				LinkedItems: &gitlab.CreateWorkItemOptionsLinkedItems{
+					LinkType:    gitlab.Ptr("RELATED"),
 					WorkItemIDs: []int64{1101},
 				},
-				StartDate:    Ptr(ISOTime(time.Date(2026, time.February, 1, 0, 0, 0, 0, time.UTC))),
-				DueDate:      Ptr(ISOTime(time.Date(2026, time.March, 1, 0, 0, 0, 0, time.UTC))),
-				Weight:       Ptr(int64(5)),
-				HealthStatus: Ptr("onTrack"),
-				IterationID:  Ptr(int64(567)),
-				Color:        Ptr("#FF0000"),
+				StartDate:    gitlab.Ptr(gitlab.ISOTime(time.Date(2026, time.February, 1, 0, 0, 0, 0, time.UTC))),
+				DueDate:      gitlab.Ptr(gitlab.ISOTime(time.Date(2026, time.March, 1, 0, 0, 0, 0, time.UTC))),
+				Weight:       gitlab.Ptr(int64(5)),
+				HealthStatus: gitlab.Ptr("onTrack"),
+				IterationID:  gitlab.Ptr(int64(567)),
+				Color:        gitlab.Ptr("#FF0000"),
 			},
 			wantInputs: map[string]any{
 				"title":        "New Issue",
@@ -793,23 +794,23 @@ func TestCreateWorkItem(t *testing.T) {
 				  "correlationId": "9c88d56b0061dfef-IAD"
 				}
 			`),
-			want: &WorkItem{
+			want: &gitlab.WorkItem{
 				ID:          181297787,
 				IID:         41,
 				Type:        "Issue",
 				State:       "OPEN",
-				Status:      Ptr("New"),
+				Status:      gitlab.Ptr("New"),
 				Title:       "New Issue",
 				Description: "This is a detailed description",
-				CreatedAt:   Ptr(time.Date(2026, time.February, 6, 10, 0, 0, 0, time.UTC)),
-				UpdatedAt:   Ptr(time.Date(2026, time.February, 6, 10, 0, 0, 0, time.UTC)),
+				CreatedAt:   gitlab.Ptr(time.Date(2026, time.February, 6, 10, 0, 0, 0, time.UTC)),
+				UpdatedAt:   gitlab.Ptr(time.Date(2026, time.February, 6, 10, 0, 0, 0, time.UTC)),
 				WebURL:      "https://gitlab.com/gitlab-com/gl-infra/platform/runway/team/-/work_items/41",
-				Author: &BasicUser{
+				Author: &gitlab.BasicUser{
 					ID:        5532616,
 					Username:  "fforster",
 					Name:      "Florian Forster",
 					State:     "active",
-					CreatedAt: Ptr(time.Date(2020, time.March, 2, 6, 29, 14, 0, time.UTC)),
+					CreatedAt: gitlab.Ptr(time.Date(2020, time.March, 2, 6, 29, 14, 0, time.UTC)),
 					AvatarURL: "/uploads/-/system/user/avatar/5532616/avatar.png",
 					WebURL:    "https://gitlab.com/fforster",
 				},
@@ -819,7 +820,7 @@ func TestCreateWorkItem(t *testing.T) {
 		{
 			name:     "mutation workItemCreate error",
 			fullPath: "gitlab-com/gl-infra/platform/runway/team",
-			opt: &CreateWorkItemOptions{
+			opt: &gitlab.CreateWorkItemOptions{
 				Title: "",
 			},
 			response: strings.NewReader(`
@@ -839,7 +840,7 @@ func TestCreateWorkItem(t *testing.T) {
 		{
 			name:     "mutation workItemCreate error",
 			fullPath: "gitlab-com/gl-infra/platform/runway/team",
-			opt: &CreateWorkItemOptions{
+			opt: &gitlab.CreateWorkItemOptions{
 				Title: "",
 			},
 			response: strings.NewReader(`
@@ -859,7 +860,7 @@ func TestCreateWorkItem(t *testing.T) {
 		{
 			name:     "GraphQL error",
 			fullPath: "gitlab-com/gl-infra/platform/runway/team",
-			opt: &CreateWorkItemOptions{
+			opt: &gitlab.CreateWorkItemOptions{
 				Title: "New Issue",
 			},
 			response: strings.NewReader(`
@@ -877,7 +878,7 @@ func TestCreateWorkItem(t *testing.T) {
 		{
 			name:     "empty response",
 			fullPath: "gitlab-com/gl-infra/platform/runway/team",
-			opt: &CreateWorkItemOptions{
+			opt: &gitlab.CreateWorkItemOptions{
 				Title: "New Issue",
 			},
 			response: strings.NewReader(`
@@ -891,7 +892,7 @@ func TestCreateWorkItem(t *testing.T) {
 				}
 			`),
 			want:            nil,
-			wantErrContains: ErrEmptyResponse.Error(),
+			wantErrContains: gitlab.ErrEmptyResponse.Error(),
 		},
 	}
 
@@ -905,9 +906,9 @@ func TestCreateWorkItem(t *testing.T) {
 			mux.HandleFunc("/api/graphql", func(w http.ResponseWriter, r *http.Request) {
 				defer r.Body.Close()
 
-				testMethod(t, r, http.MethodPost)
+				assert.Equal(t, http.MethodPost, r.Method)
 
-				var q GraphQLQuery
+				var q gitlab.GraphQLQuery
 
 				if err := json.NewDecoder(r.Body).Decode(&q); err != nil {
 					http.Error(w, err.Error(), http.StatusBadRequest)
@@ -930,7 +931,7 @@ func TestCreateWorkItem(t *testing.T) {
 				tt.response.WriteTo(w)
 			})
 
-			got, _, err := client.WorkItems.CreateWorkItem(tt.fullPath, WorkItemTypeIssue, tt.opt)
+			got, _, err := client.WorkItems.CreateWorkItem(tt.fullPath, gitlab.WorkItemTypeIssue, tt.opt)
 
 			if tt.wantErrContains != "" {
 				require.ErrorContains(t, err, tt.wantErrContains)
@@ -951,38 +952,38 @@ func TestUpdateWorkItem(t *testing.T) {
 		name        string
 		fullPath    string
 		iid         int64
-		opt         *UpdateWorkItemOptions
+		opt         *gitlab.UpdateWorkItemOptions
 		idResponse  string
 		mutResponse io.WriterTo
 		wantInputs  map[string]any
-		want        *WorkItem
+		want        *gitlab.WorkItem
 		wantErr     error
 	}{
 		{
 			name:     "successfully update work item title and get response",
 			fullPath: "testing/unittest",
 			iid:      117869168,
-			opt: &UpdateWorkItemOptions{
-				Title: Ptr("test title"),
+			opt: &gitlab.UpdateWorkItemOptions{
+				Title: gitlab.Ptr("test title"),
 			},
 			idResponse:  `{"data":{"namespace":{"workItem":{"id":"gid://gitlab/WorkItem/179785913"}}}}`,
 			mutResponse: bytes.NewReader(updateWorkItemResponse),
 			wantInputs: map[string]any{
 				"title": "test title",
 			},
-			want: &WorkItem{
+			want: &gitlab.WorkItem{
 				ID:          179785913,
 				IID:         756,
 				Type:        "Task",
 				State:       "OPEN",
 				Title:       "test title update",
 				Description: "## Overview\n\nUpdate Runway Helm charts to generate Argo Rollout resources ...",
-				Author: &BasicUser{
+				Author: &gitlab.BasicUser{
 					ID:        5532616,
 					Username:  "swainaina",
 					Name:      "Silvester Wainaina",
 					State:     "active",
-					CreatedAt: Ptr(time.Date(2020, time.March, 2, 6, 29, 14, 0, time.UTC)),
+					CreatedAt: gitlab.Ptr(time.Date(2020, time.March, 2, 6, 29, 14, 0, time.UTC)),
 					AvatarURL: "/uploads/-/system/user/avatar/5532616/avatar.png",
 					WebURL:    "https://gitlab.com/swainaina",
 				},
@@ -992,23 +993,23 @@ func TestUpdateWorkItem(t *testing.T) {
 			name:     "successfully update work item with all options",
 			fullPath: "gitlab-com/gl-infra/platform/runway/team",
 			iid:      756,
-			opt: &UpdateWorkItemOptions{
-				Title:          Ptr("Updated Title"),
-				StateEvent:     Ptr(WorkItemStateEventClose),
-				Description:    Ptr("Updated description"),
+			opt: &gitlab.UpdateWorkItemOptions{
+				Title:          gitlab.Ptr("Updated Title"),
+				StateEvent:     gitlab.Ptr(gitlab.WorkItemStateEventClose),
+				Description:    gitlab.Ptr("Updated description"),
 				AssigneeIDs:    []int64{123, 456},
-				MilestoneID:    Ptr(int64(789)),
+				MilestoneID:    gitlab.Ptr(int64(789)),
 				CRMContactIDs:  []int64{1001, 1002},
-				ParentID:       Ptr(int64(100)),
+				ParentID:       gitlab.Ptr(int64(100)),
 				AddLabelIDs:    []int64{201, 202},
 				RemoveLabelIDs: []int64{203, 204},
-				StartDate:      Ptr(ISOTime(time.Date(2026, time.March, 1, 0, 0, 0, 0, time.UTC))),
-				DueDate:        Ptr(ISOTime(time.Date(2026, time.April, 1, 0, 0, 0, 0, time.UTC))),
-				Weight:         Ptr(int64(8)),
-				HealthStatus:   Ptr("needsAttention"),
-				IterationID:    Ptr(int64(567)),
-				Color:          Ptr("#00FF00"),
-				Status:         Ptr(WorkItemStatusInProgress),
+				StartDate:      gitlab.Ptr(gitlab.ISOTime(time.Date(2026, time.March, 1, 0, 0, 0, 0, time.UTC))),
+				DueDate:        gitlab.Ptr(gitlab.ISOTime(time.Date(2026, time.April, 1, 0, 0, 0, 0, time.UTC))),
+				Weight:         gitlab.Ptr(int64(8)),
+				HealthStatus:   gitlab.Ptr("needsAttention"),
+				IterationID:    gitlab.Ptr(int64(567)),
+				Color:          gitlab.Ptr("#00FF00"),
+				Status:         gitlab.Ptr(gitlab.WorkItemStatusInProgress),
 			},
 			idResponse: `{"data":{"namespace":{"workItem":{"id":"gid://gitlab/WorkItem/179785913"}}}}`,
 			wantInputs: map[string]any{
@@ -1121,34 +1122,34 @@ func TestUpdateWorkItem(t *testing.T) {
 				  "correlationId": "9c88d56b0061dfef-IAD"
 				}
 			`),
-			want: &WorkItem{
+			want: &gitlab.WorkItem{
 				ID:          179785913,
 				IID:         756,
 				Type:        "Task",
 				State:       "CLOSED",
-				Status:      Ptr("In Progress"),
+				Status:      gitlab.Ptr("In Progress"),
 				Title:       "Updated Title",
 				Description: "Updated description",
-				CreatedAt:   Ptr(time.Date(2026, time.January, 6, 15, 9, 24, 0, time.UTC)),
-				UpdatedAt:   Ptr(time.Date(2026, time.January, 9, 13, 6, 8, 0, time.UTC)),
-				ClosedAt:    Ptr(time.Date(2026, time.January, 9, 13, 6, 8, 0, time.UTC)),
+				CreatedAt:   gitlab.Ptr(time.Date(2026, time.January, 6, 15, 9, 24, 0, time.UTC)),
+				UpdatedAt:   gitlab.Ptr(time.Date(2026, time.January, 9, 13, 6, 8, 0, time.UTC)),
+				ClosedAt:    gitlab.Ptr(time.Date(2026, time.January, 9, 13, 6, 8, 0, time.UTC)),
 				WebURL:      "https://gitlab.com/gitlab-com/gl-infra/platform/runway/team/-/work_items/756",
-				Author: &BasicUser{
+				Author: &gitlab.BasicUser{
 					ID:        5532616,
 					Username:  "swainaina",
 					Name:      "Silvester Wainaina",
 					State:     "active",
-					CreatedAt: Ptr(time.Date(2020, time.March, 2, 6, 29, 14, 0, time.UTC)),
+					CreatedAt: gitlab.Ptr(time.Date(2020, time.March, 2, 6, 29, 14, 0, time.UTC)),
 					AvatarURL: "/uploads/-/system/user/avatar/5532616/avatar.png",
 					WebURL:    "https://gitlab.com/swainaina",
 				},
-				Assignees: []*BasicUser{
+				Assignees: []*gitlab.BasicUser{
 					{
 						ID:        123,
 						Username:  "user1",
 						Name:      "User One",
 						State:     "active",
-						CreatedAt: Ptr(time.Date(2020, time.January, 1, 0, 0, 0, 0, time.UTC)),
+						CreatedAt: gitlab.Ptr(time.Date(2020, time.January, 1, 0, 0, 0, 0, time.UTC)),
 						AvatarURL: "/avatar1.png",
 						WebURL:    "https://gitlab.com/user1",
 					},
@@ -1157,7 +1158,7 @@ func TestUpdateWorkItem(t *testing.T) {
 						Username:  "user2",
 						Name:      "User Two",
 						State:     "active",
-						CreatedAt: Ptr(time.Date(2020, time.January, 2, 0, 0, 0, 0, time.UTC)),
+						CreatedAt: gitlab.Ptr(time.Date(2020, time.January, 2, 0, 0, 0, 0, time.UTC)),
 						AvatarURL: "/avatar2.png",
 						WebURL:    "https://gitlab.com/user2",
 					},
@@ -1168,24 +1169,24 @@ func TestUpdateWorkItem(t *testing.T) {
 			name:       "work item not found during ID lookup",
 			fullPath:   "testing/unittest",
 			iid:        117869168,
-			opt:        &UpdateWorkItemOptions{},
+			opt:        &gitlab.UpdateWorkItemOptions{},
 			idResponse: `{"data":{"namespace":{"workItem":null}}}`,
-			wantErr:    ErrEmptyResponse,
+			wantErr:    gitlab.ErrEmptyResponse,
 		},
 		{
 			name:        "mutation returns null work item",
 			fullPath:    "testing/unittest",
 			iid:         117869168,
-			opt:         &UpdateWorkItemOptions{},
+			opt:         &gitlab.UpdateWorkItemOptions{},
 			idResponse:  `{"data":{"namespace":{"workItem":{"id":"gid://gitlab/WorkItem/179785913"}}}}`,
 			mutResponse: strings.NewReader(`{"data":{"workItemUpdate":{"workItem":null,"errors":[]}}}`),
-			wantErr:     ErrNotFound,
+			wantErr:     gitlab.ErrNotFound,
 		},
 		{
 			name:        "mutation return error",
 			fullPath:    "testing/unittest",
 			iid:         117869168,
-			opt:         &UpdateWorkItemOptions{},
+			opt:         &gitlab.UpdateWorkItemOptions{},
 			idResponse:  `{"data":{"namespace":{"workItem":{"id":"gid://gitlab/WorkItem/179785913"}}}}`,
 			mutResponse: strings.NewReader(`{"data":{"workItemUpdate":{"workItem":null,"errors":["User doesn't have permission to update this work item"]}}}`),
 			wantErr:     errors.New("User doesn't have permission to update this work item"),
@@ -1202,9 +1203,9 @@ func TestUpdateWorkItem(t *testing.T) {
 			mux.HandleFunc("/api/graphql", func(w http.ResponseWriter, r *http.Request) {
 				defer r.Body.Close()
 
-				testMethod(t, r, http.MethodPost)
+				assert.Equal(t, http.MethodPost, r.Method)
 
-				var q GraphQLQuery
+				var q gitlab.GraphQLQuery
 
 				if err := json.NewDecoder(r.Body).Decode(&q); err != nil {
 					http.Error(w, err.Error(), http.StatusBadRequest)
@@ -1299,7 +1300,7 @@ func TestDeleteWorkItem(t *testing.T) {
 				 }
 			 }`),
 			deleteResponse: nil,
-			wantErr:        ErrNotFound,
+			wantErr:        gitlab.ErrNotFound,
 		},
 		{
 			name:     "namespace not found returns error",
@@ -1311,7 +1312,7 @@ func TestDeleteWorkItem(t *testing.T) {
 				 }
 			 }`),
 			deleteResponse: nil,
-			wantErr:        ErrNotFound,
+			wantErr:        gitlab.ErrNotFound,
 		},
 		{
 			name:     "delete mutation returns errors",
@@ -1349,9 +1350,9 @@ func TestDeleteWorkItem(t *testing.T) {
 			mux.HandleFunc("/api/graphql", func(w http.ResponseWriter, r *http.Request) {
 				defer r.Body.Close()
 
-				testMethod(t, r, http.MethodPost)
+				assert.Equal(t, http.MethodPost, r.Method)
 
-				var q GraphQLQuery
+				var q gitlab.GraphQLQuery
 				if err := json.NewDecoder(r.Body).Decode(&q); err != nil {
 					http.Error(w, err.Error(), http.StatusBadRequest)
 					return
@@ -1410,7 +1411,7 @@ func loadSchema(t *testing.T) *graphql.Schema {
 	return schema
 }
 
-func validateSchema(schema *graphql.Schema, query GraphQLQuery) error {
+func validateSchema(schema *graphql.Schema, query gitlab.GraphQLQuery) error {
 	if schema == nil {
 		return nil
 	}

@@ -11,9 +11,11 @@ reviewable: setup generate fmt lint test ## Run before committing.
 fmt: ## Format code
 	@buf format -w
 	@gofumpt -l -w *.go testing/*.go
+	@gofumpt -l -w config/*.go
+	@gofumpt -l -w graphql_test/*.go
 
 lint: ## Run linter
-	@golangci-lint run
+	@go list -f '{{.Dir}}' -m | xargs golangci-lint run
 	@buf format --exit-code
 	@buf lint
 
@@ -36,10 +38,10 @@ clean: ## Remove generated files
 		*_generated_test.go
 
 test: ## Run tests
-	go test ./... -race
+	go test work -race
 
 test-integration: ## Run integration tests
-	go test ./... -race -tags=integration
+	go test ./gitlab_test/... -race -tags=integration -v
 
 testacc-up: ## Launch a GitLab instance.
 	GITLAB_TOKEN=$(GITLAB_TOKEN) $(CONTAINER_COMPOSE_ENGINE) up -d $(SERVICE)
