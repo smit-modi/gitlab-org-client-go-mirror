@@ -123,7 +123,7 @@ golangci-lint:
     REPORT_FILENAME: "gl-code-quality-report.json"
   image: golang:1.25-bookworm
   script:
-    - golangci-lint run
+    - go list -f '{{.Dir}}' -m | xargs golangci-lint run
   artifacts:
     reports:
       codequality: $REPORT_FILENAME
@@ -163,19 +163,18 @@ Download GraphQL schema:
   image: node:25-alpine
   script:
     - |
-      if [ ! -f schema/gitlab.graphql ]; then
-        mkdir schema
+      if [ ! -f graphql_test/schema/gitlab.graphql ]; then
         npm install -g get-graphql-schema
-        get-graphql-schema "${CI_API_GRAPHQL_URL}" --sdl >schema/gitlab.graphql
+        get-graphql-schema "${CI_API_GRAPHQL_URL}" --sdl > graphql_test/schema/gitlab.graphql
       fi
   cache:
     key: $CI_COMMIT_REF_SLUG
     paths:
-      - schema/gitlab.graphql
+      - graphql_test/schema/gitlab.graphql
     policy: pull-push
   artifacts:
     paths:
-      - schema/gitlab.graphql
+      - graphql_test/schema/gitlab.graphql
 
 tests:unit:
   extends:
@@ -194,7 +193,7 @@ tests:unit:
     COVERPROFILE_FILENAME: coverage.out
     COVERPROFILE_XML_FILENAME: coverage.xml
   script:
-    - go run gotest.tools/gotestsum@${GOTESTSUM_VERSION} --format=standard-quiet --junitfile=$JUNIT_FILENAME -- -race -coverprofile=$COVERPROFILE_FILENAME -covermode=atomic ./...
+    - go run gotest.tools/gotestsum@${GOTESTSUM_VERSION} --format=standard-quiet --junitfile=$JUNIT_FILENAME -- -race -coverprofile=$COVERPROFILE_FILENAME -covermode=atomic work
     - grep -v '_generated.go' "$COVERPROFILE_FILENAME" | grep -v '_mock.go' > "${COVERPROFILE_FILENAME}.tmp"
     - mv "${COVERPROFILE_FILENAME}.tmp" "$COVERPROFILE_FILENAME"
     - go run github.com/boumenot/gocover-cobertura@${GOCOVER_COBERTURA_VERSION} < $COVERPROFILE_FILENAME > $COVERPROFILE_XML_FILENAME
@@ -231,7 +230,7 @@ tests:integration:
     GITLAB_BASE_URL: http://docker:8095/api/v4
 
     # Since we're not using the makefile, this doesn't default to the testing token
-    # properly. 
+    # properly.
     GITLAB_TOKEN: "glpat-ACCTEST1234567890123"
 
     # configure tooling versions
@@ -274,7 +273,7 @@ semgrep-sast:
   rules:
     - when: always
 
-# Update rules on dependency scanning so that it only runs when on the 
+# Update rules on dependency scanning so that it only runs when on the
 # canonical project or the community fork. This ensures that when people
 # use personal forks, it doesn't fail stating the forks are unlicensed.
 dependency-scanning:
